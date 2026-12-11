@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Borealis")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("2.2.1.5")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87b8c6dd036e6711fd0643b603791cbcd17ede09")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7581dc5c04a419dfa19aff767260280666351fc7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Borealis")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Borealis")]
 [assembly: System.Reflection.AssemblyVersionAttribute("2.2.1.5")]

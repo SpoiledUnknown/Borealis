@@ -1,0 +1,12 @@
+using Newtonsoft.Json;
+
+namespace Borealis.Models.LivelyControls
+{
+    public class ButtonModel : ControlModel
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+
+        public ButtonModel() : base("button") { }
+    }
+}

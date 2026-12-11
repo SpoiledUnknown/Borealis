@@ -1,0 +1,233 @@
+using CommandLine;
+using Borealis.Common.Factories;
+using Borealis.Common.Helpers;
+using Borealis.Common.Helpers.Pinvoke;
+using Borealis.Common.Services;
+using Borealis.Grpc.Client;
+using Borealis.Models.Enums;
+using Borealis.UI.Shared.Factories;
+using Borealis.UI.Shared.ViewModels;
+using Borealis.UI.WinUI.Services;
+using Borealis.UI.WinUI.Views.LivelyProperty;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
+using WinUIEx;
+using static Borealis.Common.Constants;
+
+// To learn more about WinUI, the WinUI project structure,
+// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+namespace Borealis.UI.WinUI
+{
+    /// <summary>
+    /// Provides application-specific behavior to supplement the default Application class.
+    /// </summary>
+    public partial class App : Application
+    {
+        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+
+        private readonly IServiceProvider _serviceProvider;
+        /// <summary>
+        /// Gets the <see cref="IServiceProvider"/> instance for the current application instance.
+        /// </summary>
+        public static IServiceProvider Services
+        {
+            get
+            {
+                IServiceProvider serviceProvider = ((App)Current)._serviceProvider;
+                return serviceProvider ?? throw new InvalidOperationException("The service provider is not initialized");
+            }
+        }
+
+        public static StartArgs StartFlags { get; private set; } = new();
+
+        /// <summary>
+        /// Initializes the singleton application object.  This is the first line of authored code
+        /// executed, and as such is the logical equivalent of main() or WinMain().
+        /// </summary>
+        public App()
+        {
+            if (!AppLifeCycleUtil.IsAppMutexRunning(SingleInstance.UniqueAppName))
+            {
+                _ = NativeMethods.MessageBox(IntPtr.Zero, "Wallpaper core is not running, run Borealis.exe first before opening UI.", "Borealis", 16);
+                //Sad dev noises.. this.Exit() does not work without Window: https://github.com/microsoft/microsoft-ui-xaml/issues/5931
+                Process.GetCurrentProcess().Kill();
+            }
+
+            this.InitializeComponent();
+            _serviceProvider = ConfigureServices();
+            var userSettings = Services.GetRequiredService<IUserSettingsClient>();
+            SetAppTheme(userSettings.Settings.ApplicationTheme);
+            //Services.GetRequiredService<SettingsViewModel>().AppThemeChanged += (s, e) => SetAppTheme(e);
+
+            SetupUnhandledExceptionLogging();
+        }
+
+        /// <summary>
+        /// Invoked when the application is launched normally by the end user.  Other entry points
+        /// will be used such as when the application is launched to open a specific file.
+        /// </summary>
+        /// <param name="args">Details about the launch request and process.</param>
+        protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+        {
+            //Workaround, LaunchActivatedEventArgs does not work: https://github.com/microsoft/microsoft-ui-xaml/issues/3368   
+            var cmdArgs = Environment.GetCommandLineArgs().Skip(1).ToArray();
+            if (cmdArgs.Any())
+            {
+                Parser.Default.ParseArguments<StartArgs>(cmdArgs)
+                    .WithParsed((x) => StartFlags = x)
+                    .WithNotParsed((x) => Logger.Error(x));
+                if (StartFlags.TrayWidget)
+                {
+                    var desktopCore = Services.GetRequiredService<IDesktopCoreClient>();
+                    var items = desktopCore.Wallpapers.Where(x => x.LivelyPropertyCopyPath != null);
+                    if (items.Any())
+                    {
+                        var selection = items.FirstOrDefault(x => x.Display.IsPrimary) ?? items.First();
+                        if (selection is not null)
+                        {
+                            var libraryVm = Services.GetRequiredService<LibraryViewModel>();
+                            var model = libraryVm.LibraryItems.FirstOrDefault(x => selection.LivelyInfoFolderPath == x.LivelyInfoFolderPath);
+                            var viewModel = App.Services.GetRequiredService<CustomiseWallpaperViewModel>();
+                            if (model is not null)
+                            {
+                                var window = new LivelyPropertiesTray(viewModel);
+                                window.Title = model.Title;
+                                window.Closed += (s, e) =>
+                                {
+                                    viewModel.OnClose();
+                                    App.ShutDown();
+                                };
+                                viewModel.Load(model);
+                                window.Show();
+                            }
+                        }
+                    }
+                }
+                else if (StartFlags.AppUpdate)
+                {
+                    var m_window = Services.GetRequiredService<MainWindow>();
+                    m_window.Activate();
+                    Services.GetRequiredService<IMainNavigator>().NavigateTo(ContentPageType.appupdate);
+                }
+                else
+                {
+                    //TODO
+                }
+            }
+            else
+            {
+                var m_window = Services.GetRequiredService<MainWindow>();
+                m_window.Activate();
+            }
+        }
+
+        private IServiceProvider ConfigureServices()
+        {
+            var provider = new ServiceCollection()
+                // Singleton
+                .AddSingleton<IDesktopCoreClient, WinDesktopCoreClient>()
+                .AddSingleton<IUserSettingsClient, UserSettingsClient>()
+                .AddSingleton<IDisplayManagerClient, DisplayManagerClient>()
+                .AddSingleton<ICommandsClient, CommandsClient>()
+                .AddSingleton<IAppUpdaterClient, AppUpdaterClient>()
+                .AddSingleton<IDialogService, DialogService>()
+                .AddSingleton<IDispatcherService, DispatcherService>()
+                .AddSingleton<IResourceService, ResourceService>()
+                .AddSingleton<IMainNavigator, MainNavigator>()
+                .AddSingleton<MainWindow>()
+                .AddSingleton<MainViewModel>()
+                .AddSingleton<LibraryViewModel>() //Storing and tracking library items.
+                .AddSingleton<AppUpdateViewModel>()
+                // Scoped
+                .AddScoped<IDialogNavigator, DialogNavigator>()
+                // Transient
+                .AddTransient<AboutViewModel>()
+                .AddTransient<CustomiseWallpaperViewModel>()
+                .AddTransient<AddWallpaperViewModel>()
+                .AddTransient<ControlPanelViewModel>()
+                .AddTransient<ScreensaverLayoutViewModel>()
+                .AddTransient<WallpaperLayoutViewModel>()
+                .AddTransient<ChooseDisplayViewModel>()
+                .AddTransient<FindMoreAppsViewModel>()
+                .AddTransient<AppThemeViewModel>()
+                .AddTransient<AddWallpaperCreateViewModel>()
+                .AddTransient<SettingsGeneralViewModel>()
+                .AddTransient<SettingsPerformanceViewModel>()
+                .AddTransient<SettingsWallpaperViewModel>()
+                .AddTransient<SettingsScreensaverViewModel>()
+                .AddTransient<SettingsSystemViewModel>()
+                .AddTransient<ShareWallpaperViewModel>()
+                .AddTransient<AddWallpaperDataViewModel>()
+                .AddTransient<IFileService, FileService>()
+                .AddTransient<IApplicationsFactory, ApplicationsFactory>()
+                .AddTransient<IApplicationsRulesFactory, ApplicationsRulesFactory>()
+                .AddTransient<IWallpaperLibraryFactory, WallpaperLibraryFactory>()
+                .AddTransient<IAppThemeFactory, AppThemeFactory>()
+                .AddTransient<IDownloadService, HttpDownloadService>()
+                .AddTransient<IMediaFormatConverter, MediaFormatConverter>()
+                .AddTransient<IAudioDeviceFactory, AudioDeviceFactory>()
+                //https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests
+                .AddHttpClient()
+                .BuildServiceProvider();
+
+            return provider;
+        }
+
+        //Cannot change runtime.
+        //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/4474
+        private void SetAppTheme(Models.Enums.AppTheme theme)
+        {
+            switch (theme)
+            {
+                case Models.Enums.AppTheme.Auto:
+                    //Nothing
+                    break;
+                case Models.Enums.AppTheme.Light:
+                    this.RequestedTheme = ApplicationTheme.Light;
+                    break;
+                case Models.Enums.AppTheme.Dark:
+                    this.RequestedTheme = ApplicationTheme.Dark;
+                    break;
+            }
+        }
+
+        //Not working ugh..
+        //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/5221
+        private void SetupUnhandledExceptionLogging()
+        {
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+                LogUnhandledException((Exception)e.ExceptionObject);
+
+            TaskScheduler.UnobservedTaskException += (s, e) =>
+                LogUnhandledException(e.Exception);
+
+            this.UnhandledException += (s, e) =>
+                LogUnhandledException(e.Exception);
+
+            Windows.ApplicationModel.Core.CoreApplication.UnhandledErrorDetected += (s, e) =>
+                LogUnhandledException(e.UnhandledError);
+        }
+
+        private void LogUnhandledException<T>(T exception) => Logger.Error(exception);
+
+        public static void ShutDown()
+        {
+            try
+            {
+                ((ServiceProvider)App.Services)?.Dispose();
+            }
+            catch (InvalidOperationException) { /* not initialised */ }
+
+            //Stackoverflow exception :L
+            //Note: Exit() does not work without Window: https://github.com/microsoft/microsoft-ui-xaml/issues/5931
+            //((App)Current).Exit();
+        }
+    }
+}

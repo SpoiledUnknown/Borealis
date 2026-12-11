@@ -1,0 +1,122 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.18362.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <StartupObject></StartupObject>
+    <ApplicationIcon>appicon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyVersion>2.2.1.5</AssemblyVersion>
+    <Platforms>AnyCPU;x64</Platforms>
+    <!-- .NET 9 Win10 issue, ref: https://github.com/rocksdanister/lively/issues/3028 -->
+    <CETCompat>false</CETCompat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile></DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DocumentationFile />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Plugins\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Plugins\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Bundle\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Plugins\Mpv\LivelyProperties.json" />
+    <None Remove="Assets\Plugins\Mpv\LivelyProperties.loc.json" />
+    <None Remove="Nlog.config" />
+    <None Remove="Resources\appicon_96.png" />
+    <None Remove="Resources\splash.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Plugins\Mpv\LivelyProperties.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Plugins\Mpv\LivelyProperties.loc.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Nlog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GrpcDotNetNamedPipes" Version="3.1.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.9.1" />
+    <PackageReference Include="NLog" Version="6.0.6" />
+    <PackageReference Include="RawInput.Sharp" Version="0.1.3" />
+    <PackageReference Include="Sentinel.NLogViewer" Version="2.0.1" />
+    <PackageReference Include="WinEventHook" Version="0.3.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Borealis.Common.Services\Borealis.Common.Services.csproj" />
+    <ProjectReference Include="..\Borealis.Grpc.Common\Borealis.Grpc.Common.csproj" />
+    <ProjectReference Include="..\Borealis.Models\Borealis.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\appicon_96.png" />
+    <Resource Include="Resources\splash.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Icons.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Icons.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Icons.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Icons.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="StagePlugins" AfterTargets="Build">
+    <PropertyGroup>
+      <_UiSourceDir Condition="Exists('..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
+      <_WebView2SourceDir Condition="Exists('..\Borealis.Player.WebView2\bin\x64\$(Configuration)\net472\Borealis.Player.WebView2.exe')">..\Borealis.Player.WebView2\bin\x64\$(Configuration)\net472</_WebView2SourceDir>
+      <_WebView2SourceDir Condition="'$(_WebView2SourceDir)' == '' And Exists('..\Borealis.Player.WebView2\bin\$(Configuration)\net472\Borealis.Player.WebView2.exe')">..\Borealis.Player.WebView2\bin\$(Configuration)\net472</_WebView2SourceDir>
+      <_VlcSourceDir Condition="Exists('..\Borealis.Player.Vlc\bin\x64\$(Configuration)\net472\Borealis.Player.Vlc.exe')">..\Borealis.Player.Vlc\bin\x64\$(Configuration)\net472</_VlcSourceDir>
+      <_VlcSourceDir Condition="'$(_VlcSourceDir)' == '' And Exists('..\Borealis.Player.Vlc\bin\$(Configuration)\net472\Borealis.Player.Vlc.exe')">..\Borealis.Player.Vlc\bin\$(Configuration)\net472</_VlcSourceDir>
+      <_WatchdogSourceExe Condition="Exists('..\Borealis.Utility.Watchdog\bin\x64\$(Configuration)\net472\Borealis.Utility.Watchdog.exe')">..\Borealis.Utility.Watchdog\bin\x64\$(Configuration)\net472\Borealis.Utility.Watchdog.exe</_WatchdogSourceExe>
+      <_WatchdogSourceExe Condition="'$(_WatchdogSourceExe)' == '' And Exists('..\Borealis.Utility.Watchdog\bin\$(Configuration)\net472\Borealis.Utility.Watchdog.exe')">..\Borealis.Utility.Watchdog\bin\$(Configuration)\net472\Borealis.Utility.Watchdog.exe</_WatchdogSourceExe>
+    </PropertyGroup>
+    <ItemGroup>
+      <_UiFiles Include="$(_UiSourceDir)\**\*" Condition="'$(_UiSourceDir)' != ''" />
+      <_WebView2Files Include="$(_WebView2SourceDir)\**\*" Condition="'$(_WebView2SourceDir)' != ''" />
+      <_VlcFiles Include="$(_VlcSourceDir)\**\*" Condition="'$(_VlcSourceDir)' != ''" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_UiFiles)" DestinationFiles="@(_UiFiles->'$(TargetDir)plugins\UI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_UiFiles)' != ''" />
+    <Copy SourceFiles="@(_WebView2Files)" DestinationFiles="@(_WebView2Files->'$(TargetDir)plugins\webview2\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_WebView2Files)' != ''" />
+    <Copy SourceFiles="@(_VlcFiles)" DestinationFiles="@(_VlcFiles->'$(TargetDir)plugins\libvlc\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_VlcFiles)' != ''" />
+    <Copy SourceFiles="$(_WatchdogSourceExe)" DestinationFiles="$(TargetDir)plugins\Watchdog\Borealis.Watchdog.exe" SkipUnchangedFiles="true" Condition="'$(_WatchdogSourceExe)' != ''" />
+  </Target>
+
+</Project>
