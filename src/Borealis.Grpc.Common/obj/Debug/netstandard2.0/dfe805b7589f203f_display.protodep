@@ -1,0 +1,3 @@
+obj\Debug\netstandard2.0\Proto/Display.cs \
+obj\Debug\netstandard2.0\Proto/DisplayGrpc.cs: C:/Users/spoil/.nuget/packages/grpc.tools/2.86.0/build/native/include/google/protobuf/empty.proto\
+ Proto/display.proto

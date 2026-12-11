@@ -1,0 +1,11 @@
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.csproj.AssemblyReference.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.AssemblyInfoInputs.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.AssemblyInfo.cs
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.csproj.CoreCompileInputs.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.sourcelink.json
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\bin\Debug\netstandard2.0\Borealis.Models.deps.json
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\bin\Debug\netstandard2.0\Borealis.Models.dll
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\bin\Debug\netstandard2.0\Borealis.Models.pdb
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.dll
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Models\obj\Debug\netstandard2.0\Borealis.Models.pdb

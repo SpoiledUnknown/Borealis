@@ -1,0 +1,3 @@
+obj\x64\Debug\netstandard2.0\Proto/Commands.cs \
+obj\x64\Debug\netstandard2.0\Proto/CommandsGrpc.cs: C:/Users/spoil/.gemini/antigravity/brain/5cd6398f-db16-464b-a304-fedbc6cfa661/scratch/.nuget/packages/grpc.tools/2.86.0/build/native/include/google/protobuf/empty.proto\
+ Proto/commands.proto

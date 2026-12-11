@@ -1,0 +1,11 @@
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.csproj.AssemblyReference.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.GeneratedMSBuildEditorConfig.editorconfig
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.AssemblyInfoInputs.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.AssemblyInfo.cs
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.csproj.CoreCompileInputs.cache
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.sourcelink.json
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\bin\Debug\netstandard2.0\Borealis.Grpc.Common.deps.json
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\bin\Debug\netstandard2.0\Borealis.Grpc.Common.dll
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\bin\Debug\netstandard2.0\Borealis.Grpc.Common.pdb
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.dll
+D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\obj\Debug\netstandard2.0\Borealis.Grpc.Common.pdb

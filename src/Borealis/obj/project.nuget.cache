@@ -1,0 +1,1857 @@
+{
+  "version": 2,
+  "dgSpecHash": "XYgpjchlUTQ=",
+  "success": true,
+  "projectFilePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\spoil\\.nuget\\packages\\commandlineparser\\2.9.1\\commandlineparser.2.9.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\google.protobuf\\3.38.0-rc1\\google.protobuf.3.38.0-rc1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\grpc.core.api\\2.85.0\\grpc.core.api.2.85.0.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\grpcdotnetnamedpipes\\3.1.0\\grpcdotnetnamedpipes.3.1.0.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\magick.net-q8-anycpu\\14.9.1\\magick.net-q8-anycpu.14.9.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\magick.net.core\\14.9.1\\magick.net.core.14.9.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\mathnet.numerics\\5.0.0\\mathnet.numerics.5.0.0.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.configuration\\11.0.1\\microsoft.extensions.configuration.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.configuration.binder\\11.0.1\\microsoft.extensions.configuration.binder.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\11.0.1\\microsoft.extensions.dependencyinjection.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.diagnostics\\11.0.1\\microsoft.extensions.diagnostics.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.http\\11.0.1\\microsoft.extensions.http.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.logging\\11.0.1\\microsoft.extensions.logging.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\11.0.1\\microsoft.extensions.options.configurationextensions.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio\\2.2.1\\naudio.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.asio\\2.2.1\\naudio.asio.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.core\\2.2.1\\naudio.core.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.midi\\2.2.1\\naudio.midi.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.wasapi\\2.2.1\\naudio.wasapi.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.winforms\\2.2.1\\naudio.winforms.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\naudio.winmm\\2.2.1\\naudio.winmm.2.2.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\newtonsoft.json\\14.0.1-beta2\\newtonsoft.json.14.0.1-beta2.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\nlog\\6.0.6\\nlog.6.0.6.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\npsmlib\\0.9.14\\npsmlib.0.9.14.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\octokit\\14.0.0\\octokit.14.0.0.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\rawinput.sharp\\0.1.3\\rawinput.sharp.0.1.3.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\sentinel.nlogviewer\\2.0.1\\sentinel.nlogviewer.2.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\sharpziplib\\1.4.2\\sharpziplib.1.4.2.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\system.management\\11.0.1\\system.management.11.0.1.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\system.reactive\\5.0.0\\system.reactive.5.0.0.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\taskscheduler\\2.8.7\\taskscheduler.2.8.7.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\uachelper\\1.3.0.5\\uachelper.1.3.0.5.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\wineventhook\\0.3.6\\wineventhook.0.3.6.nupkg.sha512",
+    "C:\\Users\\spoil\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.18362.87\\microsoft.windows.sdk.net.ref.10.0.18362.87.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-26qp-ffjh-2x4v",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-273h-m46v-96q4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-2gq3-ww97-wfjm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2hhq-c99x-492r",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2rgj-gx5x-f62w",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-36wm-hprc-mcf5",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-39h3-g67r-7g3c",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-3j4x-rwrx-xxj9",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-3mwp-xqp2-q6ph",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-3q5f-gmjc-38r8",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-422r-8c97-xcg4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-42p5-62qq-mmh7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-44cp-c3ww-9rv5",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-467j-76j7-5885",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-493f-jh8w-qhx3",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-4g75-9r48-jf92",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-4v89-6mgq-6rgc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-533m-3wf6-c33v",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-543g-8grm-9cw6",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5592-p365-24xh",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-56jp-jfqg-f8f4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-56m6-8q75-f2rw",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5ggv-92r5-cp4p",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5r4x-w6p5-222q",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5v62-8fq6-cp9m",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5vx3-wx4q-6cj8",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-5xg3-585r-9jh5",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6gxq-f64p-5w6f",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-6hjr-v6g4-3fm8",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6j5f-24fw-pqp4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-6jwg-7q3p-5fqm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-6p22-q7w5-33pg",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-6vxp-gfwf-hcr9",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-72hf-fj62-w6j4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-7355-pwx2-pm84",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-76q6-2p6h-xjqr",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-782x-jh29-9mf7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-7c7m-fpjw-gwcq",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-7gg8-qqx7-92g5",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-7h7q-j33q-hvpf",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-7rvh-xqp3-pr8j",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-7wff-wpr6-vmhm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-82mp-vp5c-9pf7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-8793-7xv6-82cf",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-8g53-9m3c-69xg",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-8jvj-p28h-9gm7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-8mpr-6xr2-chhc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-8pj9-6897-74xc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-8vfj-q2cp-5m5j",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-932h-jw47-73jm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-96pc-27rx-pr36",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-98cp-rj9f-6v5g",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-99w9-hv66-rfv7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-9r56-3gjq-hqf7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-9vj4-wc7r-p844",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-c4v7-w88g-m6c4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-cqw9-w2m7-r2m2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-cr67-pvmx-2pp2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-cr6r-hmj8-pr7r",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-cvhv-g4rq-3hmw",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-cwpj-h54c-xjpx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-f4qm-vj5j-9xpw",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-f5m7-cqgw-8hm7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-ff5c-8x9r-8qcw",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-fpvf-frm6-625q",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-fwqw-2x5x-w566",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-fwvm-ggf6-2p4x",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-g22q-f7gc-5jhr",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-g2pr-qxjg-7r2w",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-g5mf-wqq5-vwg6",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gc62-2v5p-qpmp",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gm37-qx7w-p258",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-gq5v-qf8q-fp77",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwr3-x37h-h84v",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gxcx-qjqp-8vjw",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-h22j-f9xw-xjjm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-h36c-3666-h489",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-h58x-r7f7-rh84",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-h5r4-w88w-7ccr",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-h7f2-f9cc-h2gv",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-h95r-c8c7-mrwx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-hc76-7mpc-qjqh",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hffp-q43q-qq76",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-hwf3-r46v-5ggx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-j8rh-v2r8-v94x",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-j989-f892-2335",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-jcqp-6r6f-3mfx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-jfq9-q63x-rc63",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-jqq5-8px3-9m6m",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-jv4p-gjwq-9r2j",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-jvgr-9ph5-m8v4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-m596-67p7-69wh",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-mqfc-82jx-3mr2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-mrmj-x24c-wwcv",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-mw3m-pqr2-qv7c",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-mx48-2qq3-23hf",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-p27m-hp98-6637",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-p33r-fqw2-rqmm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-p863-5fgm-rgq4",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-p93h-f2jc-477j",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-p9rq-q46c-g4x6",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-pcvx-ph33-r5vv",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-pfvh-m9xv-8966",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-pjxj-pchx-4c3m",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-pmpg-6pww-fg6q",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-pmq6-8289-hx3v",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-pqgj-2p96-rx85",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-pwg5-6jfc-crvh",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-px7q-ggqj-hcf2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-q62c-h75r-2xhc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-q8h3-jv9v-57qx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-qh5g-q395-cx4j",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-qhmf-7fc4-8q3h",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-qmw5-2p58-xvrc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-qp59-x883-77qv",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-qpg4-j99f-8xcg",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-qpgx-jfcq-r59f",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-qv2q-c278-pch5",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-qvxh-prvr-85w2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-r39q-jr8h-gcq2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-r628-69v2-2f9c",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-r83h-crwp-3vm7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-r99p-5442-q2x2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rcr6-g7jc-f57g",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqq8-jh93-f4vg",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-rvhp-75f6-9jqh",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rw6c-xp26-225v",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-v3j6-27vc-7pw2",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-v67w-737x-v2c9",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-v7g2-m8c5-mf84",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-v994-63cg-9wj3",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-vf33-6r7x-66xx",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-vghg-5jrg-2398",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-vhqj-f5cj-9x8h",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vhrh-72hq-w8m7",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vpxv-r9pg-7gpr",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-w54j-7wpm-crhj",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-w8mw-frc6-r7m8",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wfx3-6g53-9fgc",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wg3g-gvx5-2pmv",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wgxp-q8xq-wpp9",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-wj8w-pjxf-9g4f",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wrhr-rf8j-r842",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-x928-4434-crqj",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-x9h5-r9v2-vcww",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-xcjm-wqff-m669",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-xg29-8ghv-v4xr",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-xgm3-v4r9-wfgm",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1901",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-xpg8-7m6m-jf56",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-xwc6-v6g8-pw2h",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Magick.NET-Q8-AnyCPU' 14.9.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-xxw5-m53x-j38c",
+      "projectPath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Development\\DotNet\\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\\src\\Borealis\\Borealis.csproj",
+      "libraryId": "Magick.NET-Q8-AnyCPU",
+      "targetGraphs": [
+        "net11.0-windows10.0.18362.0"
+      ]
+    }
+  ]
+}
