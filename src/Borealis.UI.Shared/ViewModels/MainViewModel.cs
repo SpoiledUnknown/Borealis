@@ -75,12 +75,14 @@ namespace Borealis.UI.Shared.ViewModels
             appUpdater.UpdateChecked += AppUpdater_UpdateChecked;
             i18n.CultureChanged += I18n_CultureChanged;
 
-            // For SelectedItem: OpenHomeCommand() in NavigationView.Loaded since INavigator.Frame needs to be initialized.
+            // For SelectedItem: OpenHomeCommand() in Root.Loaded since INavigator.Frame needs to be initialized.
             MenuItems = new(GetPages());
             WallpaperCount = desktopCore.Wallpapers.Count;
             IsUpdatedNotify = userSettings.Settings.IsUpdatedNotify;
             IsUpdateAvailable = appUpdater.Status == AppUpdateStatus.available;
             SearchPlaceholderText = GetSearchPlaceholderText();
+            LibraryTabTitle = GetPageName(ContentPageType.library);
+            SettingsTabTitle = i18n.GetString("TitleSettings");
 
             i18n.SetCulture(userSettings.Settings.Language);
             _ = SetAppTheme(userSettings.Settings.ApplicationThemeBackground);
@@ -106,6 +108,12 @@ namespace Borealis.UI.Shared.ViewModels
         }
 
         [ObservableProperty]
+        private string libraryTabTitle;
+
+        [ObservableProperty]
+        private string settingsTabTitle;
+
+        [ObservableProperty]
         private string searchPlaceholderText;
 
         [ObservableProperty]
@@ -115,7 +123,10 @@ namespace Borealis.UI.Shared.ViewModels
         private bool isWebView2Installing;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsLibraryPage))]
         private bool isSettingsPage;
+
+        public bool IsLibraryPage => !IsSettingsPage;
 
         [ObservableProperty]
         private bool isUpdatedNotify;
@@ -177,6 +188,8 @@ namespace Borealis.UI.Shared.ViewModels
         private void I18n_CultureChanged(object sender, string e)
         {
             SearchPlaceholderText = GetSearchPlaceholderText();
+            LibraryTabTitle = GetPageName(ContentPageType.library);
+            SettingsTabTitle = i18n.GetString("TitleSettings");
             foreach (var item in MenuItems)
                 item.Name = GetPageName(item.PageType);
 
@@ -188,10 +201,6 @@ namespace Borealis.UI.Shared.ViewModels
             dispatcher.TryEnqueue(() =>
             {
                 IsUpdateAvailable = e.UpdateStatus == AppUpdateStatus.available;
-                if (IsSettingsPage)
-                    return;
-
-                MenuItems.First(x => x.PageType == ContentPageType.appupdate).IsAlert = IsUpdateAvailable;
             });
         }
 
@@ -261,10 +270,12 @@ namespace Borealis.UI.Shared.ViewModels
             await dialogService.ShowControlPanelDialogAsync();
         }
 
+        public event EventHandler RequestOpenUpdates;
+
         [RelayCommand]
         private void OpenUpdate()
         {
-            navigator.NavigateTo(ContentPageType.appupdate);
+            RequestOpenUpdates?.Invoke(this, EventArgs.Empty);
         }
 
         [RelayCommand]
@@ -489,20 +500,11 @@ namespace Borealis.UI.Shared.ViewModels
         private MainNavigationItem[] GetPages()
         {
             return [
-                new() { Name = GetPageName(ContentPageType.library), Glyph = "\uE8A9", PageType = ContentPageType.library},
-                new()
-                {
-                    Name = GetPageName(ContentPageType.appupdate),
-                    Glyph = "\uE777",
-                    PageType = ContentPageType.appupdate,
-                    IsAlert = appUpdater.Status == AppUpdateStatus.available,
-                    Alert = 1
-                },
-                new() { Name = GetPageName(ContentPageType.settingsGeneral), PageType = ContentPageType.settingsGeneral },
-                new() { Name = GetPageName(ContentPageType.settingsPerformance), PageType = ContentPageType.settingsPerformance },
-                new() { Name = GetPageName(ContentPageType.settingsWallpaper), PageType = ContentPageType.settingsWallpaper },
-                new() { Name = GetPageName(ContentPageType.settingsScreensaver), PageType = ContentPageType.settingsScreensaver },
-                new() { Name = GetPageName(ContentPageType.settingsSystem), PageType = ContentPageType.settingsSystem }
+                new() { Name = GetPageName(ContentPageType.settingsGeneral), Glyph = "\uE713", PageType = ContentPageType.settingsGeneral },
+                new() { Name = GetPageName(ContentPageType.settingsPerformance), Glyph = "\uEC4A", PageType = ContentPageType.settingsPerformance },
+                new() { Name = GetPageName(ContentPageType.settingsWallpaper), Glyph = "\uE8B9", PageType = ContentPageType.settingsWallpaper },
+                new() { Name = GetPageName(ContentPageType.settingsScreensaver), Glyph = "\uE7F4", PageType = ContentPageType.settingsScreensaver },
+                new() { Name = GetPageName(ContentPageType.settingsSystem), Glyph = "\uE770", PageType = ContentPageType.settingsSystem }
             ];
         }
 

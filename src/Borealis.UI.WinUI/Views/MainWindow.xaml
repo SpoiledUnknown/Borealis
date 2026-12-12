@@ -40,31 +40,99 @@
             <customConverters:BoolToBackButtonVisibilityConverter x:Key="BoolToBackButtonVisibilityConverter" />
             <customConverters:UriToBitmapImageConverter x:Key="UriToBitmapImageConverter" />
             <customConverters:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <customConverters:StringToInfoBarSeverityIconConverter x:Key="StringToInfoBarSeverityIconConverter" />
 
-            <!--  Why? Setting FontIcon Visibility to Collapsed still leaves empty space.  -->
-            <DataTemplate x:Key="NavigationMainMenuItemTemplate">
-                <NavigationViewItem
-                    Content="{Binding Name}"
-                    Tag="{Binding PageType}"
-                    Visibility="{Binding DataContext.IsSettingsPage, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Reverse}">
-                    <NavigationViewItem.InfoBadge>
-                        <InfoBadge Visibility="{Binding IsAlert, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Value="{Binding Alert}" />
-                    </NavigationViewItem.InfoBadge>
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="{Binding Glyph}" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </DataTemplate>
-            <DataTemplate x:Key="NavigationSettingMenuItemTemplate">
-                <NavigationViewItem
-                    Content="{Binding Name}"
-                    Tag="{Binding PageType}"
-                    Visibility="{Binding DataContext.IsSettingsPage, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-            </DataTemplate>
-            <helper:NavigationMenuItemTemplateSelector
-                x:Key="NavigationMenuItemTemplateSelector"
-                MainTemplate="{StaticResource NavigationMainMenuItemTemplate}"
-                SettingsTemplate="{StaticResource NavigationSettingMenuItemTemplate}" />
+            <Style x:Key="TitleBarNavTabStyle" TargetType="RadioButton">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Padding" Value="12,5" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid
+                                x:Name="RootGrid"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                                <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                                <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                                <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                                <Setter Target="SelectionIndicator.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter
+                                    x:Name="ContentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{TemplateBinding Foreground}" />
+                                <Border
+                                    x:Name="SelectionIndicator"
+                                    Width="20"
+                                    Height="2.5"
+                                    Margin="0,0,0,2"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="1.5"
+                                    Visibility="Collapsed" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TitleBarIconButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Width" Value="34" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
         </Grid.Resources>
 
         <Interactivity:Interaction.Behaviors>
@@ -97,9 +165,9 @@
                 <ColumnDefinition x:Name="LeftPaddingColumn" Width="0" />
                 <ColumnDefinition x:Name="IconColumn" Width="Auto" />
                 <ColumnDefinition x:Name="TitleColumn" Width="Auto" />
-                <ColumnDefinition x:Name="LeftDragColumn" Width="*" />
-                <ColumnDefinition x:Name="SearchColumn" Width="Auto" />
-                <ColumnDefinition x:Name="RightDragColumn" Width="*" />
+                <ColumnDefinition x:Name="NavTabsColumn" Width="Auto" />
+                <ColumnDefinition x:Name="DragColumn" Width="*" />
+                <ColumnDefinition x:Name="ToolbarColumn" Width="Auto" />
                 <ColumnDefinition x:Name="RightPaddingColumn" Width="0" />
             </Grid.ColumnDefinitions>
             <Image
@@ -107,29 +175,233 @@
                 Grid.Column="1"
                 Width="16"
                 Height="16"
-                Margin="8,0,0,0"
+                Margin="12,0,0,0"
                 Source="ms-appx:///Assets/icon-lively-48.png" />
             <TextBlock
                 x:Name="TitleTextBlock"
                 Grid.Column="2"
-                Margin="4,0,0,0"
+                Margin="8,0,14,0"
                 VerticalAlignment="Center"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 Text="Borealis" />
-            <AutoSuggestBox
-                x:Name="SearchBox"
-                x:Uid="SearchBox"
-                Grid.Column="4"
-                Width="360"
-                Margin="4,0"
+
+            <!--  Primary Navigation Tabs  -->
+            <StackPanel
+                Grid.Column="3"
                 VerticalAlignment="Center"
-                IsEnabled="True"
-                PlaceholderText="{Binding SearchPlaceholderText, Mode=OneWay}"
-                QueryIcon="Find"
-                QuerySubmitted="AutoSuggestBox_QuerySubmitted"
-                SuggestionChosen="AutoSuggestBox_SuggestionChosen"
-                TextChanged="AutoSuggestBox_TextChanged"
-                Visibility="Visible" />
+                Orientation="Horizontal"
+                Spacing="4">
+                <RadioButton
+                    x:Name="LibraryNavTab"
+                    AutomationProperties.Name="{Binding LibraryTabTitle, Mode=OneWay}"
+                    Command="{Binding OpenHomeCommand}"
+                    Content="{Binding LibraryTabTitle, Mode=OneWay}"
+                    GroupName="MainNavTabs"
+                    IsChecked="{Binding IsLibraryPage, Mode=OneWay}"
+                    Style="{StaticResource TitleBarNavTabStyle}" />
+                <RadioButton
+                    x:Name="SettingsNavTab"
+                    AutomationProperties.Name="{Binding SettingsTabTitle, Mode=OneWay}"
+                    Command="{Binding OpenSettingsCommand}"
+                    Content="{Binding SettingsTabTitle, Mode=OneWay}"
+                    GroupName="MainNavTabs"
+                    IsChecked="{Binding IsSettingsPage, Mode=OneWay}"
+                    Style="{StaticResource TitleBarNavTabStyle}" />
+            </StackPanel>
+
+            <!--  Right Action Toolbar  -->
+            <StackPanel
+                Grid.Column="5"
+                Margin="0,0,8,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="4">
+                <!--  Global Search  -->
+                <Button
+                    x:Name="SearchButton"
+                    AutomationProperties.Name="Search"
+                    Click="SearchButton_Click"
+                    Style="{StaticResource TitleBarIconButtonStyle}"
+                    ToolTipService.ToolTip="Search (Ctrl+K)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="K" Modifiers="Control" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon FontSize="15" Glyph="&#xE721;" />
+                </Button>
+
+                <!--  Updates Popover  -->
+                <Button
+                    x:Name="UpdatesButton"
+                    AutomationProperties.Name="Updates"
+                    Click="UpdatesButton_Click"
+                    Style="{StaticResource TitleBarIconButtonStyle}">
+                    <ToolTipService.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Updates" />
+                        </ToolTip>
+                    </ToolTipService.ToolTip>
+                    <FlyoutBase.AttachedFlyout>
+                        <Flyout x:Name="UpdatesFlyout" Placement="BottomEdgeAlignedRight">
+                            <Grid
+                                Width="300"
+                                DataContext="{x:Bind appUpdateVm}"
+                                RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!--  Header: Version & Icon  -->
+                                <Grid Grid.Row="0" ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ImageIcon
+                                        Grid.Column="0"
+                                        Width="20"
+                                        Height="20"
+                                        Source="{Binding UpdateStatusSeverity, Converter={StaticResource StringToInfoBarSeverityIconConverter}, Mode=OneWay}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock FontWeight="SemiBold" Text="Borealis" />
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{Binding AppVersionText}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <!--  Status Text & Date  -->
+                                <StackPanel Grid.Row="1" Spacing="2">
+                                    <TextBlock
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        Text="{Binding UpdateStatusText}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{Binding UpdateDateText}" />
+                                </StackPanel>
+
+                                <!--  Progress Bar  -->
+                                <ProgressBar
+                                    Grid.Row="2"
+                                    IsIndeterminate="{Binding IsUpdateChecking}"
+                                    Visibility="{Binding IsUpdateChecking, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <ProgressBar
+                                    Grid.Row="2"
+                                    Visibility="{Binding IsUpdateDownloading, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    Value="{Binding CurrentProgress}" />
+
+                                <!--  Actions  -->
+                                <Grid Grid.Row="3" ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <HyperlinkButton
+                                        Grid.Column="0"
+                                        Padding="0"
+                                        VerticalAlignment="Center"
+                                        Content="GitHub Releases"
+                                        NavigateUri="https://github.com/SpoiledUnknown/Borealis/releases" />
+
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Spacing="6">
+                                        <!--  Store check  -->
+                                        <Button
+                                            x:Uid="TextUpdateCheck"
+                                            Command="{Binding OpenStorePageCommand}"
+                                            Visibility="{Binding IsWinStore, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                        <!--  Unpackaged: Download / Install / Check  -->
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="6"
+                                            Visibility="{Binding IsWinStore, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Reverse}">
+                                            <Grid Visibility="{Binding IsUpdateAvailable, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <Button
+                                                    x:Uid="TextDownload"
+                                                    Command="{Binding DownloadUpdateCommand}"
+                                                    Style="{StaticResource AccentButtonStyle}"
+                                                    Visibility="{Binding IsUpdateDownloaded, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Reverse}" />
+                                                <Button
+                                                    x:Uid="TextInstall"
+                                                    Command="{Binding InstallUpdateCommand}"
+                                                    Style="{StaticResource AccentButtonStyle}"
+                                                    Visibility="{Binding IsUpdateDownloaded, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            </Grid>
+                                            <Button
+                                                x:Uid="TextUpdateCheck"
+                                                Command="{Binding CheckUpdateCommand}"
+                                                IsEnabled="{Binding IsUpdateChecking, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Flyout>
+                    </FlyoutBase.AttachedFlyout>
+                    <Grid>
+                        <FontIcon FontSize="15" Glyph="&#xE777;" />
+                        <InfoBadge
+                            Margin="0,-4,-4,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Visibility="{Binding IsUpdateAvailable, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </Grid>
+                </Button>
+
+                <!--  Add Wallpaper  -->
+                <Button
+                    x:Name="addWallpaperLabel"
+                    AutomationProperties.Name="Add wallpaper"
+                    Command="{Binding OpenAddWallpaperCommand}"
+                    Style="{StaticResource TitleBarIconButtonStyle}">
+                    <ToolTipService.ToolTip>
+                        <ToolTip>
+                            <TextBlock x:Uid="AddWallpaperDrop" />
+                        </ToolTip>
+                    </ToolTipService.ToolTip>
+                    <FontIcon FontSize="15" Glyph="&#xE710;" />
+                </Button>
+
+                <!--  Display Selection  -->
+                <Button
+                    x:Name="controlPanelLabel"
+                    AutomationProperties.Name="{Binding WallpaperCountMessage}"
+                    Command="{Binding OpenControlPanelCommand}"
+                    Style="{StaticResource TitleBarIconButtonStyle}">
+                    <ToolTipService.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="{Binding WallpaperCountMessage}" />
+                        </ToolTip>
+                    </ToolTipService.ToolTip>
+                    <FontIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontFamily="{StaticResource CustomIconFonts}"
+                        FontSize="15"
+                        Glyph="{Binding WallpaperCountGlyph}">
+                        <animations:Explicit.Animations>
+                            <animations:AnimationSet x:Name="activeWallpaperOffsetAnimation">
+                                <animations:TranslationAnimation
+                                    From="0,0,0"
+                                    To="0,-4,0"
+                                    Duration="0:0:0.25" />
+                                <animations:TranslationAnimation
+                                    From="0,-4,0"
+                                    To="0,0,0"
+                                    Duration="0:0:0.25" />
+                            </animations:AnimationSet>
+                        </animations:Explicit.Animations>
+                    </FontIcon>
+                </Button>
+            </StackPanel>
         </Grid>
 
         <TeachingTip
@@ -142,106 +414,174 @@
             </TeachingTip.IconSource>
         </TeachingTip>
 
-        <NavigationView
-            x:Name="navView"
-            Grid.Row="1"
-            IsBackButtonVisible="{Binding IsSettingsPage, Mode=OneWay, Converter={StaticResource BoolToBackButtonVisibilityConverter}}"
-            IsBackEnabled="True"
-            IsSettingsVisible="False"
-            MenuItemTemplateSelector="{StaticResource NavigationMenuItemTemplateSelector}"
-            MenuItemsSource="{Binding MenuItems, Mode=OneWay}"
-            PaneDisplayMode="Top"
-            SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}">
-            <Interactivity:Interaction.Behaviors>
-                <Interactivity:EventTriggerBehavior EventName="BackRequested">
-                    <Interactivity:InvokeCommandAction Command="{Binding OpenHomeCommand}" />
-                </Interactivity:EventTriggerBehavior>
-            </Interactivity:Interaction.Behaviors>
-            <!--  Footer  -->
-            <NavigationView.PaneFooter>
-                <!--  Add Wallpaper  -->
-                <CommandBar
-                    Name="navCommandBar"
-                    DefaultLabelPosition="Right"
-                    Visibility="{Binding IsSettingsPage, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
-                    <AppBarButton
-                        x:Name="addWallpaperLabel"
-                        x:Uid="AddWallpaper"
-                        MaxWidth="50"
-                        Command="{Binding OpenAddWallpaperCommand}"
-                        LabelPosition="Collapsed">
-                        <ToolTipService.ToolTip>
-                            <ToolTip>
-                                <TextBlock x:Uid="AddWallpaperDrop" />
-                            </ToolTip>
-                        </ToolTipService.ToolTip>
-                        <AppBarButton.Icon>
-                            <FontIcon Glyph="&#xE710;" />
-                        </AppBarButton.Icon>
-                    </AppBarButton>
-                    <!--  Control Panel  -->
-                    <AppBarButton
-                        x:Name="controlPanelLabel"
-                        x:Uid="ActiveWallpapers"
-                        MaxWidth="50"
-                        Command="{Binding OpenControlPanelCommand}"
-                        LabelPosition="Collapsed">
-                        <ToolTipService.ToolTip>
-                            <ToolTip>
-                                <TextBlock Text="{Binding WallpaperCountMessage}" />
-                            </ToolTip>
-                        </ToolTipService.ToolTip>
-                        <AppBarButton.Icon>
-                            <FontIcon FontFamily="{StaticResource CustomIconFonts}" Glyph="{Binding WallpaperCountGlyph}">
-                                <animations:Explicit.Animations>
-                                    <animations:AnimationSet x:Name="activeWallpaperOffsetAnimation">
-                                        <animations:OffsetAnimation
-                                            From="0,0,0"
-                                            To="0,-5,0"
-                                            Duration="0:0:01" />
-                                        <animations:OffsetAnimation
-                                            From="0,-5,0"
-                                            To="0,0,0"
-                                            Duration="0:0:01" />
-                                    </animations:AnimationSet>
-                                </animations:Explicit.Animations>
-                            </FontIcon>
-                        </AppBarButton.Icon>
-                    </AppBarButton>
-                    <AppBarSeparator />
-                    <!--  Settings  -->
-                    <AppBarButton
-                        MaxWidth="50"
-                        Command="{Binding OpenSettingsCommand}"
-                        LabelPosition="Collapsed">
-                        <AppBarButton.Icon>
-                            <FontIcon Glyph="&#xE713;" />
-                        </AppBarButton.Icon>
-                    </AppBarButton>
-                    <!--  Secondary Menu  -->
-                    <CommandBar.SecondaryCommands>
-                        <!--  Issue: Language culture not changing?  -->
-                        <AppBarButton x:Uid="Theme" Command="{Binding OpenAppThemeCommand}">
-                            <AppBarButton.Icon>
-                                <FontIcon Glyph="&#xE790;" />
-                            </AppBarButton.Icon>
-                        </AppBarButton>
-                        <AppBarButton x:Uid="Help" Command="{Binding OpenHelpCommand}">
-                            <AppBarButton.Icon>
-                                <FontIcon Glyph="&#xE897;" />
-                            </AppBarButton.Icon>
-                        </AppBarButton>
-                        <AppBarButton x:Uid="About" Command="{Binding OpenAboutCommand}">
-                            <AppBarButton.Icon>
-                                <FontIcon Glyph="&#xE90A;" />
-                            </AppBarButton.Icon>
-                        </AppBarButton>
-                    </CommandBar.SecondaryCommands>
-                </CommandBar>
-            </NavigationView.PaneFooter>
-            <!--  content  -->
-            <Frame x:Name="contentFrame" />
-        </NavigationView>
+        <!--  Main Content Area  -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Settings Vertical Sidebar (Collapsed by default: 48px icons-only, Expanded: 200px)  -->
+            <Border
+                x:Name="SettingsSidebar"
+                Grid.Column="0"
+                Width="48"
+                Background="{ThemeResource LayerFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="0,0,1,0"
+                Visibility="{Binding IsSettingsPage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid RowSpacing="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Button
+                        x:Name="SettingsSidebarToggleButton"
+                        Grid.Row="0"
+                        Width="36"
+                        Height="36"
+                        Margin="6,8,6,4"
+                        Padding="0"
+                        HorizontalAlignment="Left"
+                        AutomationProperties.Name="Toggle settings navigation"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="SettingsSidebarToggleButton_Click"
+                        CornerRadius="4"
+                        ToolTipService.ToolTip="Expand navigation">
+                        <FontIcon FontSize="15" Glyph="&#xE700;" />
+                    </Button>
+
+                    <ListView
+                        x:Name="SettingsSidebarList"
+                        Grid.Row="1"
+                        Padding="4,0"
+                        ItemsSource="{Binding MenuItems, Mode=OneWay}"
+                        SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}"
+                        SelectionMode="Single">
+                        <ListView.ItemContainerStyle>
+                            <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                <Setter Property="MinHeight" Value="38" />
+                                <Setter Property="Padding" Value="8,0" />
+                                <Setter Property="Margin" Value="0,2" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    AutomationProperties.Name="{Binding Name}"
+                                    ColumnSpacing="12"
+                                    ToolTipService.ToolTip="{Binding Name}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon
+                                        Grid.Column="0"
+                                        HorizontalAlignment="Center"
+                                        FontSize="15"
+                                        Glyph="{Binding Glyph}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Name}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <Frame x:Name="contentFrame" Grid.Column="1" />
+        </Grid>
+
+        <!--  Global Search Overlay  -->
+        <Grid
+            x:Name="GlobalSearchOverlay"
+            Grid.RowSpan="2"
+            Background="#80000000"
+            PointerPressed="GlobalSearchOverlay_PointerPressed"
+            Visibility="Collapsed">
+            <Border
+                Width="520"
+                MaxWidth="560"
+                MaxHeight="440"
+                Margin="16,64,16,16"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                PointerPressed="GlobalSearchCard_PointerPressed">
+                <Grid Padding="12" RowSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBox
+                        x:Name="GlobalSearchBox"
+                        Grid.Row="0"
+                        AutomationProperties.Name="Global search"
+                        KeyDown="GlobalSearchBox_KeyDown"
+                        PlaceholderText="Search wallpapers, settings, or actions..."
+                        TextChanged="GlobalSearchBox_TextChanged" />
+                    <ListView
+                        x:Name="GlobalSearchResultsList"
+                        Grid.Row="1"
+                        MaxHeight="340"
+                        IsItemClickEnabled="True"
+                        ItemClick="GlobalSearchResultsList_ItemClick"
+                        KeyDown="GlobalSearchResultsList_KeyDown"
+                        SelectionMode="Single">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="4,6" ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon
+                                        Grid.Column="0"
+                                        FontSize="15"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Glyph="{Binding Glyph}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock
+                                            Style="{StaticResource BodyTextBlockStyle}"
+                                            Text="{Binding Title}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{Binding Subtitle}"
+                                            TextTrimming="CharacterEllipsis"
+                                            Visibility="{Binding Subtitle, Converter={StaticResource StringVisibilityConverter}}" />
+                                    </StackPanel>
+                                    <Border
+                                        Grid.Column="2"
+                                        Padding="6,2"
+                                        VerticalAlignment="Center"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="4">
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{Binding Category}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+        </Grid>
         <!--  Show Errors  -->
         <InfoBar
             Title="{Binding ErrorNotification.Title}"

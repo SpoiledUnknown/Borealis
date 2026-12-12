@@ -114,7 +114,7 @@ namespace Borealis.UI.WinUI
                 {
                     var m_window = Services.GetRequiredService<MainWindow>();
                     m_window.Activate();
-                    Services.GetRequiredService<IMainNavigator>().NavigateTo(ContentPageType.appupdate);
+                    m_window.DispatcherQueue.TryEnqueue(() => m_window.OpenUpdatesAndCheck());
                 }
                 else
                 {

@@ -79,10 +79,8 @@ namespace Borealis.UI.WinUI.Extensions
             ColumnDefinition leftPaddingColumn,
             ColumnDefinition iconColumn,
             ColumnDefinition titleColumn,
-            ColumnDefinition leftDragColumn,
-            ColumnDefinition rightDragColumn,
-            ColumnDefinition searchColumn,
-            TextBlock titleTextBlock,
+            ColumnDefinition navTabsColumn,
+            ColumnDefinition dragColumn,
             Grid appTitleBar)
         {
             if (!AppWindowTitleBar.IsCustomizationSupported())
@@ -97,31 +95,28 @@ namespace Borealis.UI.WinUI.Extensions
                 rightPaddingColumn.Width = new GridLength(appWindow.TitleBar.RightInset / scaleAdjustment);
                 leftPaddingColumn.Width = new GridLength(appWindow.TitleBar.LeftInset / scaleAdjustment);
 
-                List<Windows.Graphics.RectInt32> dragRectsList = new();
+                var dragX = (int)((leftPaddingColumn.ActualWidth
+                                  + iconColumn.ActualWidth
+                                  + titleColumn.ActualWidth
+                                  + navTabsColumn.ActualWidth) * scaleAdjustment);
+                var dragWidth = (int)(dragColumn.ActualWidth * scaleAdjustment);
+                var dragHeight = (int)(appTitleBar.ActualHeight * scaleAdjustment);
 
-                Windows.Graphics.RectInt32 dragRectL;
-                dragRectL.X = (int)((leftPaddingColumn.ActualWidth) * scaleAdjustment);
-                dragRectL.Y = 0;
-                dragRectL.Height = (int)(appTitleBar.ActualHeight * scaleAdjustment);
-                dragRectL.Width = (int)((iconColumn.ActualWidth
-                                        + titleColumn.ActualWidth
-                                        + leftDragColumn.ActualWidth) * scaleAdjustment);
-                dragRectsList.Add(dragRectL);
-
-                Windows.Graphics.RectInt32 dragRectR;
-                dragRectR.X = (int)((leftPaddingColumn.ActualWidth
-                                    + iconColumn.ActualWidth
-                                    + titleTextBlock.ActualWidth
-                                    + leftDragColumn.ActualWidth
-                                    + searchColumn.ActualWidth) * scaleAdjustment);
-                dragRectR.Y = 0;
-                dragRectR.Height = (int)(appTitleBar.ActualHeight * scaleAdjustment);
-                dragRectR.Width = (int)(rightDragColumn.ActualWidth * scaleAdjustment);
-                dragRectsList.Add(dragRectR);
-
-                Windows.Graphics.RectInt32[] dragRects = dragRectsList.ToArray();
-
-                appWindow.TitleBar.SetDragRectangles(dragRects);
+                if (dragWidth > 0 && dragHeight > 0)
+                {
+                    Windows.Graphics.RectInt32 dragRect = new()
+                    {
+                        X = dragX,
+                        Y = 0,
+                        Width = dragWidth,
+                        Height = dragHeight
+                    };
+                    appWindow.TitleBar.SetDragRectangles([dragRect]);
+                }
+                else
+                {
+                    appWindow.TitleBar.SetDragRectangles([]);
+                }
             }
         }
 

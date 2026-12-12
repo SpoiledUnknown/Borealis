@@ -1,6 +1,0 @@
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.csproj.AssemblyReference.cache
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.Form1.resources
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.Properties.Resources.resources
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.csproj.GenerateResource.cache
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.GeneratedMSBuildEditorConfig.editorconfig
-D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Lively\Lively.Player.WebView2\obj\x64\Debug\Lively.Player.WebView2.csproj.CoreCompileInputs.cache

@@ -1,8 +1,0 @@
-is_global = true
-build_property.RootNamespace = Borealis.Grpc.Common
-build_property.ProjectDir = D:\Development\DotNet\lively-lite-pro-max-ultimate-ultra-duo-fold-tandemoled-extreme-plus\src\Borealis.Grpc.Common\
-build_property.EnableComHosting = 
-build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.CsWinRTUseWindowsUIXamlProjections = false
-build_property.EffectiveAnalysisLevelStyle = 
-build_property.EnableCodeStyleSeverity = 

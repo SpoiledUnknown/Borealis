@@ -64,29 +64,39 @@ namespace Borealis.Common.Services
 
         public async Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
         {
-            // msix already has built-in updater Or skip on debugging.
-            if (PackageUtil.IsRunningAsPackaged || BuildInfoUtil.IsDebugBuild())
+            // msix already has built-in updater.
+            if (PackageUtil.IsRunningAsPackaged)
                 return AppUpdateStatus.notchecked;
 
             try
             {
-                await Task.Delay(fetchDelay);
+                if (fetchDelay > 0)
+                    await Task.Delay(fetchDelay);
                 var (SetupUri, SetupFileName, SetupVersion) = await GetLatestRelease(Constants.ApplicationType.IsTestBuild);
-                int verCompare = GithubUtil.CompareAssemblyVersion(SetupVersion);
-                if (verCompare > 0)
+                if (SetupVersion == null)
                 {
-                    //update available.
-                    Status = AppUpdateStatus.available;
-                }
-                else if (verCompare < 0)
-                {
-                    //beta release.
-                    Status = AppUpdateStatus.invalid;
+                    // If no releases are on GitHub yet, app is on current version.
+                    Status = AppUpdateStatus.uptodate;
+                    SetupVersion = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(0, 0, 0, 0);
                 }
                 else
                 {
-                    //up-to-date.
-                    Status = AppUpdateStatus.uptodate;
+                    int verCompare = GithubUtil.CompareAssemblyVersion(SetupVersion);
+                    if (verCompare > 0)
+                    {
+                        //update available.
+                        Status = AppUpdateStatus.available;
+                    }
+                    else if (verCompare < 0)
+                    {
+                        //beta / newer local build.
+                        Status = AppUpdateStatus.invalid;
+                    }
+                    else
+                    {
+                        //up-to-date.
+                        Status = AppUpdateStatus.uptodate;
+                    }
                 }
                 LastCheckUri = SetupUri;
                 LastCheckVersion = SetupVersion;
@@ -110,22 +120,24 @@ namespace Borealis.Common.Services
 
         public async Task<(Uri Url, string FileName, Version AppVersion)> GetLatestRelease(bool isBeta)
         {
-            var userName = "rocksdanister";
-            var repositoryName = isBeta ? "lively-beta" : "lively";
+            var userName = "SpoiledUnknown";
+            var repositoryName = "Borealis";
             var gitRelease = await GithubUtil.GetLatestRelease(userName, repositoryName);
+            if (gitRelease == null)
+                return (null, null, null);
+
             Version version = GithubUtil.GetVersion(gitRelease);
+            LastCheckChangelog = gitRelease.Body;
 
             // Get latest installer file
             var arch = GetArchSetupString(ProcessArch);
-            // Format: lively_setup_ARCH_full_vXXXX.exe, XXXX - 4 digit version no and ARCH - x86, arm64
-            var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_{arch}_full");
+            var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"borealis_setup_{arch}");
+            if (fileName == null)
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_{arch}_full");
             if (fileName == null && ProcessArch == Architecture.X64)
-            {
-                // Fallback, old updater has hardcoded arch value so for backward compatibility initially x64 setup will be named x86.
-                // In the future make an x86 installer that downloads x64 installer and installs.
-                // Lively v2.1 onwards only x64 version is available.
-                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_x86_full");
-            }
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, "lively_setup_x86_full");
+            if (fileName == null)
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, ".exe");
 
             return (url is null ? null : new Uri(url), fileName, version);
         }
