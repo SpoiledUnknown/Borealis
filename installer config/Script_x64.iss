@@ -5,6 +5,9 @@
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0"
 #endif
+#ifndef IsStandalone
+  #define IsStandalone "1"
+#endif
 #define MyAppPublisher "SpoiledUnknown"
 #define MyAppURL "https://github.com/SpoiledUnknown/Borealis"
 #define MyAppExeName "Borealis.exe"
@@ -35,7 +38,11 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ; Ask user which PrivilegesRequired on startup.
 PrivilegesRequiredOverridesAllowed=dialog
+#if Str(IsStandalone) == "1"
 OutputBaseFilename=borealis_setup_x64_full_v{#MyAppVersion}
+#else
+OutputBaseFilename=borealis_setup_x64_v{#MyAppVersion}
+#endif
 SetupIconFile=Icons\appicon_96.ico
 Compression=lzma
 ;Compression=lzma2/ultra64
@@ -97,6 +104,14 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 #if FileExists("VC\VC_redist.x64.exe")
 Source: "VC\VC_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 #endif
+#if Str(IsStandalone) == "0"
+  #if FileExists("dotnetcore\windowsdesktop-runtime-win-x64.exe")
+Source: "dotnetcore\windowsdesktop-runtime-win-x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+  #endif
+  #if FileExists("dotnetcore\netcorecheck.exe")
+Source: "dotnetcore\netcorecheck.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+  #endif
+#endif
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 Source: "Release\Borealis.exe"; DestDir: "{app}"; Flags: ignoreversion;
 Source: "Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs;
@@ -110,6 +125,11 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 ;skipifsilent
 #if FileExists("VC\VC_redist.x64.exe")
 Filename: "{tmp}\VC_redist.x64.exe"; Parameters: /install /quiet /norestart; Check: VCRedistNeedsInstall; StatusMsg: Installing Visual C++ Redistributable...
+#endif
+#if Str(IsStandalone) == "0"
+  #if FileExists("dotnetcore\windowsdesktop-runtime-win-x64.exe") && FileExists("dotnetcore\netcorecheck.exe")
+Filename: "{tmp}\windowsdesktop-runtime-win-x64.exe"; Parameters: /install /quiet /norestart; Check: NetCoreNeedsInstall('11.0.0'); StatusMsg: Installing .NET Desktop Runtime 11.0...
+  #endif
 #endif
 
 [Code]

@@ -1,4 +1,6 @@
 param(
+    [ValidateSet("", "Standalone", "FrameworkDependent")]
+    [string]$Mode = "",
     [string]$Configuration = "Release",
     [string]$Platform = "x64",
     [string]$Runtime = "win-x64",
@@ -7,12 +9,29 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+if ([string]::IsNullOrWhiteSpace($Mode)) {
+    Write-Host "Select installer build mode:" -ForegroundColor Cyan
+    Write-Host "  [1] Standalone (self-contained, includes .NET runtime - larger, works on any PC)"
+    Write-Host "  [2] FrameworkDependent (smaller, requires .NET 11 Desktop Runtime on target PC)"
+    $choice = Read-Host "Enter 1 or 2 [default: 1]"
+    if ($choice -eq "2") {
+        $Mode = "FrameworkDependent"
+    } else {
+        $Mode = "Standalone"
+    }
+}
+
+$IsSelfContained = ($Mode -eq "Standalone")
+$SelfContainedArg = if ($IsSelfContained) { "true" } else { "false" }
+$IsStandaloneDefine = if ($IsSelfContained) { "1" } else { "0" }
+
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SrcRoot = Join-Path $RepoRoot "src"
 $ReleaseDir = Join-Path $PSScriptRoot "Release"
 $PluginsDir = Join-Path $ReleaseDir "plugins"
 
 Write-Host "=== Borealis Installer Build Pipeline ===" -ForegroundColor Cyan
+Write-Host "Mode: $Mode (SelfContained=$SelfContainedArg)"
 Write-Host "RepoRoot: $RepoRoot"
 Write-Host "ReleaseDir: $ReleaseDir"
 
@@ -22,14 +41,14 @@ if (Test-Path $ReleaseDir) {
 New-Item -ItemType Directory -Path $ReleaseDir -Force | Out-Null
 New-Item -ItemType Directory -Path $PluginsDir -Force | Out-Null
 
-# 1. Publish WinUI 3 UI (self-contained, unpackaged)
-Write-Host "`n[1/5] Publishing Borealis.UI.WinUI..." -ForegroundColor Yellow
+# 1. Publish WinUI 3 UI (unpackaged)
+Write-Host "`n[1/5] Publishing Borealis.UI.WinUI ($Mode)..." -ForegroundColor Yellow
 $UiPublishDir = Join-Path $SrcRoot "Borealis.UI.WinUI\bin\$Platform\$Configuration\net11.0-windows10.0.22621.0\$Runtime\publish"
 dotnet publish (Join-Path $SrcRoot "Borealis.UI.WinUI\Borealis.UI.WinUI.csproj") `
     -c $Configuration `
     -p:Platform=$Platform `
     -r $Runtime `
-    --self-contained true `
+    --self-contained $SelfContainedArg `
     -o $UiPublishDir
 if ($LASTEXITCODE -ne 0) { throw "Failed to publish Borealis.UI.WinUI" }
 
@@ -49,16 +68,17 @@ foreach ($proj in $net472Projects) {
 dotnet publish (Join-Path $SrcRoot "Borealis.Utility.Commandline\Borealis.Utility.Commandline.csproj") `
     -c $Configuration `
     -r $Runtime `
-    --self-contained true
+    --self-contained $SelfContainedArg `
+    -p:PublishTrimmed=$SelfContainedArg
 if ($LASTEXITCODE -ne 0) { throw "Failed to publish Borealis.Utility.Commandline" }
 
 # 3. Publish Borealis core directly into installer config\Release
-Write-Host "`n[3/5] Publishing Borealis core..." -ForegroundColor Yellow
+Write-Host "`n[3/5] Publishing Borealis core ($Mode)..." -ForegroundColor Yellow
 dotnet publish (Join-Path $SrcRoot "Borealis\Borealis.csproj") `
     -c $Configuration `
     -p:Platform=$Platform `
     -r $Runtime `
-    --self-contained true `
+    --self-contained $SelfContainedArg `
     -o $ReleaseDir
 if ($LASTEXITCODE -ne 0) { throw "Failed to publish Borealis" }
 
@@ -115,7 +135,7 @@ if (-not $iscc) {
     exit 0
 }
 
-$isccArgs = @()
+$isccArgs = @("/DIsStandalone=$IsStandaloneDefine")
 $csprojPath = Join-Path $SrcRoot "Borealis\Borealis.csproj"
 [xml]$csprojXml = Get-Content $csprojPath
 $appVersion = $csprojXml.Project.PropertyGroup.AssemblyVersion | Select-Object -First 1
