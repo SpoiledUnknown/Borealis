@@ -65,11 +65,16 @@ foreach ($proj in $net472Projects) {
     if ($LASTEXITCODE -ne 0) { throw "Failed to build $proj" }
 }
 
-dotnet publish (Join-Path $SrcRoot "Borealis.Utility.Commandline\Borealis.Utility.Commandline.csproj") `
-    -c $Configuration `
-    -r $Runtime `
-    --self-contained $SelfContainedArg `
-    -p:PublishTrimmed=$SelfContainedArg
+$cmdPublishArgs = @(
+    (Join-Path $SrcRoot "Borealis.Utility.Commandline\Borealis.Utility.Commandline.csproj"),
+    "-c", $Configuration,
+    "-r", $Runtime,
+    "--self-contained", $SelfContainedArg
+)
+if (-not $IsSelfContained) {
+    $cmdPublishArgs += "-p:PublishTrimmed=false"
+}
+dotnet publish @cmdPublishArgs
 if ($LASTEXITCODE -ne 0) { throw "Failed to publish Borealis.Utility.Commandline" }
 
 # 3. Publish Borealis core directly into installer config\Release
