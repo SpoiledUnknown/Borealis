@@ -115,24 +115,15 @@ namespace Borealis.Services
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
 
-            // Update check, only create on installer build.
-            if (!PackageUtil.IsRunningAsPackaged)
+            // Update check
+            var updateTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.updateApp), null)
             {
-                var updateTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.updateApp), null)
-                {
-                    Enabled = false
-                };
-                updateTrayMenu.Click += (s, e) => runner.ShowAppUpdatePage();
-                notifyIcon.ContextMenuStrip.Items.Add(CreateToolStripSeparator(toolStripColor));
-                notifyIcon.ContextMenuStrip.Items.Add(updateTrayMenu);
-                trayMenuItems[TrayMenuItem.updateApp] = updateTrayMenu;
-            }
-
-            var reportBugTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.reportBug), Properties.Icons.icons8_website_bug_96);
-            reportBugTrayMenu.Click += (s, e) => windowService.ShowDiagnosticWindow();
+                Enabled = true
+            };
+            updateTrayMenu.Click += (s, e) => runner.ShowAppUpdatePage();
             notifyIcon.ContextMenuStrip.Items.Add(CreateToolStripSeparator(toolStripColor));
-            notifyIcon.ContextMenuStrip.Items.Add(reportBugTrayMenu);
-            trayMenuItems[TrayMenuItem.reportBug] = reportBugTrayMenu;
+            notifyIcon.ContextMenuStrip.Items.Add(updateTrayMenu);
+            trayMenuItems[TrayMenuItem.updateApp] = updateTrayMenu;
 
             var exitAppTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.exitApp), Properties.Icons.icons8_close_96);
             exitAppTrayMenu.Click += (s, e) => App.QuitApp();
@@ -261,26 +252,22 @@ namespace Borealis.Services
             if (!trayMenuItems.TryGetValue(TrayMenuItem.updateApp, out ToolStripMenuItem updateTrayMenu))
                 return;
 
+            updateTrayMenu.Enabled = true;
             switch (status)
             {
                 case AppUpdateStatus.uptodate:
-                    updateTrayMenu.Enabled = false;
                     updateTrayMenu.Text = i18n.GetString("TextUpdateUptodate");
                     break;
                 case AppUpdateStatus.available:
-                    updateTrayMenu.Enabled = true;
                     updateTrayMenu.Text = i18n.GetString("TextUpdateAvailable");
                     break;
                 case AppUpdateStatus.invalid:
-                    updateTrayMenu.Enabled = false;
-                    updateTrayMenu.Text = "Fancy~";
+                    updateTrayMenu.Text = i18n.GetString("TextUpdateCheck.Content");
                     break;
                 case AppUpdateStatus.notchecked:
-                    updateTrayMenu.Enabled = false;
-                    updateTrayMenu.Text = i18n.GetString("TextUpdateChecking");
+                    updateTrayMenu.Text = i18n.GetString("TextUpdateCheck.Content");
                     break;
                 case AppUpdateStatus.error:
-                    updateTrayMenu.Enabled = true;
                     updateTrayMenu.Text = i18n.GetString("TextupdateCheckFail");
                     break;
             }
@@ -394,14 +381,13 @@ namespace Borealis.Services
         {
             return item switch
             {
-                TrayMenuItem.openApp => i18n.GetString("TextOpenLively"),
+                TrayMenuItem.openApp => i18n.GetString("TextOpenLively").Replace("Lively", "Borealis", StringComparison.OrdinalIgnoreCase),
                 TrayMenuItem.closeWallpaper => i18n.GetString("TextCloseWallpapers"),
                 TrayMenuItem.changeWallpaper => i18n.GetString("TextChangeWallpaper"),
-                TrayMenuItem.reportBug => i18n.GetString("ReportBug/Header"),
                 TrayMenuItem.exitApp => i18n.GetString("TextExit"),
                 TrayMenuItem.pauseWallpaper => i18n.GetString("TextPauseWallpapers"),
                 TrayMenuItem.customiseWallpaper => i18n.GetString("TextCustomiseWallpaper"),
-                TrayMenuItem.updateApp => i18n.GetString("TextUpdateChecking"),
+                TrayMenuItem.updateApp => i18n.GetString("TextUpdateCheck.Content"),
                 _ => throw new NotImplementedException(),
             };
         }
@@ -412,7 +398,6 @@ namespace Borealis.Services
             openApp,
             closeWallpaper,
             changeWallpaper,
-            reportBug,
             exitApp,
             pauseWallpaper,
             customiseWallpaper,

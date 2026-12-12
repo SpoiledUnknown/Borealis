@@ -1,4 +1,0 @@
-obj\Debug\netstandard2.0\Proto/Update.cs \
-obj\Debug\netstandard2.0\Proto/UpdateGrpc.cs: C:/Users/spoil/.nuget/packages/grpc.tools/2.86.0/build/native/include/google/protobuf/empty.proto\
- C:/Users/spoil/.nuget/packages/grpc.tools/2.86.0/build/native/include/google/protobuf/timestamp.proto\
- Proto/update.proto

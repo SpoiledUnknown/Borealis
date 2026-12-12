@@ -67,6 +67,12 @@ namespace Borealis.UI.Shared.ViewModels
         }
 
         [RelayCommand]
+        private void VisitRepository()
+        {
+            LinkUtil.OpenBrowser("https://github.com/SpoiledUnknown/Borealis");
+        }
+
+        [RelayCommand]
         private void ShowDebug()
         {
             commands.ShowDebugger();

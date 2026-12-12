@@ -54,35 +54,35 @@
             </StackPanel>
         </Grid>
 
-        <controls:SettingsExpander
-            x:Uid="WallpaperLayout"
+        <StackPanel
             Grid.Row="1"
-            Margin="0,5,0,0"
-            IsExpanded="True">
-            <controls:SettingsExpander.HeaderIcon>
-                <FontIcon Glyph="&#xE90C;" />
-            </controls:SettingsExpander.HeaderIcon>
-            <controls:SettingsExpander.Items>
-                <controls:SettingsCard ContentAlignment="Left" IsEnabled="{Binding IsUpdatingWallpaperLayout, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
-                    <controls:Segmented SelectedIndex="{Binding SelectedWallpaperLayoutIndex, Mode=TwoWay}">
-                        <controls:SegmentedItem>
-                            <TextBlock>
-                                <Run x:Uid="WallpaperLayoutPerScreen" />
-                                <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{Binding SelectedItem.Screen.Index, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='({0})'}" />
-                            </TextBlock>
-                        </controls:SegmentedItem>
-                        <controls:SegmentedItem>
-                            <TextBlock x:Uid="WallpaperLayoutSpan" />
-                        </controls:SegmentedItem>
-                        <controls:SegmentedItem>
-                            <TextBlock x:Uid="WallpaperLayoutDuplicate" />
-                        </controls:SegmentedItem>
-                    </controls:Segmented>
-                </controls:SettingsCard>
-                <controls:SettingsCard ContentAlignment="Left">
-                    <CheckBox x:Uid="WallpaperLayoutScreenPicker" IsChecked="{Binding IsRememberSelectedScreen, Mode=TwoWay, Converter={StaticResource BoolNegationConverter}}" />
-                </controls:SettingsCard>
-            </controls:SettingsExpander.Items>
-        </controls:SettingsExpander>
+            Margin="0,12,0,0"
+            Spacing="10">
+            <TextBlock
+                FontWeight="SemiBold"
+                Text="Placement Method" />
+
+            <controls:Segmented
+                HorizontalAlignment="Stretch"
+                IsEnabled="{Binding IsUpdatingWallpaperLayout, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
+                SelectedIndex="{Binding SelectedWallpaperLayoutIndex, Mode=TwoWay}">
+                <controls:SegmentedItem>
+                    <TextBlock>
+                        <Run x:Uid="WallpaperLayoutPerScreen" />
+                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{Binding SelectedItem.Screen.Index, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='({0})'}" />
+                    </TextBlock>
+                </controls:SegmentedItem>
+                <controls:SegmentedItem>
+                    <TextBlock x:Uid="WallpaperLayoutSpan" />
+                </controls:SegmentedItem>
+                <controls:SegmentedItem>
+                    <TextBlock x:Uid="WallpaperLayoutDuplicate" />
+                </controls:SegmentedItem>
+            </controls:Segmented>
+
+            <CheckBox
+                x:Uid="WallpaperLayoutScreenPicker"
+                IsChecked="{Binding IsRememberSelectedScreen, Mode=TwoWay, Converter={StaticResource BoolNegationConverter}}" />
+        </StackPanel>
     </Grid>
 </Page>

@@ -16,20 +16,29 @@ namespace Borealis.Common.Helpers
         {
             var client = new GitHubClient(new ProductHeaderValue(repositoryName));
             var releases = await client.Repository.Release.GetAll(userName, repositoryName);
-            var latest = releases[0];
-
-            return latest;
+            return releases.FirstOrDefault();
         }
 
         public static (string fileName, string url) GetAssetUrl(Release release, string assetName)
         {
+            if (release?.Assets == null)
+                return (null, null);
+
             var asset = release.Assets.FirstOrDefault(x => Contains(x.Name, assetName, StringComparison.OrdinalIgnoreCase));
             return (asset?.Name, asset?.BrowserDownloadUrl);
         }
 
         public static Version GetVersion(Release release)
         {
-            return new Version(Regex.Replace(release.TagName, "[A-Za-z ]", ""));
+            if (release == null)
+                return null;
+
+            var raw = !string.IsNullOrWhiteSpace(release.TagName) ? release.TagName : release.Name;
+            if (string.IsNullOrWhiteSpace(raw))
+                return null;
+
+            var cleaned = Regex.Replace(raw.Trim(), "[A-Za-z ]", "");
+            return Version.TryParse(cleaned, out var version) ? version : null;
         }
 
         public static int CompareAssemblyVersion(Version version)

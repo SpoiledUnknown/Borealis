@@ -163,7 +163,12 @@
                     </InfoBar>
 
                     <controls:SettingsExpander x:Uid="WebBrowser" IsExpanded="True">
-                        <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedWebBrowserIndex, Mode=TwoWay}">
+                        <ComboBox
+                            MinWidth="{StaticResource SettingActionControlMinWidth}"
+                            IsEnabled="False"
+                            IsHitTestVisible="False"
+                            IsTabStop="False"
+                            SelectedIndex="{Binding SelectedWebBrowserIndex, Mode=TwoWay}">
                             <ComboBoxItem>CefSharp</ComboBoxItem>
                             <ComboBoxItem>WebView2</ComboBoxItem>
                         </ComboBox>

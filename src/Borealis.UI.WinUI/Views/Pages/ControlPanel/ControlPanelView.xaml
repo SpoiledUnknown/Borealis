@@ -8,9 +8,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:Borealis.Models.UserControls"
     MinWidth="490"
-    MinHeight="520"
+    MinHeight="445"
     MaxWidth="490"
-    MaxHeight="520"
+    MaxHeight="445"
     Loaded="ControlPanelView_Loaded"
     mc:Ignorable="d">
 
