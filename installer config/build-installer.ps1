@@ -41,16 +41,18 @@ if (Test-Path $ReleaseDir) {
 New-Item -ItemType Directory -Path $ReleaseDir -Force | Out-Null
 New-Item -ItemType Directory -Path $PluginsDir -Force | Out-Null
 
-# 1. Publish WinUI 3 UI (unpackaged)
-Write-Host "`n[1/5] Publishing Borealis.UI.WinUI ($Mode)..." -ForegroundColor Yellow
-$UiPublishDir = Join-Path $SrcRoot "Borealis.UI.WinUI\bin\$Platform\$Configuration\net11.0-windows10.0.22621.0\$Runtime\publish"
-dotnet publish (Join-Path $SrcRoot "Borealis.UI.WinUI\Borealis.UI.WinUI.csproj") `
+# 1. Build WinUI 3 UI (unpackaged) - note: dotnet publish breaks WindowsAppSDK unpackaged resources, so stage from the RID build output
+Write-Host "`n[1/5] Building Borealis.UI.WinUI ($Mode)..." -ForegroundColor Yellow
+$UiOutDir = Join-Path $SrcRoot "Borealis.UI.WinUI\bin\$Platform\$Configuration\net11.0-windows10.0.22621.0\$Runtime"
+$UiObjDir = Join-Path $SrcRoot "Borealis.UI.WinUI\obj\$Platform\$Configuration"
+if (Test-Path $UiOutDir) { Remove-Item $UiOutDir -Recurse -Force }
+if (Test-Path $UiObjDir) { Remove-Item $UiObjDir -Recurse -Force }
+dotnet build (Join-Path $SrcRoot "Borealis.UI.WinUI\Borealis.UI.WinUI.csproj") `
     -c $Configuration `
     -p:Platform=$Platform `
     -r $Runtime `
-    --self-contained $SelfContainedArg `
-    -o $UiPublishDir
-if ($LASTEXITCODE -ne 0) { throw "Failed to publish Borealis.UI.WinUI" }
+    --self-contained $SelfContainedArg
+if ($LASTEXITCODE -ne 0) { throw "Failed to build Borealis.UI.WinUI" }
 
 # 2. Build net472 players & utilities
 Write-Host "`n[2/5] Building players and utilities..." -ForegroundColor Yellow
@@ -96,7 +98,8 @@ $WatchdogTargetDir = Join-Path $PluginsDir "Watchdog"
 
 New-Item -ItemType Directory -Path $UiTargetDir, $WebView2TargetDir, $LibVlcTargetDir, $WatchdogTargetDir -Force | Out-Null
 
-Copy-Item "$UiPublishDir\*" $UiTargetDir -Recurse -Force
+robocopy $UiOutDir $UiTargetDir /E /XD publish /NFL /NDL /NJH /NJS /NC /NS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "Failed to stage Borealis.UI.WinUI (robocopy exit code $LASTEXITCODE)" }
 
 $WebView2Src = Join-Path $SrcRoot "Borealis.Player.WebView2\bin\$Platform\$Configuration\net472"
 if (-not (Test-Path (Join-Path $WebView2Src "Borealis.Player.WebView2.exe"))) {
