@@ -1,11 +1,13 @@
 ﻿; Inno Setup
 ; https://jrsoftware.org/isinfo.php
 
-#define MyAppName "Lively Wallpaper"
-#define MyAppVersion "2.2.1.4"
-#define MyAppPublisher "rocksdanister"
-#define MyAppURL "https://github.com/rocksdanister/lively"
-#define MyAppExeName "Lively.exe"
+#define MyAppName "Borealis"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.0.0"
+#endif
+#define MyAppPublisher "SpoiledUnknown"
+#define MyAppURL "https://github.com/SpoiledUnknown/Borealis"
+#define MyAppExeName "Borealis.exe"
 
 [CustomMessages]
 english.DeleteEverythigMsgBox=Do you want to delete data folder?
@@ -17,7 +19,7 @@ korean.DeleteEverythigMsgBox=데이터 폴더를 삭제하시겠습니까?
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{E3E43E1B-DEC8-44BF-84A6-243DBA3F2CB1}}
+AppId={{9F4D2A7C-6E1B-4C8A-9B53-8E2D4A1F7C09}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 ;AppVerName={#MyAppName} {#MyAppVersion}
@@ -33,14 +35,14 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ; Ask user which PrivilegesRequired on startup.
 PrivilegesRequiredOverridesAllowed=dialog
-OutputBaseFilename=lively_installer
+OutputBaseFilename=borealis_setup_x64_full_v{#MyAppVersion}
 SetupIconFile=Icons\appicon_96.ico
 Compression=lzma
 ;Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
 ;Installer/Uninstaller will stop if application is running by checking mutex.
-AppMutex=LIVELY:DESKTOPWALLPAPERSYSTEM
+AppMutex=BOREALIS:DESKTOPWALLPAPERSYSTEM
 ;https://jrsoftware.org/ishelp/index.php?topic=winvernotes
 ;Win10 1903 or above
 MinVersion=10.0.18362
@@ -87,19 +89,17 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}";
 
 [Registry]
 ;current user only
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Lively"; ValueData: """{app}\Lively.exe"""; Flags: uninsdeletevalue;
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Borealis"; ValueData: """{app}\Borealis.exe"""; Flags: uninsdeletevalue;
 
 ;[UninstallDelete]
 
 [Files]
+#if FileExists("VC\VC_redist.x64.exe")
 Source: "VC\VC_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-; https://docs.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps
-;Source: "WindowsAppRuntime\WindowsAppRuntimeInstall_x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+#endif
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
-Source: "Release\Lively.exe"; DestDir: "{app}"; Flags: ignoreversion;
+Source: "Release\Borealis.exe"; DestDir: "{app}"; Flags: ignoreversion;
 Source: "Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs;
-Source: "dotnetcore\windowsdesktop-runtime-9.0.11-win-x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-Source: "dotnetcore\netcorecheck.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -108,9 +108,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall; Check: AutoLaunch 
 ;skipifsilent
+#if FileExists("VC\VC_redist.x64.exe")
 Filename: "{tmp}\VC_redist.x64.exe"; Parameters: /install /quiet /norestart; Check: VCRedistNeedsInstall; StatusMsg: Installing Visual C++ Redistributable...
-;Filename: "{tmp}\WindowsAppRuntimeInstall_x86.exe"; Parameters: --quiet; Check: DependencyInstall; Flags: runhidden; StatusMsg: Installing Windows App SDK...
-Filename: "{tmp}\windowsdesktop-runtime-9.0.11-win-x64.exe"; Parameters: /install /quiet /norestart; Check: NetCoreNeedsInstall('9.0.11');  StatusMsg: Installing .NET Desktop Runtime 9.0.11...
+#endif
 
 [Code]
 var
@@ -156,13 +156,13 @@ begin
   if CurUninstallStep = usPostUninstall then
   begin
     // query user to confirm deletion; if user chose "Yes", then...
-    if SuppressibleMsgBox(ExpandConstant('{cm:DeleteEverythigMsgBox}')+ ' ' + ExpandConstant('{localappdata}\Lively Wallpaper') + ' ?',
+    if SuppressibleMsgBox(ExpandConstant('{cm:DeleteEverythigMsgBox}')+ ' ' + ExpandConstant('{localappdata}\Borealis') + ' ?',
       mbConfirmation, MB_YESNO, IDNO) = IDYES
     then
       // deletion confirmed by user.
       begin
-        // Delete the directory "C:\Users\<UserName>\AppData\Local\Lively Wallpaper" and everything inside it
-        DelTree(ExpandConstant('{localappdata}\Lively Wallpaper'), True, True, True);
+        // Delete the directory "C:\Users\<UserName>\AppData\Local\Borealis" and everything inside it
+        DelTree(ExpandConstant('{localappdata}\Borealis'), True, True, True);
       end;
   end;
 end;
@@ -253,7 +253,7 @@ function InitializeUninstall(): Boolean;
 var
   ErrorCode: Integer;
 begin
-  if CheckForMutexes('LIVELY:DESKTOPWALLPAPERSYSTEM') and
+  if CheckForMutexes('BOREALIS:DESKTOPWALLPAPERSYSTEM') and
      (SuppressibleMsgBox('Application is running, do you want to close it?',
              mbConfirmation, MB_OKCANCEL, IDOK) = IDOK) then
   begin

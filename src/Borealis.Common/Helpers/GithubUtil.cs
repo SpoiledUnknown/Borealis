@@ -43,8 +43,10 @@ namespace Borealis.Common.Helpers
 
         public static int CompareAssemblyVersion(Version version)
         {
-            var appVersion = new Version(System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString());
-            return version.CompareTo(appVersion);
+            var appVersion = System.Reflection.Assembly.GetEntryAssembly().GetName().Version;
+            var remoteSemVer = new Version(version.Major, version.Minor, Math.Max(version.Build, 0));
+            var localSemVer = new Version(appVersion.Major, appVersion.Minor, Math.Max(appVersion.Build, 0));
+            return remoteSemVer.CompareTo(localSemVer);
         }
 
         /// <summary>

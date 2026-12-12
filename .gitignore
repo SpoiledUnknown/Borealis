@@ -336,3 +336,6 @@ ASALocalRun/
 /src/Borealis/Plugins/
 /src/Borealis/Build/
 /src/Borealis.UI.WinUI/Build/
+/installer config/Release/
+/installer config/Output/
+/installer config/VC/
