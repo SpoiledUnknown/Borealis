@@ -64,7 +64,7 @@ namespace Borealis.UI.Shared.ViewModels
         {
             get
             {
-                var ver = "v" + desktopCore.AssemblyVersion;
+                var ver = "v" + desktopCore.AssemblyVersion.ToString(3);
                 if (IsBetaBuild)
                     ver += "(b)";
                 else if (IsWinStore)

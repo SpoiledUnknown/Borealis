@@ -65,7 +65,7 @@ namespace Borealis.RPC
             return Task.FromResult(new GetCoreStatsResponse()
             {
                 BaseDirectory = AppDomain.CurrentDomain.BaseDirectory,
-                AssemblyVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString(),
+                AssemblyVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString(3),
                 IsCoreInitialized = desktopCore.DesktopWorkerW != IntPtr.Zero,
             });
         }
