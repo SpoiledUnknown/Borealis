@@ -1,111 +1,93 @@
-
 <p align="center">
-  <img alt="Files Logo" src="resources/figma_promo_16x9.jpg" width="450" />
-  <h2 align="center">Lively Wallpaper</h2>
+  <img alt="Borealis Icon" src="src/Borealis.UI.WinUI/Assets/Square150x150Logo.scale-200.png" width="140" />
+  <h1 align="center">Borealis</h1>
   <p align="center">
-    <a href="https://livelywallpaper.net"><img alt="Website: livelywallpaper.net" src="https://img.shields.io/badge/Website-livelywallpaper.net-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+    Animated desktop wallpapers and screensavers for Windows — built on top of <a href="https://github.com/rocksdanister/lively">Lively Wallpaper</a>.
   </p>
 </p>
 
-[![GitHub release](https://img.shields.io/github/release/rocksdanister/lively/all.svg)](https://github.com/rocksdanister/lively/releases)
-[![Github all releases](https://img.shields.io/github/downloads/rocksdanister/lively/total.svg)](https://github.com/rocksdanister/lively/releases)
-[![GitHub stars](https://img.shields.io/github/stars/rocksdanister/lively.svg)](https://github.com/rocksdanister/lively/stargazers)
-[![Documentation](https://img.shields.io/badge/Docs-WIP-red.svg)](https://github.com/rocksdanister/lively/wiki)
-[![Issues](https://img.shields.io/github/issues/rocksdanister/lively.svg)](https://github.com/rocksdanister/lively/issues)
+<p align="center">
+  <a href="https://github.com/SpoiledUnknown/Borealis/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/SpoiledUnknown/Borealis?style=for-the-badge" /></a>
+  <a href="https://github.com/SpoiledUnknown/Borealis/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/SpoiledUnknown/Borealis/total?style=for-the-badge" /></a>
+  <a href="LICENSE"><img alt="License: GPL-v3" src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" /></a>
+</p>
 
 ## Contents
-- [About](#about)
-- [Features](#features)
-- [Download](#download)
-- [Support](#support)
+- [About & Acknowledgements](#about--acknowledgements)
+- [What's New in Borealis](#whats-new-in-borealis)
+- [Core Features](#core-features)
+- [Installation](#installation)
+- [Building from Source](#building-from-source)
 - [License](#license)
 
-## About
-<img src="/resources/main_preview.gif" width="600" height="338"/>
+---
 
-Animated desktop wallpapers, bring your desktop to life!
+## About & Acknowledgements
 
-**Official website: [livelywallpaper.net](https://livelywallpaper.net)**
+**Borealis** is a Windows desktop live-wallpaper and screensaver application based on the original **[Lively Wallpaper](https://github.com/rocksdanister/lively)** project.
 
-#### Join Discussions:
-* <a href="https://www.reddit.com/r/LivelyWallpaper/">Reddit</a>
-* <a href="https://github.com/rocksdanister/lively/discussions/">Github</a>
+Full credit and appreciation go to **[Dani John (rocksdanister)](https://github.com/rocksdanister)** for creating Lively Wallpaper and its core architecture, wallpaper engine, IPC, and WinUI 3 foundation. Borealis builds directly on that foundation with a modernized navigation layout, updated .NET runtime, rebranded assets, and a streamlined release/installer pipeline—while preserving full compatibility with existing Lively wallpapers (`LivelyInfo.json`, `LivelyProperties.json`, and themes).
 
-## Features
-*Wait a sec, preview gif clips take some time to load.*
-#### Types Of Wallpapers
-| Wallpaper | Example |  Interactive | Resolution | Performance |
-|--|--|--|--|--|
-| Video/GIF | <img src="/resources/wallpaper_video.gif" width="256" height="144"/><br><a href="https://www.pexels.com/video/blue-texture-abstract-leaves-7710243/">Video</a> by Rostislav Uzunov | No| Fixed | Fixed |
-| Webpage | <img src="/resources/wallpaper_html.gif" width="256" height="144"/><br><a href="http://louie.co.nz/25th_hour/"> 25th Hour</a> by Loius Coyle  | Yes| Variable | Variable |
-| Application/Games | <img src="/resources/wallpaper_emulator.gif" width="256" height="144"/><br>Run Unity or Godot games as wallpaper | Yes | Variable | Variable |
-#### Screensavers
-<img src="/resources/screen_saver.gif" width="600" height="338"/>
+---
 
-* Lively supports Windows screensaver.
-* Any wallpaper can be used as screensaver.
-* Multiple monitor supported.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Screen-Saver)
-#### Automation
-<img src="/resources/rotary_demo.gif" width="600" height="338"/>
+## What's New in Borealis
 
-* Lively can be controlled with command line arguments from terminal.
-* Integrate with other languages like Python or scripting software AutoHotKey.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Command-Line-Controls)
-#### Lively API
-<img src="/resources/music_api.gif" width="600" height="338"/>
+### UI & Navigation Modernization
+- **Unified Title Bar & Tabs**: `Library` and `Settings` now live directly beside the Borealis icon and title in a shared title bar across both windows. Removed the redundant settings gear button and three-dot overflow menu.
+- **Global Search (`Ctrl + K`)**: Replaced the large title-bar search box with a compact search button that searches across wallpapers, settings pages/sections, and app actions.
+- **Compact Update Popover**: Replaced the separate Updates page with an icon-only update button and compact status popover backed by GitHub Releases (`SpoiledUnknown/Borealis`, `vMajor.Minor.Patch`). Re-enabled the **Check for update** option in the system tray and removed the legacy bug-report tray entry.
+- **Collapsible Settings Sidebar**: Moved Settings category navigation (`General`, `Performance`, `Wallpaper`, `Screensaver`, `System`) to a vertical left sidebar—collapsed to icons by default and smoothly expandable via the hamburger menu button.
+- **Streamlined Choose Display Dialog**: Removed the expandable *Placement Method* section so **Screen**, **Span**, and **Duplicate** options are always immediately visible.
+- **Settings & System Cleanups**:
+  - Web browser engine configuration is locked to **WebView2** (CefSharp support removed, row kept visible and non-interactive).
+  - Replaced *Join the Beta release* on the System page with **Visit Repository**.
 
-* Powerful set of API for developers to create interactive wallpapers.
-* Get hardware readings, audio graph, music information..
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/API)
-#### Machine Learning
-<img src="/resources/wallpaper_depth.gif" width="600" height="338"/>
+### Platform, Branding & Packaging
+- **Rebranded to Borealis**: Updated application identity, system tray, views, resources, and custom icon set (including multi-resolution tray, paused-state, WinUI, and installer icons).
+- **Upgraded to .NET 11**: Updated target frameworks and NuGet dependencies while keeping `Microsoft.WindowsAppSDK` pinned to `1.7.250606001` for unpackaged `ResourceLoader` stability.
+- **Automated Installer Pipeline**: Added [build-installer.ps1](installer%20config/build-installer.ps1) and updated [Script_x64.iss](installer%20config/Script_x64.iss) to build both self-contained (standalone) and framework-dependent x64 Inno Setup installers.
 
-* Leverage Machine Learning inference to create dynamic wallpapers.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Machine-Learning)
-#### More Features
-- Minimal webpage renderer powered by chromium.
-- Hardware accelerated video playback using mpv/vlc player with customizable video filters.
-- Easy to use; Just drag'n'drop media or webpages into lively to set as wallpaper.
-- Latest Windows 11 design using WinUI 3 + WindowsAppSDK framework.
-- Efficient, Lively is native application designed for Windows.
-- Fully opensource & free; no blackmagic, no features behind paywall.
-- Shadertoy.com urls are supported as wallpaper.
-#### Performance
- * Wallpaper playback pauses when fullscreen application/games run on the machine (~0% cpu, gpu usage). 
- * Set wallpaper playback rules based on running foreground application.
- * Can be set to pause wallpaper when running on battery power (laptops.)
- * Wallpaper automatically pauses when running remote desktop session.
+---
 
-**_Lively is not officially affiliated with Unity technologies, godot, shadertoy;_**
-## Download
-##### Website: [livelywallpaper.net](https://livelywallpaper.net)
+## Core Features
+- **Multiple Wallpaper Types**: Video/GIF (MPV / VLC), Webpages (WebView2), Shadertoy URLs, and interactive applications/games (Unity, Godot, etc.).
+- **Multi-Monitor & Screensaver Support**: Screen, Span, and Duplicate placement modes, plus Windows screensaver integration.
+- **Performance Rules**: Automatically pauses playback during fullscreen apps/games, on battery power, or during remote desktop sessions.
+- **Automation & Compatibility**: Command-line controls (`Borealis.Utility.Commandline`) and full backward compatibility with existing Lively wallpapers.
 
-##### Microsoft Store (Windows 10 1809 or above)
+---
 
-[<img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="142px" height="52px">](https://apps.microsoft.com/store/detail/9NTM2QC6QWS7)
+## Installation
 
-##### [Installer (Windows 10 1903 or above)](https://github.com/rocksdanister/lively/releases/latest)
+### Install from GitHub Releases (Recommended)
+1. Go to the **[Borealis Releases](https://github.com/SpoiledUnknown/Borealis/releases/latest)** page.
+2. Download the x64 installer under **Assets**:
+   - `borealis_setup_x64_full_v*.exe` — **Standalone** installer (includes the .NET runtime; recommended if you don't have .NET installed).
+   - `borealis_setup_x64_v*.exe` — **Framework-dependent** installer (smaller download; requires .NET 11 Desktop Runtime).
+3. Run the downloaded `.exe` and follow the setup wizard.
 
-[Which version do I download?](https://github.com/rocksdanister/lively/wiki/Differences-Between-Distributions)
+**System Requirements:** Windows 10 (version 1903 or later) / Windows 11 (x64).
 
-## Support
-Are you a Lively fan and want to help out? here are some options..
+---
 
-#### Programmer
-Code contributions are welcome, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
+## Building from Source
 
-#### Designer
-Help improve UI/UX of Lively, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
+1. Install the **.NET 11 SDK**, **Windows App SDK / WinUI 3** build tools, and **Inno Setup 7** (for creating installers).
+2. Build the solution (`x64`):
+   ```powershell
+   dotnet build src/Borealis.UI.WinUI/Borealis.UI.WinUI.csproj -c Release -p:Platform=x64
+   dotnet build src/Borealis/Borealis.csproj -c Release -p:Platform=x64
+   ```
+3. To package the installer, run [build-installer.ps1](installer%20config/build-installer.ps1):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "installer config/build-installer.ps1"
+   ```
 
-#### Localization
-Help translate Lively to more languages, [learn more..](https://github.com/rocksdanister/lively-translations)
-
-#### Suggestions & Bug report
-Suggest new features or file bug reports to improve Lively, [learn more..](https://github.com/rocksdanister/lively/issues)
-
-#### Spread the word
-Star this repository, leave a Microsoft store review or tell your friend.. any help is welcome :)
+---
 
 ## License
-Lively is licensed under [GPL-v3.](https://github.com/rocksdanister/lively/blob/core-separation/LICENSE)
+
+Borealis is licensed under the **[GNU General Public License v3.0 (GPL-v3)](LICENSE)**, in continuation of [Lively Wallpaper](https://github.com/rocksdanister/lively) by Dani John (`rocksdanister`).
+
+## Future
+I plan on improving the project further in a different direction, I am open to suggestions in any way, either create an issue, or contact me directly through my [website](https://spoiledunknown.github.io/).

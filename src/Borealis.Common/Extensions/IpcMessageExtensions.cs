@@ -7,7 +7,7 @@ public static class IpcMessageExtensions
 {
     public static void SendError(this Exception ex, Action<IpcMessage> send, string prefix = null)
     {
-        send(new LivelyMessageConsole
+        send(new BorealisMessageConsole
         {
             Category = ConsoleMessageType.error,
             Message = prefix != null ? $"{prefix}: {ex}" : ex.ToString()
@@ -16,7 +16,7 @@ public static class IpcMessageExtensions
 
     public static void SendError(this string message, Action<IpcMessage> send, string prefix = null)
     {
-        send(new LivelyMessageConsole
+        send(new BorealisMessageConsole
         {
             Category = ConsoleMessageType.error,
             Message = prefix != null ? $"{prefix}: {message}" : message
@@ -25,7 +25,7 @@ public static class IpcMessageExtensions
 
     public static void SendLog(this string message, Action<IpcMessage> send)
     {
-        send(new LivelyMessageConsole
+        send(new BorealisMessageConsole
         {
             Category = ConsoleMessageType.log,
             Message = message
@@ -34,7 +34,7 @@ public static class IpcMessageExtensions
 
     public static void SendConsole(this string message, Action<IpcMessage> send)
     {
-        send(new LivelyMessageConsole
+        send(new BorealisMessageConsole
         {
             Category = ConsoleMessageType.console,
             Message = message

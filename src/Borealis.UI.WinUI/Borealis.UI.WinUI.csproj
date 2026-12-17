@@ -48,11 +48,11 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Remove="Assets\banner-lively-1080.jpg" />
+    <None Remove="Assets\banner-borealis-1080.jpg" />
     <None Remove="Assets\changelog-page-preview.jpg" />
     <None Remove="Assets\CustomIcons.ttf" />
     <None Remove="Assets\folder.png" />
-    <None Remove="Assets\icon-lively-48.png" />
+    <None Remove="Assets\icon-borealis-48.png" />
     <None Remove="Assets\icons8-application-window-96.png" />
     <None Remove="Assets\icons8-artificial-intelligence-100.png" />
     <None Remove="Assets\icons8-audio-96.png" />
@@ -77,9 +77,9 @@
     <None Remove="UserControls\DisplaySelector.xaml" />
     <None Remove="UserControls\FolderDropdown.xaml" />
     <None Remove="UserControls\FolderView.xaml" />
-    <None Remove="Views\LivelyProperty\EyeDropper.xaml" />
-    <None Remove="Views\LivelyProperty\LivelyPropertiesTray.xaml" />
-    <None Remove="Views\LivelyProperty\LivelyPropertiesView.xaml" />
+    <None Remove="Views\BorealisProperty\EyeDropper.xaml" />
+    <None Remove="Views\BorealisProperty\BorealisPropertiesTray.xaml" />
+    <None Remove="Views\BorealisProperty\BorealisPropertiesView.xaml" />
     <None Remove="Views\Pages\AboutView.xaml" />
     <None Remove="Views\Pages\AddWallpaperCreateView.xaml" />
     <None Remove="Views\Pages\AddWallpaperDataView.xaml" />
@@ -170,7 +170,7 @@
     <Content Update="Assets\folder.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\icon-lively-48.png">
+    <Content Update="Assets\icon-borealis-48.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="Assets\icons8-artificial-intelligence-100.png">
@@ -259,7 +259,7 @@
     <Page Update="Views\Pages\Settings\FindMoreAppsView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Views\LivelyProperty\EyeDropper.xaml">
+    <Page Update="Views\BorealisProperty\EyeDropper.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Views\Pages\Gallery\ShareWallpaperView.xaml">
@@ -268,7 +268,7 @@
     <Content Update="Assets\icons8-google-96.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\banner-lively-1080.jpg">
+    <Content Update="Assets\banner-borealis-1080.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Page Update="Views\Pages\ChooseDisplayView.xaml">
@@ -283,7 +283,7 @@
     <Page Update="Views\Pages\ControlPanel\WallpaperLayoutView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Views\LivelyProperty\LivelyPropertiesTray.xaml">
+    <Page Update="Views\BorealisProperty\BorealisPropertiesTray.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Views\Pages\TrayMenuHelp.xaml">
@@ -339,7 +339,7 @@
     </PRIResource>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Views\LivelyProperty\LivelyPropertiesView.xaml">
+    <Page Update="Views\BorealisProperty\BorealisPropertiesView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

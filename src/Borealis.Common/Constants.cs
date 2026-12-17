@@ -89,10 +89,10 @@ namespace Borealis.Common
 
         public static class AppDefaults
         {
-            public static LivelyWebBrowser WebBrowser { get; } = LivelyWebBrowser.webview2;
-            public static LivelyMediaPlayer VideoPlayer { get; } = LivelyMediaPlayer.mpv;
-            public static LivelyPicturePlayer PicturePlayer { get; } = LivelyPicturePlayer.mpv;
-            public static LivelyGifPlayer GifPlayer { get; } = LivelyGifPlayer.mpv;
+            public static BorealisWebBrowser WebBrowser { get; } = BorealisWebBrowser.webview2;
+            public static BorealisMediaPlayer VideoPlayer { get; } = BorealisMediaPlayer.mpv;
+            public static BorealisPicturePlayer PicturePlayer { get; } = BorealisPicturePlayer.mpv;
+            public static BorealisGifPlayer GifPlayer { get; } = BorealisGifPlayer.mpv;
         }
     }
 }

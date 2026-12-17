@@ -403,19 +403,19 @@ namespace Borealis.Commandline
                                 {
                                     if (RestoreOriginalPropertyFile(wp.Model, wp.LivelyPropertyCopyPath))
                                     {
-                                        msg = new LivelyButton() { Name = "lively_default_settings_reload", IsDefault = true };
+                                        msg = new BorealisButton() { Name = "lively_default_settings_reload", IsDefault = true };
                                     }
                                 }
                                 else
                                 {
-                                    msg = new LivelyButton() { Name = name };
+                                    msg = new BorealisButton() { Name = name };
                                 }
                             }
                             else
                             {
                                 if (ctype.Equals("checkbox", StringComparison.OrdinalIgnoreCase))
                                 {
-                                    msg = new LivelyCheckbox() { Name = name, Value = val == "true" };
+                                    msg = new BorealisCheckbox() { Name = name, Value = val == "true" };
                                     lp[name]["value"] = val == "true";
                                 }
                                 else if (ctype.Equals("slider", StringComparison.OrdinalIgnoreCase))
@@ -424,7 +424,7 @@ namespace Borealis.Commandline
                                         (double)lp[name]["value"] + double.Parse(val[1..]) : double.Parse(val);
                                     sliderValue = Clamp(sliderValue, (double)lp[name]["min"], (double)lp[name]["max"]);
 
-                                    msg = new LivelySlider() { Name = name, Value = sliderValue };
+                                    msg = new BorealisSlider() { Name = name, Value = sliderValue };
                                     lp[name]["value"] = sliderValue;
                                 }
                                 else if (ctype.Equals("dropdown", StringComparison.OrdinalIgnoreCase))
@@ -433,22 +433,22 @@ namespace Borealis.Commandline
                                         (int)lp[name]["value"] + int.Parse(val[1..]) : int.Parse(val);
                                     selectedIndex = Clamp(selectedIndex, 0, lp[name]["items"].Count() - 1);
 
-                                    msg = new LivelyDropdown() { Name = name, Value = selectedIndex };
+                                    msg = new BorealisDropdown() { Name = name, Value = selectedIndex };
                                     lp[name]["value"] = selectedIndex;
                                 }
                                 else if (ctype.Equals("folderDropdown", StringComparison.OrdinalIgnoreCase))
                                 {
-                                    msg = new LivelyFolderDropdown() { Name = name, Value = val };
+                                    msg = new BorealisFolderDropdown() { Name = name, Value = val };
                                     lp[name]["value"] = Path.GetFileName(val);
                                 }
                                 else if (ctype.Equals("textbox", StringComparison.OrdinalIgnoreCase))
                                 {
-                                    msg = new LivelyTextBox() { Name = name, Value = val };
+                                    msg = new BorealisTextBox() { Name = name, Value = val };
                                     lp[name]["value"] = val;
                                 }
                                 else if (ctype.Equals("color", StringComparison.OrdinalIgnoreCase))
                                 {
-                                    msg = new LivelyColorPicker() { Name = name, Value = val };
+                                    msg = new BorealisColorPicker() { Name = name, Value = val };
                                     lp[name]["value"] = val;
                                 }
 

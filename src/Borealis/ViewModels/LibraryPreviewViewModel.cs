@@ -114,7 +114,7 @@ namespace Borealis.ViewModels
 
         private bool CanCancel() => !IsProcessing;
 
-        public void LoadModel(LivelyInfoModel model)
+        public void LoadModel(BorealisInfoModel model)
         {
             Title = model.Title;
             Author = model.Author;
@@ -184,7 +184,7 @@ namespace Borealis.ViewModels
             model.LivelyInfo.Thumbnail = model.LivelyInfo.IsAbsolutePath ? thumbnailPath : Path.GetFileName(thumbnailPath);
             model.LivelyInfo.Preview = model.LivelyInfo.IsAbsolutePath ? previewPath : Path.GetFileName(previewPath);
             // Update metadata file.
-            JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(model.LivelyInfoFolderPath, "LivelyInfo.json"), model.LivelyInfo);
+            JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(model.LivelyInfoFolderPath, "LivelyInfo.json"), model.LivelyInfo);
         }
     }
 }

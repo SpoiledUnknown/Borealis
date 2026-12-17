@@ -26,7 +26,7 @@ namespace Borealis.Utility.Commandline
 
             if (!AppLifeCycleUtil.IsAppMutexRunning(SingleInstance.UniqueAppName))
             {
-                Console.WriteLine("\nWARNING: Lively core is currently not running!");
+                Console.WriteLine("\nWARNING: Borealis core is currently not running!");
             }
             else
             {

@@ -112,7 +112,7 @@ namespace Borealis.Core.Wallpapers
             if (IsExited)
                 return;
 
-            SendMessage(new LivelyCloseCmd());
+            SendMessage(new BorealisCloseCmd());
         }
 
         public void Pause()
@@ -120,7 +120,7 @@ namespace Borealis.Core.Wallpapers
             if (!IsContentReady)
                 return;
 
-            SendMessage(new LivelySuspendCmd()); //"{\"Type\":7}"
+            SendMessage(new BorealisSuspendCmd()); //"{\"Type\":7}"
         }
 
         public void Play()
@@ -128,7 +128,7 @@ namespace Borealis.Core.Wallpapers
             if (!IsContentReady)
                 return;
 
-            SendMessage(new LivelyResumeCmd()); //"{\"Type\":8}"
+            SendMessage(new BorealisResumeCmd()); //"{\"Type\":8}"
         }
 
         private void SendMessage(string msg)
@@ -160,7 +160,7 @@ namespace Borealis.Core.Wallpapers
             currentVolume = volume;
 
             if (!isMuted)
-                SendMessage(new LivelyVolumeCmd() { Volume = volume });
+                SendMessage(new BorealisVolumeCmd() { Volume = volume });
         }
 
         public void SetMute(bool mute)
@@ -169,9 +169,9 @@ namespace Borealis.Core.Wallpapers
             // WebView2 does not have volume control, only IsMuted property, so we use that to set volume internally.
             // Ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/41
             if (isMuted)
-                SendMessage(new LivelyVolumeCmd() { Volume = 0 });
+                SendMessage(new BorealisVolumeCmd() { Volume = 0 });
             else
-                SendMessage(new LivelyVolumeCmd { Volume = currentVolume });
+                SendMessage(new BorealisVolumeCmd { Volume = currentVolume });
         }
 
         public async Task ShowAsync()
@@ -242,7 +242,7 @@ namespace Borealis.Core.Wallpapers
                 switch (obj.Type)
                 {
                     case MessageType.msg_console:
-                        var msg = obj as LivelyMessageConsole;
+                        var msg = obj as BorealisMessageConsole;
                         switch (msg.Category)
                         {
                             case ConsoleMessageType.log:
@@ -271,7 +271,7 @@ namespace Borealis.Core.Wallpapers
                             try
                             {
                                 //CefBrowserWindow
-                                var handle = new IntPtr(((LivelyMessageHwnd)obj).Hwnd);
+                                var handle = new IntPtr(((BorealisMessageHwnd)obj).Hwnd);
                                 //WindowsForms10.Window.8.app.0.141b42a_r9_ad1
                                 var chrome_WidgetWin_0 = NativeMethods.FindWindowEx(handle, IntPtr.Zero, "Chrome_WidgetWin_0", null);
                                 if (!chrome_WidgetWin_0.Equals(IntPtr.Zero))
@@ -331,7 +331,7 @@ namespace Borealis.Core.Wallpapers
         {
             if (pos == 0 && type != PlaybackPosType.relativePercent)
             {
-                SendMessage(new LivelyReloadCmd());
+                SendMessage(new BorealisReloadCmd());
             }
         }
 
@@ -351,7 +351,7 @@ namespace Borealis.Core.Wallpapers
                     var obj = JsonConvert.DeserializeObject<IpcMessage>(e.Data, new JsonSerializerSettings() { Converters = { new IpcMessageConverter() } });
                     if (obj.Type == MessageType.msg_screenshot)
                     {
-                        var msg = (LivelyMessageScreenshot)obj;
+                        var msg = (BorealisMessageScreenshot)obj;
                         if (msg.FileName == Path.GetFileName(filePath))
                         {
                             process.OutputDataReceived -= LocalOutputDataReceived;
@@ -366,7 +366,7 @@ namespace Borealis.Core.Wallpapers
             process.OutputDataReceived += LocalOutputDataReceived;
 
             Logger.Info($"Wv2{uniqueId}: Taking screenshot: {filePath}");
-            SendMessage(new LivelyScreenshotCmd()
+            SendMessage(new BorealisScreenshotCmd()
             {
                 FilePath = Path.GetExtension(filePath) != ".jpg" ? filePath + ".jpg" : filePath,
                 Format = ScreenshotFormat.jpeg,

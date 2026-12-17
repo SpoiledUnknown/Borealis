@@ -6,11 +6,11 @@ namespace Borealis.Common.Factories
 {
     public interface IWallpaperLibraryFactory
     {
-        LivelyInfoModel GetMetadata(string folderPath);
+        BorealisInfoModel GetMetadata(string folderPath);
         LibraryModel CreateFromDirectory(string folderPath);
-        LibraryModel CreateFromMetadata(LivelyInfoModel metadata);
-        LivelyInfoModel CreateWallpaperPackage(string filePath, string destDirectory, WallpaperType type, string arguments = null);
-        Task<LivelyInfoModel> CreateMediaWallpaperPackageAsync(string filePath, string destDirectory, bool copyFileToDest);
-        Task ConvertAbsoluteToRelativePathAsync(LivelyInfoModel metadata, string folderPath);
+        LibraryModel CreateFromMetadata(BorealisInfoModel metadata);
+        BorealisInfoModel CreateWallpaperPackage(string filePath, string destDirectory, WallpaperType type, string arguments = null);
+        Task<BorealisInfoModel> CreateMediaWallpaperPackageAsync(string filePath, string destDirectory, bool copyFileToDest);
+        Task ConvertAbsoluteToRelativePathAsync(BorealisInfoModel metadata, string folderPath);
     }
 }

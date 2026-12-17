@@ -56,7 +56,7 @@ namespace Borealis.Models
         public bool MouseInputMovAlways { get; set; }
         public int TileSize { get; set; }
         public DisplayIdentificationMode DisplayIdentification { get; set; }
-        public LivelyMediaPlayer VideoPlayer { get; set; }
+        public BorealisMediaPlayer VideoPlayer { get; set; }
         /// <summary>
         /// Video gpu decode
         /// </summary>
@@ -64,13 +64,13 @@ namespace Borealis.Models
         /// <summary>
         /// Gif and picture wallpaper player.
         /// </summary>
-        public LivelyGifPlayer GifPlayer { get; set; }
-        public LivelyPicturePlayer PicturePlayer { get; set; }
-        public LivelyWebBrowser WebBrowser { get; set; }
+        public BorealisGifPlayer GifPlayer { get; set; }
+        public BorealisPicturePlayer PicturePlayer { get; set; }
+        public BorealisWebBrowser WebBrowser { get; set; }
         public bool GifCapture { get; set; }
         public bool MultiFileAutoImport { get; set; }
         public DisplayMonitor SelectedDisplay { get; set; }
-        public LivelyGUIState UIMode { get; set; }
+        public BorealisGUIState UIMode { get; set; }
         public string WallpaperDir { get; set; }
         public bool WallpaperDirMoveExistingWallpaperNewDir { get; set; }
         public bool SysTrayIcon { get; set; }
@@ -161,11 +161,11 @@ namespace Borealis.Models
             AppFocusPause = AppRules.ignore;
             AppFullscreenPause = AppRules.pause;
             BatteryPause = AppRules.ignore;
-            VideoPlayer = LivelyMediaPlayer.mpv;
+            VideoPlayer = BorealisMediaPlayer.mpv;
             VideoPlayerHwAccel = true;
-            WebBrowser = LivelyWebBrowser.webview2;
-            GifPlayer = LivelyGifPlayer.mpv;
-            PicturePlayer = LivelyPicturePlayer.mpv;
+            WebBrowser = BorealisWebBrowser.webview2;
+            GifPlayer = BorealisGifPlayer.mpv;
+            PicturePlayer = BorealisPicturePlayer.mpv;
             ProcessMonitorGridTileCoverageThreshold = 0.05;
             ProcessMonitorGridTileSize = 50;
 
@@ -191,7 +191,7 @@ namespace Borealis.Models
 
             TileSize = 1;
             DisplayIdentification = DisplayIdentificationMode.deviceId;
-            UIMode = LivelyGUIState.normal;
+            UIMode = BorealisGUIState.normal;
             WallpaperDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Borealis", "Library");
             WallpaperDirMoveExistingWallpaperNewDir = true;
             SysTrayIcon = true;

@@ -6,7 +6,7 @@
     xmlns:dj="clr-namespace:Sentinel.NLogViewer.Wpf;assembly=Sentinel.NLogViewer.Wpf"
     xmlns:local="clr-namespace:Borealis.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Lively Debugger"
+    Title="Borealis Debugger"
     Width="1200"
     Height="700"
     Style="{DynamicResource WindowUI}"

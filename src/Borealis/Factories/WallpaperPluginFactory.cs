@@ -15,10 +15,10 @@ namespace Borealis.Factories
     {
         private readonly IWebView2UserDataFactory webView2UserDataFactory;
         private readonly IDisplayManager displayManager;
-        private readonly ILivelyPropertyFactory lpFactory;
+        private readonly IBorealisPropertyFactory lpFactory;
         private readonly IUserSettingsService userSettings;
 
-        public WallpaperPluginFactory(ILivelyPropertyFactory lpFactory,
+        public WallpaperPluginFactory(IBorealisPropertyFactory lpFactory,
             IWebView2UserDataFactory webViewUserDataFactory, 
             IDisplayManager displayManager,
             IUserSettingsService userSettings)
@@ -49,7 +49,7 @@ namespace Borealis.Factories
                 case WallpaperType.url:
                     switch (userSettings.Settings.WebBrowser)
                     {
-                        case LivelyWebBrowser.webview2:
+                        case BorealisWebBrowser.webview2:
                         default:
                             return new WebWebView2(model.FilePath,
                                 model,
@@ -66,15 +66,15 @@ namespace Borealis.Factories
                     //How many videoplayers you need? Yes.
                     switch (userSettings.Settings.VideoPlayer)
                     {
-                        case LivelyMediaPlayer.wmf:
+                        case BorealisMediaPlayer.wmf:
                             throw new PluginNotFoundException("wmf player not available.");
-                        case LivelyMediaPlayer.libmpv:
+                        case BorealisMediaPlayer.libmpv:
                             throw new DepreciatedException("libmpv depreciated player selected.");
-                        case LivelyMediaPlayer.libmpvExt:
+                        case BorealisMediaPlayer.libmpvExt:
                             throw new DepreciatedException("libmpvExt depreciated player selected.");
-                        case LivelyMediaPlayer.libvlc:
+                        case BorealisMediaPlayer.libvlc:
                             throw new DepreciatedException("libvlc depreciated player selected.");
-                        case LivelyMediaPlayer.libvlcExt:
+                        case BorealisMediaPlayer.libvlcExt:
                             return new VideoLibVlcPlayer(model.FilePath,
                                 model,
                                 display,
@@ -82,7 +82,7 @@ namespace Borealis.Factories
                                 userSettings.Settings.ApplicationTheme,
                                 userSettings.Settings.AudioVolumeGlobal,
                                 userSettings.Settings.VideoPlayerHwAccel);
-                        case LivelyMediaPlayer.mpv:
+                        case BorealisMediaPlayer.mpv:
                             return new VideoMpvPlayer(model.FilePath,
                                 model,
                                 display,
@@ -90,7 +90,7 @@ namespace Borealis.Factories
                                 userSettings.Settings.VideoPlayerHwAccel,
                                 isWindowed: isWindowed,
                                 userSettings.Settings.VideoTargetColorSpaceMode);
-                        case LivelyMediaPlayer.vlc:
+                        case BorealisMediaPlayer.vlc:
                             return new VideoVlcPlayer(model.FilePath, 
                                 model, 
                                 display,
@@ -101,11 +101,11 @@ namespace Borealis.Factories
                 case WallpaperType.gif:
                     switch (userSettings.Settings.GifPlayer)
                     {
-                        case LivelyGifPlayer.win10Img:
+                        case BorealisGifPlayer.win10Img:
                         throw new PluginNotFoundException("xaml island gif player not available.");
-                        case LivelyGifPlayer.libmpvExt:
+                        case BorealisGifPlayer.libmpvExt:
                             throw new DepreciatedException("libmpvExt depreciated player selected.");
-                        case LivelyGifPlayer.mpv:
+                        case BorealisGifPlayer.mpv:
                             return new VideoMpvPlayer(model.FilePath,
                                 model,
                                 display,
@@ -113,7 +113,7 @@ namespace Borealis.Factories
                                 userSettings.Settings.VideoPlayerHwAccel,
                                 isWindowed: isWindowed, 
                                 userSettings.Settings.VideoTargetColorSpaceMode);
-                        case LivelyGifPlayer.libvlcExt:
+                        case BorealisGifPlayer.libvlcExt:
                             return new VideoLibVlcPlayer(model.FilePath,
                                 model,
                                 display,
@@ -126,11 +126,11 @@ namespace Borealis.Factories
                 case WallpaperType.picture:
                     switch (userSettings.Settings.PicturePlayer)
                     {
-                        case LivelyPicturePlayer.picture:
+                        case BorealisPicturePlayer.picture:
                             throw new PluginNotFoundException("xaml island gif player not available.");
-                        case LivelyPicturePlayer.winApi:
+                        case BorealisPicturePlayer.winApi:
                         return new PictureWinApi(model.FilePath, model, display, arrangement, userSettings.Settings.WallpaperScaling);
-                        case LivelyPicturePlayer.mpv:
+                        case BorealisPicturePlayer.mpv:
                             return new VideoMpvPlayer(model.FilePath,
                                 model,
                                 display,
@@ -138,7 +138,7 @@ namespace Borealis.Factories
                                 userSettings.Settings.VideoPlayerHwAccel,
                                 isWindowed: isWindowed,
                                 userSettings.Settings.VideoTargetColorSpaceMode);
-                        case LivelyPicturePlayer.wmf:
+                        case BorealisPicturePlayer.wmf:
                             throw new PluginNotFoundException("wmf player not available.");
                     }
                     break;

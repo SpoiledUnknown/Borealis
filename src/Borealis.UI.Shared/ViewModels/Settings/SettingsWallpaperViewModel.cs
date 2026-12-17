@@ -164,11 +164,11 @@ namespace Borealis.UI.Shared.ViewModels
             get => _selectedVideoPlayerIndex;
             set
             {
-                IsSelectedVideoPlayerAvailable = IsVideoPlayerAvailable((LivelyMediaPlayer)value);
+                IsSelectedVideoPlayerAvailable = IsVideoPlayerAvailable((BorealisMediaPlayer)value);
 
-                if (userSettings.Settings.VideoPlayer != (LivelyMediaPlayer)value && IsSelectedVideoPlayerAvailable)
+                if (userSettings.Settings.VideoPlayer != (BorealisMediaPlayer)value && IsSelectedVideoPlayerAvailable)
                 {
-                    userSettings.Settings.VideoPlayer = (LivelyMediaPlayer)value;
+                    userSettings.Settings.VideoPlayer = (BorealisMediaPlayer)value;
                     UpdateSettingsConfigFile();
                     _ = WallpaperRestart([WallpaperType.video, WallpaperType.picture, WallpaperType.videostream]);
                 }
@@ -219,10 +219,10 @@ namespace Borealis.UI.Shared.ViewModels
             get => _selectedGifPlayerIndex;
             set
             {
-                IsSelectedGifPlayerAvailable = IsGifPlayerAvailable((LivelyGifPlayer)value);
-                if (userSettings.Settings.GifPlayer != (LivelyGifPlayer)value && IsSelectedGifPlayerAvailable)
+                IsSelectedGifPlayerAvailable = IsGifPlayerAvailable((BorealisGifPlayer)value);
+                if (userSettings.Settings.GifPlayer != (BorealisGifPlayer)value && IsSelectedGifPlayerAvailable)
                 {
-                    userSettings.Settings.GifPlayer = (LivelyGifPlayer)value;
+                    userSettings.Settings.GifPlayer = (BorealisGifPlayer)value;
                     UpdateSettingsConfigFile();
                     _ = WallpaperRestart([WallpaperType.gif, WallpaperType.picture]);
                 }
@@ -239,11 +239,11 @@ namespace Borealis.UI.Shared.ViewModels
             get => _selectedWebBrowserIndex;
             set
             {
-                IsSelectedWebBrowserAvailable = IsWebPlayerAvailable((LivelyWebBrowser)value);
-                IsWebView2Required = !WebViewUtil.IsWebView2Available() && IsSelectedWebBrowserAvailable && ((LivelyWebBrowser)value) == LivelyWebBrowser.webview2;
-                if (userSettings.Settings.WebBrowser != (LivelyWebBrowser)value && IsSelectedWebBrowserAvailable)
+                IsSelectedWebBrowserAvailable = IsWebPlayerAvailable((BorealisWebBrowser)value);
+                IsWebView2Required = !WebViewUtil.IsWebView2Available() && IsSelectedWebBrowserAvailable && ((BorealisWebBrowser)value) == BorealisWebBrowser.webview2;
+                if (userSettings.Settings.WebBrowser != (BorealisWebBrowser)value && IsSelectedWebBrowserAvailable)
                 {
-                    userSettings.Settings.WebBrowser = (LivelyWebBrowser)value;
+                    userSettings.Settings.WebBrowser = (BorealisWebBrowser)value;
                     UpdateSettingsConfigFile();
                     _ = WallpaperRestart([WallpaperType.web, WallpaperType.webaudio, WallpaperType.url, WallpaperType.videostream]);
                 }
@@ -454,39 +454,39 @@ namespace Borealis.UI.Shared.ViewModels
             _ = dispatcher.TryEnqueue(userSettings.Save<SettingsModel>);
         }
 
-        private bool IsVideoPlayerAvailable(LivelyMediaPlayer mp)
+        private bool IsVideoPlayerAvailable(BorealisMediaPlayer mp)
         {
             return mp switch
             {
-                LivelyMediaPlayer.libvlc => false, //depreciated
-                LivelyMediaPlayer.libmpv => false, //depreciated
-                LivelyMediaPlayer.wmf => false,
-                LivelyMediaPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
-                LivelyMediaPlayer.libmpvExt => false, //depreciated
-                LivelyMediaPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyMediaPlayer.vlc => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
+                BorealisMediaPlayer.libvlc => false, //depreciated
+                BorealisMediaPlayer.libmpv => false, //depreciated
+                BorealisMediaPlayer.wmf => false,
+                BorealisMediaPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                BorealisMediaPlayer.libmpvExt => false, //depreciated
+                BorealisMediaPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
+                BorealisMediaPlayer.vlc => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
                 _ => false,
             };
         }
 
-        private bool IsGifPlayerAvailable(LivelyGifPlayer gp)
+        private bool IsGifPlayerAvailable(BorealisGifPlayer gp)
         {
             return gp switch
             {
-                LivelyGifPlayer.win10Img => false, //xaml island
-                LivelyGifPlayer.libmpvExt => false,
-                LivelyGifPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyGifPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                BorealisGifPlayer.win10Img => false, //xaml island
+                BorealisGifPlayer.libmpvExt => false,
+                BorealisGifPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
+                BorealisGifPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
                 _ => false,
             };
         }
 
-        private bool IsWebPlayerAvailable(LivelyWebBrowser wp)
+        private bool IsWebPlayerAvailable(BorealisWebBrowser wp)
         {
             return wp switch
             {
-                LivelyWebBrowser.cef => false,
-                LivelyWebBrowser.webview2 => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.WebView2Path)),
+                BorealisWebBrowser.cef => false,
+                BorealisWebBrowser.webview2 => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.WebView2Path)),
                 _ => false,
             };
         }

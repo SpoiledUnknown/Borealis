@@ -110,7 +110,7 @@ namespace Borealis.Player.Vlc
 
         private async void Form1_Shown(object sender, EventArgs e)
         {
-            SendToParent(new LivelyMessageHwnd() {
+            SendToParent(new BorealisMessageHwnd() {
                 Hwnd = this.Handle.ToInt32()
             });
 
@@ -121,8 +121,8 @@ namespace Borealis.Player.Vlc
                 media = new Media(libVLC, startArgs.FilePath, FromType.FromPath);
                 mediaPlayer.Play(media);
 
-                await RestoreLivelyProperties(startArgs.Properties);
-                SendToParent(new LivelyMessageWallpaperLoaded() { Success = true });
+                await RestoreBorealisProperties(startArgs.Properties);
+                SendToParent(new BorealisMessageWallpaperLoaded() { Success = true });
             }
             catch (Exception ex)
             {
@@ -316,24 +316,24 @@ namespace Borealis.Player.Vlc
                                             mediaPlayer.Position = 0f;
                                             break;
                                         case MessageType.cmd_screenshot:
-                                            var scr = (LivelyScreenshotCmd)obj;
+                                            var scr = (BorealisScreenshotCmd)obj;
                                             var success = CaptureScreenshot(scr.FilePath);
-                                            SendToParent(new LivelyMessageScreenshot() {
+                                            SendToParent(new BorealisMessageScreenshot() {
                                                 FileName = Path.GetFileName(scr.FilePath),
                                                 Success = success
                                             });
                                             break;
                                         case MessageType.lp_slider:
-                                            var sl = (LivelySlider)obj;
-                                            SetLivelyProperty(sl.Name, sl.Value);
+                                            var sl = (BorealisSlider)obj;
+                                            SetBorealisProperty(sl.Name, sl.Value);
                                             break;
                                         case MessageType.lp_chekbox:
-                                            var cb = (LivelyCheckbox)obj;
-                                            SetLivelyProperty(cb.Name, cb.Value);
+                                            var cb = (BorealisCheckbox)obj;
+                                            SetBorealisProperty(cb.Name, cb.Value);
                                             break;
                                         case MessageType.lp_dropdown_scaler:
-                                            var dds = (LivelyDropdownScaler)obj;
-                                            SetLivelyProperty(dds.Name, dds.Value);
+                                            var dds = (BorealisDropdownScaler)obj;
+                                            SetBorealisProperty(dds.Name, dds.Value);
                                             break;
                                         case MessageType.cmd_suspend:
                                             Pause();
@@ -345,13 +345,13 @@ namespace Borealis.Player.Vlc
                                             close = true;
                                             break;
                                         case MessageType.cmd_volume:
-                                            var vc = (LivelyVolumeCmd)obj;
+                                            var vc = (BorealisVolumeCmd)obj;
                                             SetVolume(vc.Volume);
                                             break;
                                         case MessageType.lp_button:
-                                            var btn = (LivelyButton)obj;
+                                            var btn = (BorealisButton)obj;
                                             if (btn.IsDefault)
-                                                await RestoreLivelyProperties(startArgs.Properties);
+                                                await RestoreBorealisProperties(startArgs.Properties);
                                             break;
                                     }
                                 }));
@@ -377,15 +377,15 @@ namespace Borealis.Player.Vlc
             }
         }
 
-        private async Task RestoreLivelyProperties(string propertyPath)
+        private async Task RestoreBorealisProperties(string propertyPath)
         {
             try
             {
                 // Disable video adjust filter to prevent state corruption during bulk property updates.
                 EnableImageOptions(false);
-                await LivelyPropertyUtil.LoadProperty(propertyPath, Path.GetDirectoryName(startArgs.FilePath), async (key, value) =>
+                await BorealisPropertyUtil.LoadProperty(propertyPath, Path.GetDirectoryName(startArgs.FilePath), async (key, value) =>
                 {
-                    SetLivelyProperty(key, value);
+                    SetBorealisProperty(key, value);
                 });
             }
             catch (Exception ex)
@@ -399,7 +399,7 @@ namespace Borealis.Player.Vlc
             }
         }
 
-        private void SetLivelyProperty(string key, object value)
+        private void SetBorealisProperty(string key, object value)
         {
             // Image properties filter(adjust)
             // --contrast =< float[0.000000..2.000000] >

@@ -7,7 +7,7 @@ namespace Borealis.Models
     {
         public GalleryModel(WallpaperDto data, bool isInstalled)
         {
-            LivelyInfo = new LivelyInfoModel()
+            LivelyInfo = new BorealisInfoModel()
             {
                 Title = data.Title,
                 Desc = data.Description,
@@ -21,15 +21,15 @@ namespace Borealis.Models
             this.IsInstalled = isInstalled;
         }
 
-        public GalleryModel(LivelyInfoModel data, bool isInstalled)
+        public GalleryModel(BorealisInfoModel data, bool isInstalled)
         {
-            LivelyInfo = new LivelyInfoModel(data);
+            LivelyInfo = new BorealisInfoModel(data);
             //Image = data.Preview ?? data.Thumbnail;
             this.IsInstalled = isInstalled;
         }
 
         [ObservableProperty]
-        private LivelyInfoModel livelyInfo;
+        private BorealisInfoModel livelyInfo;
 
         [ObservableProperty]
         private string image;

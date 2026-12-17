@@ -116,7 +116,7 @@ namespace Borealis
         {
             try
             {
-                // Default media wallpaper LivelyProperty configuration.
+                // Default media wallpaper BorealisProperty configuration.
                 var assetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "Plugins", "Mpv");
                 var livelyPropertyPath = Path.Combine(assetDir, "LivelyProperties.json");
                 var livelyPropertyLocPath = Path.Combine(assetDir, "LivelyProperties.loc.json");

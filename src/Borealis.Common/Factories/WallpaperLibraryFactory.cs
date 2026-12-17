@@ -13,12 +13,12 @@ namespace Borealis.Common.Factories
 {
     public class WallpaperLibraryFactory : IWallpaperLibraryFactory
     {
-        public LivelyInfoModel GetMetadata(string folderPath)
+        public BorealisInfoModel GetMetadata(string folderPath)
         {
             if (!File.Exists(Path.Combine(folderPath, "LivelyInfo.json")))
                 throw new FileNotFoundException("LivelyInfo.json not found");
 
-            return JsonStorage<LivelyInfoModel>.LoadData(Path.Combine(folderPath, "LivelyInfo.json")) ?? throw new FileNotFoundException("Corrupted wallpaper metadata");
+            return JsonStorage<BorealisInfoModel>.LoadData(Path.Combine(folderPath, "LivelyInfo.json")) ?? throw new FileNotFoundException("Corrupted wallpaper metadata");
         }
 
         public LibraryModel CreateFromDirectory(string folderPath)
@@ -100,7 +100,7 @@ namespace Borealis.Common.Factories
             }
         }
 
-        public LibraryModel CreateFromMetadata(LivelyInfoModel metadata)
+        public LibraryModel CreateFromMetadata(BorealisInfoModel metadata)
         {
             return new LibraryModel()
             {
@@ -112,7 +112,7 @@ namespace Borealis.Common.Factories
             };
         }
 
-        public LivelyInfoModel CreateWallpaperPackage(string filePath, string destDirectory, WallpaperType type, string arguments = null)
+        public BorealisInfoModel CreateWallpaperPackage(string filePath, string destDirectory, WallpaperType type, string arguments = null)
         {
             if (type.IsDirectoryProject())
             {
@@ -124,7 +124,7 @@ namespace Borealis.Common.Factories
                         "To create a new project, please remove the existing LivelyInfo.json first.");
             }
 
-            var metadata = new LivelyInfoModel()
+            var metadata = new BorealisInfoModel()
             {
                 Title = type.IsOnlineWallpaper() ? 
                     LinkUtil.GetLastSegmentUrl(filePath) : Path.GetFileNameWithoutExtension(filePath),
@@ -138,11 +138,11 @@ namespace Borealis.Common.Factories
             };
 
             Directory.CreateDirectory(destDirectory);
-            JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(destDirectory, "LivelyInfo.json"), metadata);
+            JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(destDirectory, "LivelyInfo.json"), metadata);
             return metadata;
         }
 
-        public async Task<LivelyInfoModel> CreateMediaWallpaperPackageAsync(string filePath, string destDirectory, bool copyFileToDest)
+        public async Task<BorealisInfoModel> CreateMediaWallpaperPackageAsync(string filePath, string destDirectory, bool copyFileToDest)
         {
             var fileType = FileTypes.GetFileType(filePath);
             if (!fileType.IsMediaWallpaper() || fileType.IsOnlineWallpaper())
@@ -150,7 +150,7 @@ namespace Borealis.Common.Factories
 
             var title = Path.GetFileNameWithoutExtension(filePath);
             var thumbnailPath = Path.Combine(destDirectory, Path.GetRandomFileName() + ".jpg");
-            var metadata = new LivelyInfoModel()
+            var metadata = new BorealisInfoModel()
             {
                 Title = title,
                 Type = fileType,
@@ -167,7 +167,7 @@ namespace Borealis.Common.Factories
             using var thumbnail = ThumbnailUtil.GetThumbnail(filePath, 512, 512, ThumbnailUtil.ThumbnailOptions.None);
             thumbnail.Save(thumbnailPath, ImageFormat.Jpeg);
             // Update metadata file.
-            JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(destDirectory, "LivelyInfo.json"), metadata);
+            JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(destDirectory, "LivelyInfo.json"), metadata);
 
             if (copyFileToDest)
                 await ConvertAbsoluteToRelativePathAsync(metadata, destDirectory);
@@ -175,7 +175,7 @@ namespace Borealis.Common.Factories
             return metadata;
         }
 
-        public async Task ConvertAbsoluteToRelativePathAsync(LivelyInfoModel metadata, string folderPath)
+        public async Task ConvertAbsoluteToRelativePathAsync(BorealisInfoModel metadata, string folderPath)
         {
             if (!metadata.IsAbsolutePath)
                 return;
@@ -223,7 +223,7 @@ namespace Borealis.Common.Factories
             metadata.IsAbsolutePath = false;
 
             // Update wallpaper metadata file.
-            JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(folderPath, "LivelyInfo.json"), metadata);
+            JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(folderPath, "LivelyInfo.json"), metadata);
         }
     }
 }

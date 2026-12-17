@@ -8,7 +8,7 @@ using Borealis.Models.Enums;
 using Borealis.UI.Shared.Factories;
 using Borealis.UI.Shared.ViewModels;
 using Borealis.UI.WinUI.Services;
-using Borealis.UI.WinUI.Views.LivelyProperty;
+using Borealis.UI.WinUI.Views.BorealisProperty;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using System;
@@ -97,7 +97,7 @@ namespace Borealis.UI.WinUI
                             var viewModel = App.Services.GetRequiredService<CustomiseWallpaperViewModel>();
                             if (model is not null)
                             {
-                                var window = new LivelyPropertiesTray(viewModel);
+                                var window = new BorealisPropertiesTray(viewModel);
                                 window.Title = model.Title;
                                 window.Closed += (s, e) =>
                                 {

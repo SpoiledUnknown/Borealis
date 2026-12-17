@@ -6,7 +6,7 @@ using Borealis.Common.Helpers;
 using Borealis.Common.Helpers.IPC;
 using Borealis.Models;
 using Borealis.Models.Enums;
-using Borealis.Models.LivelyControls;
+using Borealis.Models.BorealisControls;
 using Borealis.Models.Message;
 using Newtonsoft.Json;
 using System;
@@ -224,7 +224,7 @@ namespace Borealis.Core.Wallpapers
         {
             try
             {
-                LivelyPropertyUtil.LoadProperty(propertyPath, (control) =>
+                BorealisPropertyUtil.LoadProperty(propertyPath, (control) =>
                 {
                     switch (control)
                     {
@@ -408,7 +408,7 @@ namespace Borealis.Core.Wallpapers
                 {
                     case MessageType.lp_slider:
                         {
-                            var sl = (LivelySlider)obj;
+                            var sl = (BorealisSlider)obj;
                             // Mpv is strongly typed; sending decimal value for integer commands fails.
                             var isFraction = (sl.Step % 1) != 0;
                             msg = GetMpvCommand("set_property", sl.Name, isFraction ? sl.Value : Convert.ToInt32(sl.Value));
@@ -416,13 +416,13 @@ namespace Borealis.Core.Wallpapers
                         break;
                     case MessageType.lp_chekbox:
                         {
-                            var chk = (LivelyCheckbox)obj;
+                            var chk = (BorealisCheckbox)obj;
                             msg = GetMpvCommand("set_property", chk.Name, chk.Value);
                         }
                         break;
                     case MessageType.lp_button:
                         {
-                            var btn = (LivelyButton)obj;
+                            var btn = (BorealisButton)obj;
                             if (btn.IsDefault)
                             {
                                 SetLivelyProperties(LivelyPropertyCopyPath);
@@ -444,7 +444,7 @@ namespace Borealis.Core.Wallpapers
                         break;
                     case MessageType.lp_dropdown_scaler:
                         {
-                            var sl = (LivelyDropdownScaler)obj;
+                            var sl = (BorealisDropdownScaler)obj;
                             var scaler = (WallpaperScaler)sl.Value;
                             UpdateScaler(scaler);
                         }

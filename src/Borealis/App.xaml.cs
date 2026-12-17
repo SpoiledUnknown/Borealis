@@ -247,7 +247,7 @@ namespace Borealis
                 .AddTransient<DiagnosticViewModel>()
                 .AddTransient<IWallpaperLibraryFactory, WallpaperLibraryFactory>()
                 .AddTransient<IWallpaperPluginFactory, WallpaperPluginFactory>()
-                .AddTransient<ILivelyPropertyFactory, LivelyPropertyFactory>()
+                .AddTransient<IBorealisPropertyFactory, BorealisPropertyFactory>()
                 .AddTransient<IWebView2UserDataFactory, WebView2UserDataFactory>()
                 //.AddTransient<IScreenRecorder, ScreenRecorderlibScreen>()
                 .AddTransient<ICommandHandler, CommandHandler>()

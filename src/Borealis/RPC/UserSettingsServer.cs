@@ -148,11 +148,11 @@ namespace Borealis.RPC
             userSettings.Settings.AppFocusPause = (Models.Enums.AppRules)((int)req.AppFocusPause);
             userSettings.Settings.AppFullscreenPause = (Models.Enums.AppRules)((int)req.AppFullscreenPause);
             userSettings.Settings.BatteryPause = (Models.Enums.AppRules)((int)req.BatteryPause);
-            userSettings.Settings.VideoPlayer = (LivelyMediaPlayer)((int)req.VideoPlayer);
+            userSettings.Settings.VideoPlayer = (BorealisMediaPlayer)((int)req.VideoPlayer);
             userSettings.Settings.VideoPlayerHwAccel = req.VideoPlayerHwAccel;
-            userSettings.Settings.WebBrowser = (LivelyWebBrowser)((int)req.WebBrowser);
-            userSettings.Settings.GifPlayer = (LivelyGifPlayer)((int)req.GifPlayer);
-            userSettings.Settings.PicturePlayer = (LivelyPicturePlayer)((int)req.PicturePlayer);
+            userSettings.Settings.WebBrowser = (BorealisWebBrowser)((int)req.WebBrowser);
+            userSettings.Settings.GifPlayer = (BorealisGifPlayer)((int)req.GifPlayer);
+            userSettings.Settings.PicturePlayer = (BorealisPicturePlayer)((int)req.PicturePlayer);
             userSettings.Settings.WallpaperWaitTime = req.WallpaperWaitTime;
             userSettings.Settings.ProcessTimerInterval = req.ProcessTimerInterval;
             userSettings.Settings.StreamQuality = (Models.Enums.StreamQualitySuggestion)((int)req.StreamQuality);
@@ -166,7 +166,7 @@ namespace Borealis.RPC
             userSettings.Settings.InputForward = (Models.Enums.InputForwardMode)req.InputForward;
             userSettings.Settings.MouseInputMovAlways = req.MouseInputMovAlways;
             userSettings.Settings.TileSize = req.TileSize;
-            userSettings.Settings.UIMode = (LivelyGUIState)((int)req.LivelyGuiRendering);
+            userSettings.Settings.UIMode = (BorealisGUIState)((int)req.LivelyGuiRendering);
             userSettings.Settings.WallpaperDir = req.WallpaperDir;
             userSettings.Settings.WallpaperDirMoveExistingWallpaperNewDir = req.WallpaperDirMoveExistingWallpaperNewDir;
             //userSettings.Settings.SysTrayIcon = req.SysTrayIcon;
