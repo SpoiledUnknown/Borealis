@@ -43,7 +43,7 @@ OutputBaseFilename=borealis_setup_x64_full_v{#MyAppVersion}
 #else
 OutputBaseFilename=borealis_setup_x64_v{#MyAppVersion}
 #endif
-SetupIconFile=Icons\appicon_96.ico
+SetupIconFile=Icons\Borealis_Icon.ico
 Compression=lzma
 ;Compression=lzma2/ultra64
 SolidCompression=yes

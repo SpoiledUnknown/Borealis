@@ -33,7 +33,7 @@ PrivilegesRequired=lowest
 ; Ask user which PrivilegesRequired on startup.
 PrivilegesRequiredOverridesAllowed=dialog
 OutputBaseFilename=lively_installer
-SetupIconFile=Icons\appicon_96.ico
+SetupIconFile=Icons\Borealis_Icon.ico
 Compression=lzma
 ;Compression=lzma2/ultra64
 SolidCompression=yes
