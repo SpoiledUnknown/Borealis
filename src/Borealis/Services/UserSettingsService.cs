@@ -137,55 +137,55 @@ namespace Borealis.Services
             return defaultAction();
         }
 
-        private static LivelyMediaPlayer GetAvailableVideoPlayerOrDefault(LivelyMediaPlayer mp)
+        private static BorealisMediaPlayer GetAvailableVideoPlayerOrDefault(BorealisMediaPlayer mp)
         {
             var isAvailable  = mp switch
             {
-                LivelyMediaPlayer.libvlc => false, //depreciated
-                LivelyMediaPlayer.libmpv => false, //depreciated
-                LivelyMediaPlayer.wmf => false,
-                LivelyMediaPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
-                LivelyMediaPlayer.libmpvExt => false, //depreciated
-                LivelyMediaPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyMediaPlayer.vlc => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
+                BorealisMediaPlayer.libvlc => false, //depreciated
+                BorealisMediaPlayer.libmpv => false, //depreciated
+                BorealisMediaPlayer.wmf => false,
+                BorealisMediaPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                BorealisMediaPlayer.libmpvExt => false, //depreciated
+                BorealisMediaPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
+                BorealisMediaPlayer.vlc => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
                 _ => false,
             };
             // Assume default is always available.
             return isAvailable ? mp : Constants.AppDefaults.VideoPlayer;
         }
 
-        private static LivelyGifPlayer GetAvailableGifPlayerOrDefault(LivelyGifPlayer gp)
+        private static BorealisGifPlayer GetAvailableGifPlayerOrDefault(BorealisGifPlayer gp)
         {
             var isAvailable = gp switch
             {
-                LivelyGifPlayer.win10Img => false, //xaml island
-                LivelyGifPlayer.libmpvExt => false, //depreciated
-                LivelyGifPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyGifPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                BorealisGifPlayer.win10Img => false, //xaml island
+                BorealisGifPlayer.libmpvExt => false, //depreciated
+                BorealisGifPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
+                BorealisGifPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
                 _ => false,
             };
             return isAvailable ? gp : Constants.AppDefaults.GifPlayer;
         }
 
-        private static LivelyPicturePlayer GetAvailablePicturePlayerOrDefault(LivelyPicturePlayer pp)
+        private static BorealisPicturePlayer GetAvailablePicturePlayerOrDefault(BorealisPicturePlayer pp)
         {
             var isAvailable = pp switch
             {
-                LivelyPicturePlayer.picture => false,
-                LivelyPicturePlayer.winApi => false,
-                LivelyPicturePlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyPicturePlayer.wmf => false,
+                BorealisPicturePlayer.picture => false,
+                BorealisPicturePlayer.winApi => false,
+                BorealisPicturePlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
+                BorealisPicturePlayer.wmf => false,
                 _ => false,
             };
             return isAvailable ? pp : Constants.AppDefaults.PicturePlayer;
         }
 
-        private static LivelyWebBrowser GetAvailableWebPlayerOrDefault(LivelyWebBrowser wp)
+        private static BorealisWebBrowser GetAvailableWebPlayerOrDefault(BorealisWebBrowser wp)
         {
             var isAvailable = wp switch
             {
-                LivelyWebBrowser.cef => false,
-                LivelyWebBrowser.webview2 => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.WebView2Path)),
+                BorealisWebBrowser.cef => false,
+                BorealisWebBrowser.webview2 => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.WebView2Path)),
                 _ => false,
             };
             return isAvailable ? wp : Constants.AppDefaults.WebBrowser;

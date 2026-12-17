@@ -123,7 +123,7 @@ namespace Borealis.UI.Shared.ViewModels
         [RelayCommand]
         private async Task ExtractLog()
         {
-            var suggestedFileName = "lively_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
+            var suggestedFileName = "borealis_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
             var file = await fileService.PickSaveFileAsync(suggestedFileName, [("Compressed archive", [".zip"])]);
             if (file != null)
             {

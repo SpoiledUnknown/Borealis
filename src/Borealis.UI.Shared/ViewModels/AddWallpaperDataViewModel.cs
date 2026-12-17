@@ -104,7 +104,7 @@ namespace Borealis.UI.Shared.ViewModels
 
         private void OperationProceed()
         {
-            JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(Model.LivelyInfoFolderPath, "LivelyInfo.json"), Model.LivelyInfo);
+            JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(Model.LivelyInfoFolderPath, "LivelyInfo.json"), Model.LivelyInfo);
             //libraryVm.SortWallpaper(Model);
         }
     }

@@ -5,7 +5,7 @@ using Borealis.Models.Enums;
 using Borealis.Models.Gallery.API;
 using Borealis.UI.Shared.ViewModels;
 using Borealis.UI.WinUI.Extensions;
-using Borealis.UI.WinUI.Views.LivelyProperty;
+using Borealis.UI.WinUI.Views.BorealisProperty;
 using Borealis.UI.WinUI.Views.Pages;
 using Borealis.UI.WinUI.Views.Pages.ControlPanel;
 using Borealis.UI.WinUI.Views.Pages.Gallery;
@@ -149,7 +149,7 @@ namespace Borealis.UI.WinUI.Services
                 var dialog = new ContentDialog()
                 {
                     Title = obj.Title.Length > 35 ? obj.Title.Substring(0, 35) + "..." : obj.Title,
-                    Content = new LivelyPropertiesView(vm) { MinWidth = 325 },
+                    Content = new BorealisPropertiesView(vm) { MinWidth = 325 },
                     PrimaryButtonText = i18n.GetString("TextOk"),
                     DefaultButton = ContentDialogButton.Primary,
                     XamlRoot = App.Services.GetRequiredService<MainWindow>().Content.XamlRoot,

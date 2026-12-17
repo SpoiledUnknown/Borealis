@@ -43,7 +43,7 @@ namespace Borealis.Grpc.Client
 
     public class WallpaperUpdatedData
     {
-        public LivelyInfoModel Info { get; set; }
+        public BorealisInfoModel Info { get; set; }
         public UpdateWallpaperType Category { get; set; }
         public string InfoPath { get; set; }
     }

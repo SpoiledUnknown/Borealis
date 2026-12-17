@@ -313,7 +313,7 @@ namespace Borealis.UI.Shared.ViewModels
                     try
                     {
                         Directory.CreateDirectory(tmpDir);
-                        LivelyInfoModel info = new LivelyInfoModel(libraryItem.LivelyInfo)
+                        BorealisInfoModel info = new BorealisInfoModel(libraryItem.LivelyInfo)
                         {
                             IsAbsolutePath = false
                         };
@@ -330,7 +330,7 @@ namespace Borealis.UI.Shared.ViewModels
                             info.Preview = Path.GetFileName(libraryItem.PreviewClipPath);
                         }
 
-                        JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(tmpDir, "LivelyInfo.json"), info);
+                        JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(tmpDir, "LivelyInfo.json"), info);
                         ZipCreate.CreateZip(saveFile, new List<string>() { tmpDir });
                     }
                     finally
@@ -357,7 +357,7 @@ namespace Borealis.UI.Shared.ViewModels
                             files.AddRange(Directory.GetFiles(Directory.GetParent(libraryItem.FilePath).ToString(), "*.*", SearchOption.AllDirectories));
                         }
 
-                        LivelyInfoModel info = new LivelyInfoModel(libraryItem.LivelyInfo)
+                        BorealisInfoModel info = new BorealisInfoModel(libraryItem.LivelyInfo)
                         {
                             IsAbsolutePath = false
                         };
@@ -375,7 +375,7 @@ namespace Borealis.UI.Shared.ViewModels
                             info.Preview = Path.GetFileName(libraryItem.PreviewClipPath);
                         }
 
-                        JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(tmpDir, "LivelyInfo.json"), info);
+                        JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(tmpDir, "LivelyInfo.json"), info);
                         List<string> metaData = new List<string>();
                         metaData.AddRange(Directory.GetFiles(tmpDir, "*.*", SearchOption.TopDirectoryOnly));
                         var fileData = new List<ZipCreate.FileData>
@@ -435,9 +435,9 @@ namespace Borealis.UI.Shared.ViewModels
                 {
                     installDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir, Path.GetRandomFileName());
                     await Task.Run(() => ZipExtract.ZipExtractFile(filePath, installDir, false));
-                    var info = JsonStorage<LivelyInfoModel>.LoadData(Path.Combine(installDir, "LivelyInfo.json"));
+                    var info = JsonStorage<BorealisInfoModel>.LoadData(Path.Combine(installDir, "LivelyInfo.json"));
                     info.Id = id;
-                    JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(installDir, "LivelyInfo.json"), info);
+                    JsonStorage<BorealisInfoModel>.StoreData(Path.Combine(installDir, "LivelyInfo.json"), info);
                     return AddWallpaper(installDir);
                 }
                 catch (Exception)
@@ -615,10 +615,10 @@ namespace Borealis.UI.Shared.ViewModels
             }
         }
 
-        public void UpdateAnimationSettings(LivelyGUIState state)
+        public void UpdateAnimationSettings(BorealisGUIState state)
         {
             foreach (var item in LibraryItems)
-                item.ImagePath = state == LivelyGUIState.lite ? item.ThumbnailPath : item.PreviewClipPath ?? item.ThumbnailPath;
+                item.ImagePath = state == BorealisGUIState.lite ? item.ThumbnailPath : item.PreviewClipPath ?? item.ThumbnailPath;
         }
 
         #endregion //public methods
@@ -631,7 +631,7 @@ namespace Borealis.UI.Shared.ViewModels
             {
                 var item = wallpaperLibraryFactory.CreateFromDirectory(folderPath);
                 LocalizeModel(item, userSettings.Settings.Language);
-                item.ImagePath = userSettings.Settings.UIMode != LivelyGUIState.lite ? item.ImagePath : item.ThumbnailPath;
+                item.ImagePath = userSettings.Settings.UIMode != BorealisGUIState.lite ? item.ImagePath : item.ThumbnailPath;
                 LibraryItems.Add(item);
                 return item;
             }
@@ -677,7 +677,7 @@ namespace Borealis.UI.Shared.ViewModels
                     {
                         item = wallpaperLibraryFactory.CreateFromDirectory(currDir);
                         LocalizeModel(item, userSettings.Settings.Language);
-                        item.ImagePath = userSettings.Settings.UIMode != LivelyGUIState.lite ? item.ImagePath : item.ThumbnailPath;
+                        item.ImagePath = userSettings.Settings.UIMode != BorealisGUIState.lite ? item.ImagePath : item.ThumbnailPath;
                         Logger.Info($"Loaded wallpaper: {item.FilePath}");
                     }
                     catch (Exception e)
@@ -704,7 +704,7 @@ namespace Borealis.UI.Shared.ViewModels
 
         private static void LocalizeModel(LibraryModel model, string langCode)
         {
-            var localized = LivelyInfoUtil.GetLocalized(model.LivelyInfoLocalizationPath, langCode);
+            var localized = BorealisInfoUtil.GetLocalized(model.LivelyInfoLocalizationPath, langCode);
             // We are only changing the display data, keep the original LivelyInfo for restore.
             model.Title = localized?.Title ?? model.LivelyInfo.Title;
             model.Desc = localized?.Desc ?? model.LivelyInfo.Desc;

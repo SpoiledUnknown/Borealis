@@ -255,7 +255,7 @@ namespace Borealis.Player.WebView2
             webView.Dock = DockStyle.Fill;
 
             // Make sure to do this after WebView control is attached to form to avoid issues.
-            SendToParent(new LivelyMessageHwnd() {
+            SendToParent(new BorealisMessageHwnd() {
                 Hwnd = webView.Handle.ToInt32()
             });
         }
@@ -317,10 +317,10 @@ namespace Borealis.Player.WebView2
                     }
                     break;
                 case WebPageType.local:
-                    await RestoreLivelyProperties(startArgs.Properties);
+                    await RestoreBorealisProperties(startArgs.Properties);
                     break;
             }
-            SendToParent(new LivelyMessageWallpaperLoaded() { Success = e.IsSuccess });
+            SendToParent(new BorealisMessageWallpaperLoaded() { Success = e.IsSuccess });
 
             if (!initializedServices)
             {
@@ -496,7 +496,7 @@ namespace Borealis.Player.WebView2
                     //}
                     //catch (Exception ie)
                     //{
-                    //    WriteToParent(new LivelyMessageConsole()
+                    //    WriteToParent(new BorealisMessageConsole()
                     //    {
                     //        Category = ConsoleMessageType.error,
                     //        Message = $"Reload failed: {ie.Message}"
@@ -510,12 +510,12 @@ namespace Borealis.Player.WebView2
                     await HandleResume();
                     break;
                 case MessageType.cmd_volume:
-                    var vc = (LivelyVolumeCmd)obj;
+                    var vc = (BorealisVolumeCmd)obj;
                     webView.CoreWebView2.IsMuted = vc.Volume == 0;
                     break;
                 case MessageType.cmd_screenshot:
                     var success = true;
-                    var scr = (LivelyScreenshotCmd)obj;
+                    var scr = (BorealisScreenshotCmd)obj;
                     try
                     {
                         await webView.CaptureScreenshot(scr.Format, scr.FilePath);
@@ -527,7 +527,7 @@ namespace Borealis.Player.WebView2
                     }
                     finally
                     {
-                        SendToParent(new LivelyMessageScreenshot()
+                        SendToParent(new BorealisMessageScreenshot()
                         {
                             FileName = Path.GetFileName(scr.FilePath),
                             Success = success
@@ -535,43 +535,43 @@ namespace Borealis.Player.WebView2
                     }
                     break;
                 case MessageType.lp_slider:
-                    var sl = (LivelySlider)obj;
+                    var sl = (BorealisSlider)obj;
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", sl.Name, sl.Value);
                     break;
                 case MessageType.lp_textbox:
-                    var tb = (LivelyTextBox)obj;
+                    var tb = (BorealisTextBox)obj;
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", tb.Name, tb.Value);
                     break;
                 case MessageType.lp_dropdown:
-                    var dd = (LivelyDropdown)obj;
+                    var dd = (BorealisDropdown)obj;
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", dd.Name, dd.Value);
                     break;
                 case MessageType.lp_cpicker:
-                    var cp = (LivelyColorPicker)obj;
+                    var cp = (BorealisColorPicker)obj;
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", cp.Name, cp.Value);
                     break;
                 case MessageType.lp_chekbox:
-                    var cb = (LivelyCheckbox)obj;
+                    var cb = (BorealisCheckbox)obj;
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", cb.Name, cb.Value);
                     break;
                 case MessageType.lp_fdropdown:
-                    var fd = (LivelyFolderDropdown)obj;
+                    var fd = (BorealisFolderDropdown)obj;
                     var filePath = fd.Value is null ? null : Path.Combine(Path.GetDirectoryName(startArgs.Url), fd.Value);
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", fd.Name, File.Exists(filePath) ? fd.Value : null);
                     break;
                 case MessageType.lp_button:
-                    var btn = (LivelyButton)obj;
+                    var btn = (BorealisButton)obj;
                     if (btn.IsDefault)
-                        await RestoreLivelyProperties(startArgs.Properties);
+                        await RestoreBorealisProperties(startArgs.Properties);
                     else
                         await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", btn.Name, true);
                     break;
                 case MessageType.lsp_perfcntr:
-                    await webView.ExecuteScriptFunctionAsync("livelySystemInformation", JsonConvert.SerializeObject(((LivelySystemInformation)obj).Info, Formatting.Indented));
+                    await webView.ExecuteScriptFunctionAsync("livelySystemInformation", JsonConvert.SerializeObject(((BorealisSystemInformation)obj).Info, Formatting.Indented));
 
                     break;
                 case MessageType.lsp_nowplaying:
-                    await webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(((LivelySystemNowPlaying)obj).Info, Formatting.Indented));
+                    await webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(((BorealisSystemNowPlaying)obj).Info, Formatting.Indented));
                     break;
                 case MessageType.cmd_close:
                     // Handle on caller
@@ -614,11 +614,11 @@ namespace Borealis.Player.WebView2
             isPaused = false;
         }
 
-        private async Task RestoreLivelyProperties(string propertyPath)
+        private async Task RestoreBorealisProperties(string propertyPath)
         {
             try
             {
-                await LivelyPropertyUtil.LoadProperty(propertyPath, Path.GetDirectoryName(startArgs.Url), async (key, value) =>
+                await BorealisPropertyUtil.LoadProperty(propertyPath, Path.GetDirectoryName(startArgs.Url), async (key, value) =>
                 {
                     await webView.ExecuteScriptFunctionAsync("livelyPropertyListener", key, value);
                 });

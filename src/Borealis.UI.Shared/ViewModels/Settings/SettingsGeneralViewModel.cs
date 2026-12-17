@@ -52,7 +52,7 @@ namespace Borealis.UI.Shared.ViewModels
             IsSysTrayIconVisible = userSettings.Settings.SysTrayIcon;
             GlobalWallpaperVolume = userSettings.Settings.AudioVolumeGlobal;
             IsAudioOnlyOnDesktop = userSettings.Settings.AudioOnlyOnDesktop;
-            IsReducedMotion = userSettings.Settings.UIMode != LivelyGUIState.normal;
+            IsReducedMotion = userSettings.Settings.UIMode != BorealisGUIState.normal;
             MoveExistingWallpaperNewDir = userSettings.Settings.WallpaperDirMoveExistingWallpaperNewDir;
             SelectedDisplayAudioOutputIndex = (int)userSettings.Settings.DisplayAudioOutput;
             UpdateAudioOutputScreens();
@@ -116,10 +116,10 @@ namespace Borealis.UI.Shared.ViewModels
             get => _isReducedMotion;
             set
             {
-                var currentValue = userSettings.Settings.UIMode != LivelyGUIState.normal;
+                var currentValue = userSettings.Settings.UIMode != BorealisGUIState.normal;
                 if (currentValue != value)
                 {
-                    userSettings.Settings.UIMode = value ? LivelyGUIState.lite : LivelyGUIState.normal;
+                    userSettings.Settings.UIMode = value ? BorealisGUIState.lite : BorealisGUIState.normal;
                     libraryVm.UpdateAnimationSettings(userSettings.Settings.UIMode);
                     UpdateSettingsConfigFile();
                 }

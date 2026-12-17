@@ -43,7 +43,7 @@ namespace Borealis.Common.Helpers
         {
             var arch = Environment.Is64BitProcess ? "x64" : "x86";
             var container = PackageUtil.IsRunningAsPackaged ? "desktop-bridge" : "desktop-native";
-            return $"\nLively v{Assembly.GetEntryAssembly().GetName().Version} {arch} {container} {CultureInfo.CurrentUICulture.Name}" +
+            return $"\nBorealis v{Assembly.GetEntryAssembly().GetName().Version.ToString(3)} {arch} {container} {CultureInfo.CurrentUICulture.Name}" +
                 $"\n{SystemInfo.GetOSInfo()}\n{SystemInfo.GetCpuInfo()}\n{SystemInfo.GetGpuInfo()}\n";
         }
 

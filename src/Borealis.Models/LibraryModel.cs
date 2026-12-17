@@ -20,7 +20,7 @@ namespace Borealis.Models
         private string downloadingProgressText = "-/- MB";
 
         [ObservableProperty]
-        private LivelyInfoModel livelyInfo;
+        private BorealisInfoModel livelyInfo;
 
         [ObservableProperty]
         private string filePath;

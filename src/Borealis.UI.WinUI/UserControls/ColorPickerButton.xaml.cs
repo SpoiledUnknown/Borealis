@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Windows.UI;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
-using Borealis.UI.WinUI.Views.LivelyProperty;
+using Borealis.UI.WinUI.Views.BorealisProperty;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Borealis.UI.WinUI.Extensions;

@@ -1,5 +1,5 @@
 using Borealis.Models;
-using Borealis.UI.WinUI.Views.LivelyProperty;
+using Borealis.UI.WinUI.Views.BorealisProperty;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -32,6 +32,6 @@ namespace Borealis.UI.WinUI.Views.Pages.ControlPanel
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e) =>
-            contentFrame.Navigate(typeof(LivelyPropertiesView), e.Parameter);
+            contentFrame.Navigate(typeof(BorealisPropertiesView), e.Parameter);
     }
 }

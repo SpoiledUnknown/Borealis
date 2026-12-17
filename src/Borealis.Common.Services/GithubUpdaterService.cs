@@ -19,7 +19,7 @@ namespace Borealis.Common.Services
         //public
         public AppUpdateStatus Status { get; private set; } = AppUpdateStatus.notchecked;
         public DateTime LastCheckTime { get; private set; } = DateTime.MinValue;
-        public Version LastCheckVersion { get; private set; } = new Version(0, 0, 0, 0);
+        public Version LastCheckVersion { get; private set; } = new Version(0, 0, 0);
         public string LastCheckChangelog { get; private set; }
         public Uri LastCheckUri { get; private set; }
         public string LastCheckFileName { get; private set; }
@@ -77,7 +77,7 @@ namespace Borealis.Common.Services
                 {
                     // If no releases are on GitHub yet, app is on current version.
                     Status = AppUpdateStatus.uptodate;
-                    SetupVersion = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(0, 0, 0, 0);
+                    SetupVersion = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(0, 0, 0);
                 }
                 else
                 {
@@ -133,9 +133,9 @@ namespace Borealis.Common.Services
             var arch = GetArchSetupString(ProcessArch);
             var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"borealis_setup_{arch}");
             if (fileName == null)
-                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_{arch}_full");
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"borealis_setup_{arch}_full");
             if (fileName == null && ProcessArch == Architecture.X64)
-                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, "lively_setup_x86_full");
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, "borealis_setup_x86_full");
             if (fileName == null)
                 (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, ".exe");
 

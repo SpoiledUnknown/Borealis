@@ -98,7 +98,7 @@ namespace Borealis.Core.Wallpapers
             if (IsExited)
                 return;
 
-            SendMessage(new LivelyCloseCmd());
+            SendMessage(new BorealisCloseCmd());
         }
 
         public void Terminate()
@@ -115,12 +115,12 @@ namespace Borealis.Core.Wallpapers
 
         public void Play()
         {
-            SendMessage(new LivelyResumeCmd());
+            SendMessage(new BorealisResumeCmd());
         }
 
         public void Pause()
         {
-            SendMessage(new LivelySuspendCmd());
+            SendMessage(new BorealisSuspendCmd());
         }
 
         public async Task ShowAsync()
@@ -188,7 +188,7 @@ namespace Borealis.Core.Wallpapers
                 switch (obj.Type)
                 {
                     case MessageType.msg_console:
-                        var msg = obj as LivelyMessageConsole;
+                        var msg = obj as BorealisMessageConsole;
                         switch (msg.Category)
                         {
                             case ConsoleMessageType.log:
@@ -216,7 +216,7 @@ namespace Borealis.Core.Wallpapers
                             Exception error = null;
                             try
                             {
-                                Handle = new IntPtr(((LivelyMessageHwnd)obj).Hwnd);
+                                Handle = new IntPtr(((BorealisMessageHwnd)obj).Hwnd);
                             }
                             catch (Exception ie)
                             {
@@ -263,7 +263,7 @@ namespace Borealis.Core.Wallpapers
                     var obj = JsonConvert.DeserializeObject<IpcMessage>(e.Data, new JsonSerializerSettings() { Converters = { new IpcMessageConverter() } });
                     if (obj.Type == MessageType.msg_screenshot)
                     {
-                        var msg = (LivelyMessageScreenshot)obj;
+                        var msg = (BorealisMessageScreenshot)obj;
                         if (msg.FileName == Path.GetFileName(filePath))
                         {
                             process.OutputDataReceived -= LocalOutputDataReceived;
@@ -278,7 +278,7 @@ namespace Borealis.Core.Wallpapers
             process.OutputDataReceived += LocalOutputDataReceived;
 
             Logger.Info($"libVlc{uniqueId}: Taking screenshot: {filePath}");
-            SendMessage(new LivelyScreenshotCmd()
+            SendMessage(new BorealisScreenshotCmd()
             {
                 FilePath = Path.GetExtension(filePath) != ".jpg" ? filePath + ".jpg" : filePath,
                 Format = ScreenshotFormat.jpeg,
@@ -327,7 +327,7 @@ namespace Borealis.Core.Wallpapers
             currentVolume = volume;
 
             if (!isMuted)
-                SendMessage(new LivelyVolumeCmd() { Volume = volume });
+                SendMessage(new BorealisVolumeCmd() { Volume = volume });
         }
 
         public void SetMute(bool mute)
@@ -335,15 +335,15 @@ namespace Borealis.Core.Wallpapers
             // We use mute as part of LivelyProperties, so workaround.
             isMuted = mute;
             if (isMuted)
-                SendMessage(new LivelyVolumeCmd() { Volume = 0 });
+                SendMessage(new BorealisVolumeCmd() { Volume = 0 });
             else
-                SendMessage(new LivelyVolumeCmd { Volume = currentVolume });
+                SendMessage(new BorealisVolumeCmd { Volume = currentVolume });
         }
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)
         {
             if (pos == 0 && type != PlaybackPosType.relativePercent)
-                SendMessage(new LivelyReloadCmd());
+                SendMessage(new BorealisReloadCmd());
         }
 
         private async Task WaitForContentReadyAsync(TimeSpan timeout)

@@ -6,7 +6,7 @@ using Borealis.Common.Services;
 using Borealis.Grpc.Client;
 using Borealis.Models;
 using Borealis.Models.Enums;
-using Borealis.Models.LivelyControls;
+using Borealis.Models.BorealisControls;
 using Borealis.Models.Message;
 using Newtonsoft.Json;
 using System;
@@ -51,12 +51,12 @@ namespace Borealis.UI.Shared.ViewModels
                 // We create a copy of the LivelyProperties.json file and modify it instead.
                 (this.currentFilePath, this.currentScreen) = CreatePropertyCopy(model, userSettings.Settings.WallpaperArrangement, userSettings.Settings.SelectedDisplay);
 
-                var livelyControls = LivelyPropertyUtil.GetControls(this.currentFilePath);
-                LivelyPropertyUtil.LocalizeControls(model.LivelyPropertyLocalizationPath, livelyControls, userSettings.Settings.Language);
+                var livelyControls = BorealisPropertyUtil.GetControls(this.currentFilePath);
+                BorealisPropertyUtil.LocalizeControls(model.LivelyPropertyLocalizationPath, livelyControls, userSettings.Settings.Language);
                 this.Controls = new ObservableCollection<ControlModel>(livelyControls.Values);
 
                 // For checking value change and updating storage file.
-                this.livelyControlsCopy = LivelyPropertyUtil.GetControls(this.currentFilePath);
+                this.livelyControlsCopy = BorealisPropertyUtil.GetControls(this.currentFilePath);
 
                 if (livelyControls.Count == 0)
                     InfoText = "No control(s) defined.";
@@ -92,7 +92,7 @@ namespace Borealis.UI.Shared.ViewModels
                 return;
 
             var button = control as ButtonModel;
-            WallpaperSendMsg(new LivelyButton() { Name = button.Name });
+            WallpaperSendMsg(new BorealisButton() { Name = button.Name });
         }
 
         [RelayCommand]
@@ -106,7 +106,7 @@ namespace Borealis.UI.Shared.ViewModels
             if (copy.Value == slider.Value)
                 return;
 
-            WallpaperSendMsg(new LivelySlider() { Name = slider.Name, Value = slider.Value, Step = slider.Step });
+            WallpaperSendMsg(new BorealisSlider() { Name = slider.Name, Value = slider.Value, Step = slider.Step });
             copy.Value = slider.Value;
         }
 
@@ -121,7 +121,7 @@ namespace Borealis.UI.Shared.ViewModels
             if (copy.Value == colorPicker.Value)
                 return;
 
-            WallpaperSendMsg(new LivelyColorPicker() { Name = colorPicker.Name, Value = colorPicker.Value });
+            WallpaperSendMsg(new BorealisColorPicker() { Name = colorPicker.Name, Value = colorPicker.Value });
             copy.Value = colorPicker.Value;
         }
 
@@ -136,7 +136,7 @@ namespace Borealis.UI.Shared.ViewModels
             if (copy.Value == textBox.Value)
                 return;
 
-            WallpaperSendMsg(new LivelyTextBox() { Name = textBox.Name, Value = textBox.Value });
+            WallpaperSendMsg(new BorealisTextBox() { Name = textBox.Name, Value = textBox.Value });
             copy.Value = textBox.Value;
         }
 
@@ -151,7 +151,7 @@ namespace Borealis.UI.Shared.ViewModels
             if (copy.Value == checkBox.Value)
                 return;
 
-            WallpaperSendMsg(new LivelyCheckbox() { Name = checkBox.Name, Value = checkBox.Value });
+            WallpaperSendMsg(new BorealisCheckbox() { Name = checkBox.Name, Value = checkBox.Value });
             copy.Value = checkBox.Value;
         }
 
@@ -169,7 +169,7 @@ namespace Borealis.UI.Shared.ViewModels
                         if (copy.Value == dropDown.Value)
                             return;
 
-                        WallpaperSendMsg(new LivelyDropdown() { Name = dropDown.Name, Value = dropDown.Value });
+                        WallpaperSendMsg(new BorealisDropdown() { Name = dropDown.Name, Value = dropDown.Value });
                         copy.Value = dropDown.Value;
                     }
                     break;
@@ -179,7 +179,7 @@ namespace Borealis.UI.Shared.ViewModels
                         if (copy.Value == scalerDropdown.Value)
                             return;
 
-                        WallpaperSendMsg(new LivelyDropdownScaler() { Name = scalerDropdown.Name, Value = scalerDropdown.Value });
+                        WallpaperSendMsg(new BorealisDropdownScaler() { Name = scalerDropdown.Name, Value = scalerDropdown.Value });
                         copy.Value = scalerDropdown.Value;
                     }
                     break;
@@ -191,7 +191,7 @@ namespace Borealis.UI.Shared.ViewModels
 
                         // It is null when no item is selected or file missing.
                         var relativeFilePath = folderDropdown.Value is null || folderDropdown.Folder is null ? null : Path.Combine(folderDropdown.Folder, folderDropdown.Value);
-                        WallpaperSendMsg(new LivelyFolderDropdown() { Name = folderDropdown.Name, Value = relativeFilePath });
+                        WallpaperSendMsg(new BorealisFolderDropdown() { Name = folderDropdown.Name, Value = relativeFilePath });
                         copy.Value = folderDropdown.Value;
                     }
                     break;
@@ -204,7 +204,7 @@ namespace Borealis.UI.Shared.ViewModels
             try
             {
                 File.Copy(Model.LivelyPropertyPath, currentFilePath, true);
-                WallpaperSendMsg(new LivelyButton() { Name = "lively_default_settings_reload", IsDefault = true });
+                WallpaperSendMsg(new BorealisButton() { Name = "lively_default_settings_reload", IsDefault = true });
                 Load(Model);
             }
             catch (Exception ex)
