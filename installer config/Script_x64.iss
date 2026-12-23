@@ -3,7 +3,7 @@
 
 #define MyAppName "Borealis"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.0"
+  #define MyAppVersion "1.5.0"
 #endif
 #ifndef IsStandalone
   #define IsStandalone "1"
