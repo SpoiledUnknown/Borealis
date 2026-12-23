@@ -41,7 +41,7 @@ namespace Borealis
                 // Clear temp files from previous run if any..
                 FileUtil.EmptyDirectory(Constants.CommonPaths.TempDir);
                 FileUtil.EmptyDirectory(Constants.CommonPaths.ThemeCacheDir);
-                FileUtil.EmptyDirectory(Constants.CommonPaths.CefRootCacheDir);
+                FileUtil.EmptyDirectory(Constants.CommonPaths.WebView2RootCacheDir);
                 FileUtil.EmptyDirectory(Constants.CommonPaths.ScreenshotDir);
             }
             catch { /* Nothing to do */ }

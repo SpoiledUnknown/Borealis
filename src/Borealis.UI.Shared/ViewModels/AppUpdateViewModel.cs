@@ -123,7 +123,7 @@ namespace Borealis.UI.Shared.ViewModels
         [RelayCommand]
         private void OpenStorePage()
         {
-            LinkUtil.OpenBrowser("ms-windows-store://pdp/?productid=9NTM2QC6QWS7");
+            LinkUtil.OpenBrowser("https://github.com/SpoiledUnknown/Borealis/releases");
         }
 
         [RelayCommand]

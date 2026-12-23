@@ -45,7 +45,7 @@
                         IsOpen="True"
                         Severity="Error">
                         <InfoBar.ActionButton>
-                            <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/issues/1569" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/issues/1569">
+                            <HyperlinkButton NavigateUri="https://github.com/SpoiledUnknown/Borealis/issues" ToolTipService.ToolTip="https://github.com/SpoiledUnknown/Borealis/issues">
                                 <HyperlinkButton.Content>
                                     <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
                                 </HyperlinkButton.Content>

@@ -103,7 +103,10 @@
 
   <Target Name="StagePlugins" AfterTargets="Build">
     <PropertyGroup>
-      <_UiSourceDir Condition="Exists('..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
+      <_UiSourceDir Condition="'$(Platform)' != 'AnyCPU' And Exists('..\Borealis.UI.WinUI\bin\$(Platform)\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\$(Platform)\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
+      <_UiSourceDir Condition="'$(_UiSourceDir)' == '' And Exists('..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\x64\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
+      <_UiSourceDir Condition="'$(_UiSourceDir)' == '' And Exists('..\Borealis.UI.WinUI\bin\x86\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\x86\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
+      <_UiSourceDir Condition="'$(_UiSourceDir)' == '' And Exists('..\Borealis.UI.WinUI\bin\arm64\$(Configuration)\net11.0-windows10.0.22621.0\Borealis.UI.WinUI.exe')">..\Borealis.UI.WinUI\bin\arm64\$(Configuration)\net11.0-windows10.0.22621.0</_UiSourceDir>
       <_WebView2SourceDir Condition="Exists('..\Borealis.Player.WebView2\bin\x64\$(Configuration)\net472\Borealis.Player.WebView2.exe')">..\Borealis.Player.WebView2\bin\x64\$(Configuration)\net472</_WebView2SourceDir>
       <_WebView2SourceDir Condition="'$(_WebView2SourceDir)' == '' And Exists('..\Borealis.Player.WebView2\bin\$(Configuration)\net472\Borealis.Player.WebView2.exe')">..\Borealis.Player.WebView2\bin\$(Configuration)\net472</_WebView2SourceDir>
       <_VlcSourceDir Condition="Exists('..\Borealis.Player.Vlc\bin\x64\$(Configuration)\net472\Borealis.Player.Vlc.exe')">..\Borealis.Player.Vlc\bin\x64\$(Configuration)\net472</_VlcSourceDir>
@@ -116,6 +119,7 @@
       <_WebView2Files Include="$(_WebView2SourceDir)\**\*" Condition="'$(_WebView2SourceDir)' != ''" />
       <_VlcFiles Include="$(_VlcSourceDir)\**\*" Condition="'$(_VlcSourceDir)' != ''" />
     </ItemGroup>
+    <Warning Text="Borealis.UI.WinUI.exe was not found for $(Configuration). Build Borealis.UI.WinUI before running Borealis, otherwise the UI will fail to launch." Condition="'$(_UiSourceDir)' == ''" />
     <Copy SourceFiles="@(_UiFiles)" DestinationFiles="@(_UiFiles->'$(TargetDir)plugins\UI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_UiFiles)' != ''" />
     <Copy SourceFiles="@(_WebView2Files)" DestinationFiles="@(_WebView2Files->'$(TargetDir)plugins\webview2\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_WebView2Files)' != ''" />
     <Copy SourceFiles="@(_VlcFiles)" DestinationFiles="@(_VlcFiles->'$(TargetDir)plugins\libvlc\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_VlcFiles)' != ''" />

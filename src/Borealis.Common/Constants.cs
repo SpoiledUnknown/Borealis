@@ -13,7 +13,6 @@ namespace Borealis.Common
             public static string LogDir { get; } = Path.Combine(AppDataDir, "logs");
             public static string LogDirUI { get; } = Path.Combine(AppDataDir, "UI"); //temp use..
             public static string TempDir { get; } = Path.Combine(AppDataDir, "temp");
-            public static string TempCefDir { get; } = Path.Combine(AppDataDir, "Cef");
             public static string TempWebView2Dir { get; } = Path.Combine(AppDataDir, "WebView2");
             public static string TempVideoDir { get; } = Path.Combine(AppDataDir, "Mpv");
             public static string AppRulesPath { get; } = Path.Combine(AppDataDir, "AppRules.json");
@@ -24,7 +23,7 @@ namespace Borealis.Common
             public static string WeatherSettingsPath { get; } = Path.Combine(AppDataDir, "WeatherSettings.json");
             public static string ThemeDir { get; } = Path.Combine(AppDataDir, "Themes");
             public static string ThemeCacheDir { get; } = Path.Combine(Path.GetTempPath(), "Borealis", "themes");
-            public static string CefRootCacheDir { get; } = Path.Combine(Path.GetTempPath(), "Borealis", "CEF");
+            public static string WebView2RootCacheDir { get; } = Path.Combine(Path.GetTempPath(), "Borealis", "WebView2");
             public static string TokensPath { get; } = Path.Combine(AppDataDir, "Tokens.dat");
             public static string ScreenshotDir { get; } = Path.Combine(AppDataDir, "Screenshots");
         }
@@ -46,8 +45,6 @@ namespace Borealis.Common
         {
             public static string MpvDir { get; } = Path.Combine("plugins", "mpv");
             public static string MpvPath { get; } = Path.Combine(MpvDir, "mpv.exe");
-            public static string CefSharpDir { get; } = Path.Combine("plugins", "cef");
-            public static string CefSharpPath { get; } = Path.Combine(CefSharpDir, "Borealis.Player.CefSharp.exe");
             public static string WebView2Dir { get; } = Path.Combine("plugins", "webview2");
             public static string WebView2Path { get; } = Path.Combine(WebView2Dir, "Borealis.Player.WebView2.exe");
             public static string WmfDir { get; } = Path.Combine("plugins", "wmf");

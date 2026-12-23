@@ -9,7 +9,7 @@ namespace Borealis.UI.Shared.ViewModels
         [RelayCommand]
         private void OpenWebsite()
         {
-            LinkUtil.OpenBrowser("https://livelywallpaper.net");
+            LinkUtil.OpenBrowser("https://github.com/SpoiledUnknown/Borealis");
         }
     }
 }

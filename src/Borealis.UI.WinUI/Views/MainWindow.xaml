@@ -592,7 +592,7 @@
                 <ScrollViewer MaxHeight="300">
                     <TextBlock Text="{Binding ErrorNotification.Message}" TextWrapping="Wrap" />
                 </ScrollViewer>
-                <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Common-Problems">
+                <HyperlinkButton NavigateUri="https://github.com/SpoiledUnknown/Borealis/issues">
                     <TextBlock x:Uid="TextLearnMore" />
                 </HyperlinkButton>
             </StackPanel>

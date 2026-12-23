@@ -30,7 +30,7 @@ namespace Borealis.ViewModels
             {
                 DefaultExt = ".zip",
                 Filter = "Compressed archive (.zip)|*.zip",
-                FileName = "lively_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
+                FileName = "borealis_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
             };
 
             if (saveDlg.ShowDialog() == true)
@@ -46,7 +46,7 @@ namespace Borealis.ViewModels
         [RelayCommand]
         private void OpenHelp()
         {
-            LinkUtil.OpenBrowser("https://github.com/rocksdanister/lively/wiki/Common-Problems");
+            LinkUtil.OpenBrowser("https://github.com/SpoiledUnknown/Borealis/issues");
         }
 
         [RelayCommand]

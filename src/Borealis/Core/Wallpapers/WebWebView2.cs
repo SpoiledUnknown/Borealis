@@ -339,6 +339,9 @@ namespace Borealis.Core.Wallpapers
         {
             await WaitForContentReadyAsync(TimeSpan.FromSeconds(5));
 
+            if (IsExited)
+                throw new InvalidOperationException("Process exited unexpectedly.");
+
             var tcs = new TaskCompletionSource();
             void LocalOutputDataReceived(object sender, DataReceivedEventArgs e)
             {
@@ -348,13 +351,21 @@ namespace Borealis.Core.Wallpapers
                 }
                 else
                 {
-                    var obj = JsonConvert.DeserializeObject<IpcMessage>(e.Data, new JsonSerializerSettings() { Converters = { new IpcMessageConverter() } });
-                    if (obj.Type == MessageType.msg_screenshot)
+                    IpcMessage obj = null;
+                    try
+                    {
+                        obj = JsonConvert.DeserializeObject<IpcMessage>(e.Data, new JsonSerializerSettings() { Converters = { new IpcMessageConverter() } });
+                    }
+                    catch
+                    {
+                        return;
+                    }
+
+                    if (obj?.Type == MessageType.msg_screenshot)
                     {
                         var msg = (BorealisMessageScreenshot)obj;
                         if (msg.FileName == Path.GetFileName(filePath))
                         {
-                            process.OutputDataReceived -= LocalOutputDataReceived;
                             if (msg.Success)
                                 tcs.TrySetResult();
                             else
@@ -365,25 +376,26 @@ namespace Borealis.Core.Wallpapers
             }
             process.OutputDataReceived += LocalOutputDataReceived;
 
-            Logger.Info($"Wv2{uniqueId}: Taking screenshot: {filePath}");
-            SendMessage(new BorealisScreenshotCmd()
+            try
             {
-                FilePath = Path.GetExtension(filePath) != ".jpg" ? filePath + ".jpg" : filePath,
-                Format = ScreenshotFormat.jpeg,
-                Delay = 0 //unused
-            });
+                Logger.Info($"Wv2{uniqueId}: Taking screenshot: {filePath}");
+                SendMessage(new BorealisScreenshotCmd()
+                {
+                    FilePath = Path.GetExtension(filePath) != ".jpg" ? filePath + ".jpg" : filePath,
+                    Format = ScreenshotFormat.jpeg,
+                    Delay = 0 //unused
+                });
 
-            // Timeout
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-            using (cts.Token.Register(() =>
+                // Timeout
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                using (cts.Token.Register(() => tcs.TrySetException(new TimeoutException($"Screenshot timed out."))))
+                    await tcs.Task;
+            }
+            finally
             {
                 if (!IsExited)
                     process.OutputDataReceived -= LocalOutputDataReceived;
-
-                tcs.TrySetException(new TimeoutException($"Screenshot timed out."));
-            }))
-
-            await tcs.Task;
+            }
         }
 
         public void Dispose()

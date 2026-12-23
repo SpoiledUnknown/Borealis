@@ -39,6 +39,7 @@ namespace Borealis.Core.Wallpapers
         private static int globalCount;
         private readonly int uniqueId;
         private readonly int timeOut;
+        private bool isClosing;
 
         public event EventHandler Exited;
         public event EventHandler Loaded;
@@ -81,12 +82,17 @@ namespace Borealis.Core.Wallpapers
 
         public async void Close()
         {
-            if (IsExited)
+            if (IsExited || isClosing)
                 return;
 
-            ctsProcessWait.TaskWaitCancel();
-            while(!processWaitTask.IsTaskWaitCompleted())
-                await Task.Delay(1);
+            isClosing = true;
+            try
+            {
+                ctsProcessWait.TaskWaitCancel();
+                while (!processWaitTask.IsTaskWaitCompleted())
+                    await Task.Delay(1);
+            }
+            catch { }
 
             //Not reliable, app may refuse to close(open dialogue window.. etc)
             //Proc.CloseMainWindow();
@@ -174,7 +180,13 @@ namespace Borealis.Core.Wallpapers
 
         private void Proc_Exited(object sender, EventArgs e)
         {
-            Logger.Info($"Program{uniqueId}: Process exited with exit code: {process?.ExitCode}");
+            int? exitCode = null;
+            try
+            {
+                exitCode = process?.ExitCode;
+            }
+            catch { }
+            Logger.Info($"Program{uniqueId}: Process exited with exit code: {exitCode}");
             process?.Dispose();
             IsExited = true;
             Exited?.Invoke(this, EventArgs.Empty);
@@ -187,23 +199,40 @@ namespace Borealis.Core.Wallpapers
 
             try
             {
-                process.Kill();
+                process.Kill(true);
             }
-            catch { }
+            catch
+            {
+                try
+                {
+                    process.Kill();
+                }
+                catch { }
+            }
         }
 
         public void SetVolume(int volume)
         {
+            if (IsExited || Pid is not int pid)
+                return;
+
             try
             {
-                VolumeMixerUtil.SetApplicationVolume(process.Id, volume);
+                VolumeMixerUtil.SetApplicationVolume(pid, volume);
             }
             catch { }
         }
 
         public void SetMute(bool mute)
         {
-            //todo
+            if (IsExited || Pid is not int pid)
+                return;
+
+            try
+            {
+                VolumeMixerUtil.SetApplicationMute(pid, mute);
+            }
+            catch { }
         }
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)

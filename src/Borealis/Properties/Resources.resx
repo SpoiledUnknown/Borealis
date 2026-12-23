@@ -238,8 +238,8 @@ https://github.com/rocksdanister/lively/releases</value>
   <data name="LivelyExceptionGeneral" xml:space="preserve">
     <value>Oops... Looks like something went wrong :(
 In order to better understand this error and fix the issue, share the log file with the developer.
-Instructions for sharing log file:
-https://github.com/rocksdanister/lively/wiki</value>
+Report issues at:
+https://github.com/SpoiledUnknown/Borealis/issues</value>
   </data>
   <data name="LivelyExceptionHighContrastMode" xml:space="preserve">
     <value>Borealis cannot work properly with Windows High Contrast mode enabled!

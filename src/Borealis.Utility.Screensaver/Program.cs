@@ -22,9 +22,9 @@ namespace Borealis.Utility.Screensaver
                 return;
 
             var mutexName = "BOREALIS:DESKTOPWALLPAPERSYSTEM";
-            var installerGuid = "{E3E43E1B-DEC8-44BF-84A6-243DBA3F2CB1}";
-            var packageFamilyName = "12030rocksdanister.Borealis_97hta09mmv6hy";
-            var appUserModelId = $"{packageFamilyName}!App";
+            var installerGuid = "{9F4D2A7C-6E1B-4C8A-9B53-8E2D4A1F7C09}";
+            // Set to Borealis's MSIX Package Family Name if packaged for the Microsoft Store.
+            var packageFamilyName = string.Empty;
             var isRunning = IsAppMutexRunning(mutexName);
             var (option, hwnd) = ParseScreensaverArgs(args);
             var startArgs = option switch
@@ -45,7 +45,7 @@ namespace Borealis.Utility.Screensaver
             {
                 Process.Start(Path.Combine(installedPath, "Borealis.exe"), startArgs);
             }
-            else
+            else if (!string.IsNullOrWhiteSpace(packageFamilyName))
             {
                 // Don't work with DesktopBridge, Windows screensaver is not run on desktop session.
                 if (!isRunning)
@@ -53,6 +53,7 @@ namespace Borealis.Utility.Screensaver
 
                 try
                 {
+                    var appUserModelId = $"{packageFamilyName}!App";
                     _ = new ApplicationActivationManager().ActivateApplication(appUserModelId, startArgs, ActivateOptions.None, out _);
                 }
                 catch { /*Ignore*/ }

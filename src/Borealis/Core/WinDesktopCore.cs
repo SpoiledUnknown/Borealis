@@ -359,23 +359,44 @@ namespace Borealis.Core
                             {
                                 CloseAllWallpapers(false);
 
+                                var pendingWallpapers = new List<IWallpaper>(displayManager.DisplayMonitors.Count);
+                                var showTasks = new List<Task>(displayManager.DisplayMonitors.Count);
                                 foreach (var item in displayManager.DisplayMonitors)
                                 {
-                                    currentWallpaper = wallpaperFactory.CreateWallpaper(wallpaper, item, userSettings.Settings.WallpaperArrangement);
-                                    currentWallpaper.Exited += Wallpaper_Exited;
-                                    currentWallpaper.Loaded += Wallpaper_Loaded;
-                                    await currentWallpaper.ShowAsync();
+                                    var wp = wallpaperFactory.CreateWallpaper(wallpaper, item, userSettings.Settings.WallpaperArrangement);
+                                    wp.Exited += Wallpaper_Exited;
+                                    wp.Loaded += Wallpaper_Loaded;
+                                    pendingWallpapers.Add(wp);
+                                    showTasks.Add(wp.ShowAsync());
+                                }
 
-                                    if (!TrySetWallpaperPerScreen(currentWallpaper.Handle, currentWallpaper.Screen))
+                                try
+                                {
+                                    await Task.WhenAll(showTasks);
+                                }
+                                catch
+                                {
+                                    foreach (var wp in pendingWallpapers)
+                                    {
+                                        wp.Exited -= Wallpaper_Exited;
+                                        wp.Loaded -= Wallpaper_Loaded;
+                                        wp.Dispose();
+                                    }
+                                    throw;
+                                }
+
+                                foreach (var wp in pendingWallpapers)
+                                {
+                                    if (!TrySetWallpaperPerScreen(wp.Handle, wp.Screen))
                                         Logger.Error("Failed to set wallpaper as child of WorkerW");
 
-                                    if (currentWallpaper.Category.IsWebWallpaper())
-                                        currentWallpaper.SetPlaybackPos(0, PlaybackPosType.absolutePercent);
+                                    if (wp.Category.IsWebWallpaper())
+                                        wp.SetPlaybackPos(0, PlaybackPosType.absolutePercent);
 
-                                    if (currentWallpaper.Pid is int pid)
+                                    if (wp.Pid is int pid)
                                         watchdog.Add(pid);
 
-                                    wallpapers.Add(currentWallpaper);
+                                    wallpapers.Add(wp);
                                 }
 
                                 // Synchronizing position and audio

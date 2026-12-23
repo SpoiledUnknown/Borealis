@@ -28,6 +28,7 @@ namespace Borealis.Player.WebView2
         private WebView webView;
         private StartArgs startArgs;
         private bool isPaused = false;
+        private bool isRenderingSubProcessSuspended = false;
         private bool isVideoStream = false;
         private int cefD3DRenderingSubProcessId;
 
@@ -399,10 +400,11 @@ namespace Borealis.Player.WebView2
         /// </summary>
         private void ResumeRenderingSubProcess()
         {
-            if (cefD3DRenderingSubProcessId == 0)
+            if (cefD3DRenderingSubProcessId == 0 || !isRenderingSubProcessSuspended)
                 return;
 
             _ = NativeMethods.DebugActiveProcessStop((uint)cefD3DRenderingSubProcessId);
+            isRenderingSubProcessSuspended = false;
         }
 
         /// <summary>
@@ -412,12 +414,13 @@ namespace Borealis.Player.WebView2
         private void SuspendRenderingSubProcess()
         {
             // The "System Idle Process" is given process ID 0, Kernel is 1.
-            if (cefD3DRenderingSubProcessId == 0)
+            if (cefD3DRenderingSubProcessId == 0 || isRenderingSubProcessSuspended)
                 return;
 
             // DebugSetProcessKillOnExit by default is TRUE.
             // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit
-            _ = NativeMethods.DebugActiveProcess((uint)cefD3DRenderingSubProcessId);
+            if (NativeMethods.DebugActiveProcess((uint)cefD3DRenderingSubProcessId))
+                isRenderingSubProcessSuspended = true;
         }
 
         public async Task ListenToParent()
@@ -516,8 +519,13 @@ namespace Borealis.Player.WebView2
                 case MessageType.cmd_screenshot:
                     var success = true;
                     var scr = (BorealisScreenshotCmd)obj;
+                    var wasSuspended = isRenderingSubProcessSuspended;
                     try
                     {
+                        // DevTools Page.captureScreenshot stalls while the GPU/rendering subprocess is suspended.
+                        if (wasSuspended)
+                            ResumeRenderingSubProcess();
+
                         await webView.CaptureScreenshot(scr.Format, scr.FilePath);
                     }
                     catch (Exception ie)
@@ -527,6 +535,9 @@ namespace Borealis.Player.WebView2
                     }
                     finally
                     {
+                        if (wasSuspended && isPaused)
+                            SuspendRenderingSubProcess();
+
                         SendToParent(new BorealisMessageScreenshot()
                         {
                             FileName = Path.GetFileName(scr.FilePath),
@@ -581,7 +592,6 @@ namespace Borealis.Player.WebView2
 
         private async Task HandleSuspend()
         {
-            SuspendRenderingSubProcess();
             if (!isPaused)
             {
                 if (startArgs.PauseWebMedia || isVideoStream)
@@ -591,15 +601,18 @@ namespace Borealis.Player.WebView2
                     await webView.ExecuteScriptFunctionAsync("livelyWallpaperPlaybackChanged",
                         JsonConvert.SerializeObject(new WallpaperPlaybackState() { IsPaused = true }),
                         Formatting.Indented);
+
+                SuspendRenderingSubProcess();
+                isPaused = true;
             }
-            isPaused = true;
         }
 
         private async Task HandleResume()
         {
-            ResumeRenderingSubProcess();
             if (isPaused)
             {
+                ResumeRenderingSubProcess();
+
                 if (startArgs.PauseWebMedia || isVideoStream)
                     await webView.TryPlayMedia();
 
@@ -610,8 +623,9 @@ namespace Borealis.Player.WebView2
 
                 if (startArgs.NowPlaying)
                     await webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(nowPlayingService?.CurrentTrack, Formatting.Indented));
+
+                isPaused = false;
             }
-            isPaused = false;
         }
 
         private async Task RestoreBorealisProperties(string propertyPath)
@@ -631,6 +645,7 @@ namespace Borealis.Player.WebView2
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
+            ResumeRenderingSubProcess();
             visualizerService?.Dispose();
             hardwareUsageService?.Stop();
             nowPlayingService?.Stop();

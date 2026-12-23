@@ -134,7 +134,7 @@
                         Severity="Error"
                         Visibility="{Binding IsSelectedVideoPlayerAvailable, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                         <InfoBar.ActionButton>
-                            <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Video-Guide" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/Video-Guide">
+                            <HyperlinkButton NavigateUri="https://github.com/SpoiledUnknown/Borealis/issues" ToolTipService.ToolTip="https://github.com/SpoiledUnknown/Borealis/issues">
                                 <HyperlinkButton.Content>
                                     <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
                                 </HyperlinkButton.Content>
@@ -169,7 +169,7 @@
                             IsHitTestVisible="False"
                             IsTabStop="False"
                             SelectedIndex="{Binding SelectedWebBrowserIndex, Mode=TwoWay}">
-                            <ComboBoxItem>CefSharp</ComboBoxItem>
+                            <ComboBoxItem Visibility="Collapsed">CefSharp</ComboBoxItem>
                             <ComboBoxItem>WebView2</ComboBoxItem>
                         </ComboBox>
                         <controls:SettingsExpander.Items>
@@ -214,7 +214,7 @@
                         Severity="Error"
                         Visibility="{Binding IsSelectedWebBrowserAvailable, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                         <InfoBar.ActionButton>
-                            <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Web-Guide-I-:-Cef" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/Web-Guide-I-:-Cef">
+                            <HyperlinkButton NavigateUri="https://github.com/SpoiledUnknown/Borealis/issues" ToolTipService.ToolTip="https://github.com/SpoiledUnknown/Borealis/issues">
                                 <HyperlinkButton.Content>
                                     <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
                                 </HyperlinkButton.Content>

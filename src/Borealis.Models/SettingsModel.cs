@@ -78,7 +78,7 @@ namespace Borealis.Models
         public bool IsVideoPlayerForStreams { get; set; }
         public bool ExtractStreamMetaData { get; set; }
         /// <summary>
-        /// Cefsharp debug port.
+        /// WebView2 debug port.
         /// </summary>
         public string WebDebugPort { get; set; }
         public int WallpaperBundleVersion { get; set; }

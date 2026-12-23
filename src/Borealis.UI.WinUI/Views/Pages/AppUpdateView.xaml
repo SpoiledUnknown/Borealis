@@ -64,7 +64,7 @@
                     <ScrollViewer MaxHeight="300">
                         <TextBlock Text="{Binding UpdateChangelogError, Mode=OneWay}" TextWrapping="Wrap" />
                     </ScrollViewer>
-                    <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Common-Problems" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/Common-Problems">
+                    <HyperlinkButton NavigateUri="https://github.com/SpoiledUnknown/Borealis/issues" ToolTipService.ToolTip="https://github.com/SpoiledUnknown/Borealis/issues">
                         <HyperlinkButton.Content>
                             <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
                         </HyperlinkButton.Content>
@@ -132,7 +132,7 @@
                         <!--<HyperlinkButton
                             Margin="0,2,0,0"
                             Content="Release notes"
-                            NavigateUri="https://github.com/rocksdanister/lively/releases" />-->
+                            NavigateUri="https://github.com/SpoiledUnknown/Borealis/releases" />-->
                     </StackPanel>
                 </controls:SettingsCard.Description>
                 <Grid>

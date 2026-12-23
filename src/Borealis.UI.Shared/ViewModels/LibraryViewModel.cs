@@ -98,6 +98,7 @@ namespace Borealis.UI.Shared.ViewModels
         [ObservableProperty]
         private ObservableCollection<LibraryModel> libraryItems = new();
 
+        private bool _isUpdatingSelectedWallpaper;
         private LibraryModel _selectedItem;
         public LibraryModel SelectedItem
         {
@@ -107,7 +108,7 @@ namespace Borealis.UI.Shared.ViewModels
                 if (!userSettings.Settings.RememberSelectedScreen)
                     return;
 
-                if (value != null && value.IsReadyToSet)
+                if (!_isUpdatingSelectedWallpaper && value != null && value.IsReadyToSet)
                 {
                     var wallpapers = desktopCore.Wallpapers.Where(x => x.LivelyInfoFolderPath.Equals(value.LivelyInfoFolderPath, StringComparison.OrdinalIgnoreCase));
                     if (wallpapers.Any())
@@ -222,14 +223,22 @@ namespace Borealis.UI.Shared.ViewModels
         /// </summary>
         public void UpdateSelectedWallpaper()
         {
-            if (userSettings.Settings.WallpaperArrangement == WallpaperArrangement.span && desktopCore.Wallpapers.Count > 0)
+            _isUpdatingSelectedWallpaper = true;
+            try
             {
-                SelectedItem = LibraryItems.FirstOrDefault(x => x.IsReadyToSet && desktopCore.Wallpapers[0].LivelyInfoFolderPath.Equals(x.LivelyInfoFolderPath, StringComparison.OrdinalIgnoreCase));
+                if (userSettings.Settings.WallpaperArrangement == WallpaperArrangement.span && desktopCore.Wallpapers.Count > 0)
+                {
+                    SelectedItem = LibraryItems.FirstOrDefault(x => x.IsReadyToSet && desktopCore.Wallpapers[0].LivelyInfoFolderPath.Equals(x.LivelyInfoFolderPath, StringComparison.OrdinalIgnoreCase));
+                }
+                else
+                {
+                    var wallpaper = desktopCore.Wallpapers.FirstOrDefault(x => userSettings.Settings.SelectedDisplay.Equals(x.Display));
+                    SelectedItem = LibraryItems.FirstOrDefault(x => x.IsReadyToSet && x.LivelyInfoFolderPath.Equals(wallpaper?.LivelyInfoFolderPath, StringComparison.OrdinalIgnoreCase));
+                }
             }
-            else
+            finally
             {
-                var wallpaper = desktopCore.Wallpapers.FirstOrDefault(x => userSettings.Settings.SelectedDisplay.Equals(x.Display));
-                SelectedItem = LibraryItems.FirstOrDefault(x => x.IsReadyToSet && x.LivelyInfoFolderPath.Equals(wallpaper?.LivelyInfoFolderPath, StringComparison.OrdinalIgnoreCase));
+                _isUpdatingSelectedWallpaper = false;
             }
         }
 
