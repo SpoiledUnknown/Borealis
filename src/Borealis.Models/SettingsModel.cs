@@ -142,6 +142,15 @@ namespace Borealis.Models
         public DisplayMonitor SelectedAudioOutputDisplay { get; set; }
         public bool IsRestartAfterLockscreen { get; set; }
         public bool IsWorkerWParent { get; set; }
+        public bool WallpaperBlurEnabled { get; set; }
+        public WallpaperBlurStyle WallpaperBlurStyle { get; set; }
+        public int WallpaperBlurStrength { get; set; }
+        public int WallpaperBlurDim { get; set; }
+        public WallpaperBlurScope WallpaperBlurScope { get; set; }
+        public WallpaperBlurTrigger WallpaperBlurTrigger { get; set; }
+        public bool WallpaperBlurFade { get; set; }
+        public int WallpaperBlurFadeDuration { get; set; }
+        public WallpaperBlurEasing WallpaperBlurFadeSmoothness { get; set; }
 
         public SettingsModel()
         {
@@ -233,6 +242,15 @@ namespace Borealis.Models
             DisplayAudioOutput = DisplayAudioMode.all;
             IsRestartAfterLockscreen = false;
             IsWorkerWParent = false;
+            WallpaperBlurEnabled = false;
+            WallpaperBlurStyle = WallpaperBlurStyle.acrylic;
+            WallpaperBlurStrength = 60;
+            WallpaperBlurDim = 25;
+            WallpaperBlurScope = WallpaperBlurScope.perDisplay;
+            WallpaperBlurTrigger = WallpaperBlurTrigger.anyWindow;
+            WallpaperBlurFade = true;
+            WallpaperBlurFadeDuration = 250;
+            WallpaperBlurFadeSmoothness = WallpaperBlurEasing.easeInOut;
         }
     }
 }

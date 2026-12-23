@@ -98,6 +98,130 @@
                                 Duration="0:0:0.2" />
                         </animations:Implicit.HideAnimations>
                     </InfoBar>
+
+                    <controls:SettingsExpander
+                        Description="Blur or dim the wallpaper behind active windows"
+                        Header="Wallpaper Blur"
+                        IsExpanded="False">
+                        <controls:SettingsExpander.HeaderIcon>
+                            <FontIcon Glyph="&#xE7B3;" />
+                        </controls:SettingsExpander.HeaderIcon>
+                        <ToggleSwitch IsOn="{Binding WallpaperBlurEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard
+                                Description="Visual style of the overlay layer"
+                                Header="Blur Style"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedWallpaperBlurStyleIndex, Mode=TwoWay}">
+                                    <ComboBoxItem>Blur</ComboBoxItem>
+                                    <ComboBoxItem>Acrylic</ComboBoxItem>
+                                    <ComboBoxItem>Dim</ComboBoxItem>
+                                </ComboBox>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Overall intensity of the blur overlay (0–100)"
+                                Header="Blur Strength"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Slider
+                                        Width="150"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        StepFrequency="1"
+                                        Value="{Binding WallpaperBlurStrength, Mode=TwoWay}" />
+                                    <NumberBox
+                                        Width="72"
+                                        VerticalAlignment="Center"
+                                        LargeChange="10"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        SmallChange="1"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="{Binding WallpaperBlurStrength, Mode=TwoWay}" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Darkness tint blended over the wallpaper (0–100)"
+                                Header="Dim Intensity"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Slider
+                                        Width="150"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        StepFrequency="1"
+                                        Value="{Binding WallpaperBlurDim, Mode=TwoWay}" />
+                                    <NumberBox
+                                        Width="72"
+                                        VerticalAlignment="Center"
+                                        LargeChange="10"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        SmallChange="1"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="{Binding WallpaperBlurDim, Mode=TwoWay}" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Which window state triggers the blur"
+                                Header="Trigger Mode"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedWallpaperBlurTriggerIndex, Mode=TwoWay}">
+                                    <ComboBoxItem>Any visible window</ComboBoxItem>
+                                    <ComboBoxItem>Focused window only</ComboBoxItem>
+                                    <ComboBoxItem>Maximized or fullscreen</ComboBoxItem>
+                                </ComboBox>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Blur only displays with active windows or all displays"
+                                Header="Display Scope"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedWallpaperBlurScopeIndex, Mode=TwoWay}">
+                                    <ComboBoxItem>Per display</ComboBoxItem>
+                                    <ComboBoxItem>All displays</ComboBoxItem>
+                                </ComboBox>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Smoothly animate blur fade in and out"
+                                Header="Fade Animation"
+                                IsEnabled="{Binding WallpaperBlurEnabled, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{Binding WallpaperBlurFade, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Transition duration in milliseconds (50–2000)"
+                                Header="Fade Duration (ms)"
+                                IsEnabled="{Binding IsWallpaperBlurFadeActive, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Slider
+                                        Width="150"
+                                        Maximum="2000"
+                                        Minimum="50"
+                                        StepFrequency="25"
+                                        Value="{Binding WallpaperBlurFadeDuration, Mode=TwoWay}" />
+                                    <NumberBox
+                                        Width="84"
+                                        VerticalAlignment="Center"
+                                        LargeChange="100"
+                                        Maximum="2000"
+                                        Minimum="50"
+                                        SmallChange="25"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="{Binding WallpaperBlurFadeDuration, Mode=TwoWay}" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                Description="Easing curve used for the fade transition"
+                                Header="Fade Smoothness"
+                                IsEnabled="{Binding IsWallpaperBlurFadeActive, Mode=OneWay}">
+                                <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedWallpaperBlurFadeSmoothnessIndex, Mode=TwoWay}">
+                                    <ComboBoxItem>Linear</ComboBoxItem>
+                                    <ComboBoxItem>Ease Out</ComboBoxItem>
+                                    <ComboBoxItem>Ease In Out</ComboBoxItem>
+                                    <ComboBoxItem>Cubic</ComboBoxItem>
+                                </ComboBox>
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
                 </StackPanel>
 
                 <!--  Plugin  -->

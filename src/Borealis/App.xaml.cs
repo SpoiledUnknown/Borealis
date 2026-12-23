@@ -7,6 +7,7 @@ using Borealis.Common.Helpers;
 using Borealis.Common.Helpers.Pinvoke;
 using Borealis.Common.Services;
 using Borealis.Core;
+using Borealis.Core.Blur;
 using Borealis.Core.Display;
 using Borealis.Core.Suspend;
 using Borealis.Core.Watchdog;
@@ -185,6 +186,11 @@ namespace Borealis
             if (userSettings.Settings.SystemTaskbarTheme != TaskbarTheme.none)
                 Services.GetRequiredService<ITransparentTbService>().Start(userSettings.Settings.SystemTaskbarTheme);
 
+            var blurService = Services.GetRequiredService<IWallpaperBlurService>();
+            Services.GetRequiredService<IDesktopCore>().ShouldBlurPauseDisplay = blurService.IsDisplayBlurred;
+            if (userSettings.Settings.WallpaperBlurEnabled)
+                blurService.Start();
+
             _ = WindowsStartup.TrySetStartup(userSettings.Settings.Startup);
 
             // Need to load theme later stage of startup to update.
@@ -232,6 +238,7 @@ namespace Borealis
                 .AddSingleton<ISystray, Systray>()
                 .AddSingleton<IAppUpdaterService, GithubUpdaterService>()
                 .AddSingleton<ITransparentTbService, TranslucentTBService>()
+                .AddSingleton<IWallpaperBlurService, WallpaperBlurService>()
                 .AddSingleton<RawInputMsgWindow>()
                 .AddSingleton<WndProcMsgWindow>()
                 .AddSingleton<WinDesktopCoreServer>()

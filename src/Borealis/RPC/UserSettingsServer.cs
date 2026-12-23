@@ -23,6 +23,7 @@ namespace Borealis.RPC
         private readonly IDisplayManager displayManager;
         private readonly IDesktopCore desktopCore;
         private readonly ITransparentTbService ttbService;
+        private readonly IWallpaperBlurService blurService;
         private readonly IUserSettingsService userSettings;
         private readonly IRunnerService runner;
         private readonly IResourceService i18n;
@@ -37,12 +38,14 @@ namespace Borealis.RPC
             IRunnerService runner,
             ISystray sysTray,
             IResourceService i18n,
-            ITransparentTbService ttbService)
+            ITransparentTbService ttbService,
+            IWallpaperBlurService blurService)
         {
             this.displayManager = displayManager;
             this.userSettings = userSettings;
             this.desktopCore = desktopCore;
             this.ttbService = ttbService;
+            this.blurService = blurService;
             this.sysTray = sysTray;
             this.runner = runner;
             this.i18n = i18n;
@@ -206,6 +209,30 @@ namespace Borealis.RPC
             userSettings.Settings.SelectedAudioOutputDisplay = displayManager.DisplayMonitors.FirstOrDefault(x => req.SelectedAudioOutputDisplay.DeviceId == x.DeviceId) ?? displayManager.PrimaryDisplayMonitor;
             userSettings.Settings.IsRestartAfterLockscreen = req.RestartAfterLockscreen;
 
+            bool blurChanged =
+                userSettings.Settings.WallpaperBlurEnabled != req.WallpaperBlurEnabled ||
+                userSettings.Settings.WallpaperBlurStyle != (Models.Enums.WallpaperBlurStyle)req.WallpaperBlurStyle ||
+                userSettings.Settings.WallpaperBlurStrength != req.WallpaperBlurStrength ||
+                userSettings.Settings.WallpaperBlurDim != req.WallpaperBlurDim ||
+                userSettings.Settings.WallpaperBlurScope != (Models.Enums.WallpaperBlurScope)req.WallpaperBlurScope ||
+                userSettings.Settings.WallpaperBlurTrigger != (Models.Enums.WallpaperBlurTrigger)req.WallpaperBlurTrigger ||
+                userSettings.Settings.WallpaperBlurFade != req.WallpaperBlurFade ||
+                userSettings.Settings.WallpaperBlurFadeDuration != req.WallpaperBlurFadeDuration ||
+                userSettings.Settings.WallpaperBlurFadeSmoothness != (Models.Enums.WallpaperBlurEasing)req.WallpaperBlurFadeSmoothness;
+
+            userSettings.Settings.WallpaperBlurEnabled = req.WallpaperBlurEnabled;
+            userSettings.Settings.WallpaperBlurStyle = (Models.Enums.WallpaperBlurStyle)req.WallpaperBlurStyle;
+            userSettings.Settings.WallpaperBlurStrength = req.WallpaperBlurStrength;
+            userSettings.Settings.WallpaperBlurDim = req.WallpaperBlurDim;
+            userSettings.Settings.WallpaperBlurScope = (Models.Enums.WallpaperBlurScope)req.WallpaperBlurScope;
+            userSettings.Settings.WallpaperBlurTrigger = (Models.Enums.WallpaperBlurTrigger)req.WallpaperBlurTrigger;
+            userSettings.Settings.WallpaperBlurFade = req.WallpaperBlurFade;
+            userSettings.Settings.WallpaperBlurFadeDuration = req.WallpaperBlurFadeDuration;
+            userSettings.Settings.WallpaperBlurFadeSmoothness = (Models.Enums.WallpaperBlurEasing)req.WallpaperBlurFadeSmoothness;
+
+            if (blurChanged)
+                blurService.ApplySettings();
+
             try
             {
                 return Task.FromResult(new Empty());
@@ -345,6 +372,15 @@ namespace Borealis.RPC
                     }
                 },
                 RestartAfterLockscreen = settings.IsRestartAfterLockscreen,
+                WallpaperBlurEnabled = settings.WallpaperBlurEnabled,
+                WallpaperBlurStyle = (Grpc.Common.Proto.Settings.WallpaperBlurStyle)settings.WallpaperBlurStyle,
+                WallpaperBlurStrength = settings.WallpaperBlurStrength,
+                WallpaperBlurDim = settings.WallpaperBlurDim,
+                WallpaperBlurScope = (Grpc.Common.Proto.Settings.WallpaperBlurScope)settings.WallpaperBlurScope,
+                WallpaperBlurTrigger = (Grpc.Common.Proto.Settings.WallpaperBlurTrigger)settings.WallpaperBlurTrigger,
+                WallpaperBlurFade = settings.WallpaperBlurFade,
+                WallpaperBlurFadeDuration = settings.WallpaperBlurFadeDuration,
+                WallpaperBlurFadeSmoothness = (Grpc.Common.Proto.Settings.WallpaperBlurEasing)settings.WallpaperBlurFadeSmoothness,
             };
             return Task.FromResult(resp);
         }

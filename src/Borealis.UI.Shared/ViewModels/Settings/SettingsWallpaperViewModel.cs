@@ -65,6 +65,15 @@ namespace Borealis.UI.Shared.ViewModels
             WebDebuggingPort = userSettings.Settings.WebDebugPort;
             IsWebDebuggingEnabled = !string.IsNullOrEmpty(WebDebuggingPort);
             CefDiskCache = userSettings.Settings.CefDiskCache;
+            WallpaperBlurEnabled = userSettings.Settings.WallpaperBlurEnabled;
+            SelectedWallpaperBlurStyleIndex = (int)userSettings.Settings.WallpaperBlurStyle;
+            WallpaperBlurStrength = userSettings.Settings.WallpaperBlurStrength;
+            WallpaperBlurDim = userSettings.Settings.WallpaperBlurDim;
+            SelectedWallpaperBlurScopeIndex = (int)userSettings.Settings.WallpaperBlurScope;
+            SelectedWallpaperBlurTriggerIndex = (int)userSettings.Settings.WallpaperBlurTrigger;
+            WallpaperBlurFade = userSettings.Settings.WallpaperBlurFade;
+            WallpaperBlurFadeDuration = userSettings.Settings.WallpaperBlurFadeDuration;
+            SelectedWallpaperBlurFadeSmoothnessIndex = (int)userSettings.Settings.WallpaperBlurFadeSmoothness;
             // AudioDevices is populated only when IsShowAudioDevices is true for better UX.
         }
 
@@ -327,6 +336,149 @@ namespace Borealis.UI.Shared.ViewModels
                 SetProperty(ref _cefDiskCache, value);
             }
         }
+
+        #region wallpaper blur
+
+        private bool _wallpaperBlurEnabled;
+        public bool WallpaperBlurEnabled
+        {
+            get => _wallpaperBlurEnabled;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurEnabled != value)
+                {
+                    userSettings.Settings.WallpaperBlurEnabled = value;
+                    UpdateSettingsConfigFile();
+                }
+                if (SetProperty(ref _wallpaperBlurEnabled, value))
+                    OnPropertyChanged(nameof(IsWallpaperBlurFadeActive));
+            }
+        }
+
+        private int _selectedWallpaperBlurStyleIndex;
+        public int SelectedWallpaperBlurStyleIndex
+        {
+            get => _selectedWallpaperBlurStyleIndex;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurStyle != (WallpaperBlurStyle)value)
+                {
+                    userSettings.Settings.WallpaperBlurStyle = (WallpaperBlurStyle)value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _selectedWallpaperBlurStyleIndex, value);
+            }
+        }
+
+        private int _wallpaperBlurStrength;
+        public int WallpaperBlurStrength
+        {
+            get => _wallpaperBlurStrength;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurStrength != value)
+                {
+                    userSettings.Settings.WallpaperBlurStrength = value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _wallpaperBlurStrength, value);
+            }
+        }
+
+        private int _wallpaperBlurDim;
+        public int WallpaperBlurDim
+        {
+            get => _wallpaperBlurDim;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurDim != value)
+                {
+                    userSettings.Settings.WallpaperBlurDim = value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _wallpaperBlurDim, value);
+            }
+        }
+
+        private int _selectedWallpaperBlurScopeIndex;
+        public int SelectedWallpaperBlurScopeIndex
+        {
+            get => _selectedWallpaperBlurScopeIndex;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurScope != (WallpaperBlurScope)value)
+                {
+                    userSettings.Settings.WallpaperBlurScope = (WallpaperBlurScope)value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _selectedWallpaperBlurScopeIndex, value);
+            }
+        }
+
+        private int _selectedWallpaperBlurTriggerIndex;
+        public int SelectedWallpaperBlurTriggerIndex
+        {
+            get => _selectedWallpaperBlurTriggerIndex;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurTrigger != (WallpaperBlurTrigger)value)
+                {
+                    userSettings.Settings.WallpaperBlurTrigger = (WallpaperBlurTrigger)value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _selectedWallpaperBlurTriggerIndex, value);
+            }
+        }
+
+        private bool _wallpaperBlurFade;
+        public bool WallpaperBlurFade
+        {
+            get => _wallpaperBlurFade;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurFade != value)
+                {
+                    userSettings.Settings.WallpaperBlurFade = value;
+                    UpdateSettingsConfigFile();
+                }
+                if (SetProperty(ref _wallpaperBlurFade, value))
+                    OnPropertyChanged(nameof(IsWallpaperBlurFadeActive));
+            }
+        }
+
+        public bool IsWallpaperBlurFadeActive => WallpaperBlurEnabled && WallpaperBlurFade;
+
+        private int _wallpaperBlurFadeDuration;
+        public int WallpaperBlurFadeDuration
+        {
+            get => _wallpaperBlurFadeDuration;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurFadeDuration != value)
+                {
+                    userSettings.Settings.WallpaperBlurFadeDuration = value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _wallpaperBlurFadeDuration, value);
+            }
+        }
+
+        private int _selectedWallpaperBlurFadeSmoothnessIndex;
+        public int SelectedWallpaperBlurFadeSmoothnessIndex
+        {
+            get => _selectedWallpaperBlurFadeSmoothnessIndex;
+            set
+            {
+                if (userSettings.Settings.WallpaperBlurFadeSmoothness != (WallpaperBlurEasing)value)
+                {
+                    userSettings.Settings.WallpaperBlurFadeSmoothness = (WallpaperBlurEasing)value;
+                    UpdateSettingsConfigFile();
+                }
+                SetProperty(ref _selectedWallpaperBlurFadeSmoothnessIndex, value);
+            }
+        }
+
+        #endregion //wallpaper blur
 
         #region apprules
 

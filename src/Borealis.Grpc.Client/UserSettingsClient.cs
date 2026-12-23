@@ -287,6 +287,15 @@ namespace Borealis.Grpc.Client
                     }
                 },
                 RestartAfterLockscreen = settings.IsRestartAfterLockscreen,
+                WallpaperBlurEnabled = settings.WallpaperBlurEnabled,
+                WallpaperBlurStyle = (Grpc.Common.Proto.Settings.WallpaperBlurStyle)settings.WallpaperBlurStyle,
+                WallpaperBlurStrength = settings.WallpaperBlurStrength,
+                WallpaperBlurDim = settings.WallpaperBlurDim,
+                WallpaperBlurScope = (Grpc.Common.Proto.Settings.WallpaperBlurScope)settings.WallpaperBlurScope,
+                WallpaperBlurTrigger = (Grpc.Common.Proto.Settings.WallpaperBlurTrigger)settings.WallpaperBlurTrigger,
+                WallpaperBlurFade = settings.WallpaperBlurFade,
+                WallpaperBlurFadeDuration = settings.WallpaperBlurFadeDuration,
+                WallpaperBlurFadeSmoothness = (Grpc.Common.Proto.Settings.WallpaperBlurEasing)settings.WallpaperBlurFadeSmoothness,
             };
         }
 
@@ -403,6 +412,15 @@ namespace Borealis.Grpc.Client
                         settings.SelectedAudioOutputDisplay.WorkingArea.Height),
                 },
                 IsRestartAfterLockscreen = settings.RestartAfterLockscreen,
+                WallpaperBlurEnabled = settings.WallpaperBlurEnabled,
+                WallpaperBlurStyle = (Models.Enums.WallpaperBlurStyle)settings.WallpaperBlurStyle,
+                WallpaperBlurStrength = settings.WallpaperBlurStrength,
+                WallpaperBlurDim = settings.WallpaperBlurDim,
+                WallpaperBlurScope = (Models.Enums.WallpaperBlurScope)settings.WallpaperBlurScope,
+                WallpaperBlurTrigger = (Models.Enums.WallpaperBlurTrigger)settings.WallpaperBlurTrigger,
+                WallpaperBlurFade = settings.WallpaperBlurFade,
+                WallpaperBlurFadeDuration = settings.WallpaperBlurFadeDuration,
+                WallpaperBlurFadeSmoothness = (Models.Enums.WallpaperBlurEasing)settings.WallpaperBlurFadeSmoothness,
             };
         }
 

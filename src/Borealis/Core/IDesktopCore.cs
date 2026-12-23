@@ -10,6 +10,11 @@ namespace Borealis.Core
     public interface IDesktopCore : IDisposable
     {
         IntPtr DesktopWorkerW { get; }
+        IntPtr DesktopProgman { get; }
+        IntPtr DesktopShellDefView { get; }
+        bool IsRaisedDesktopWithLayeredShellView { get; }
+        System.Func<string, bool> ShouldBlurPauseDisplay { get; set; }
+        void SetDisplayBlurPaused(string deviceId, bool paused);
         /// <summary>
         /// Running wallpapers.
         /// </summary>

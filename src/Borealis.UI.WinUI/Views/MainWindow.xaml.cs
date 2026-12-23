@@ -384,7 +384,7 @@ namespace Borealis.UI.WinUI
             {
                 (i18n.GetString("TitleGeneral"), "Settings", "startup systray theme language appearance reduced motion", "\uE713", ContentPageType.settingsGeneral),
                 (i18n.GetString("TitlePerformance"), "Settings", "fullscreen focus battery power remote desktop pause rules", "\uEC4A", ContentPageType.settingsPerformance),
-                (i18n.GetString("TitleWallpaper/Content"), "Settings", "video player mpv vlc web browser webview2 audio visualizer input desktop picture", "\uE8B9", ContentPageType.settingsWallpaper),
+                (i18n.GetString("TitleWallpaper/Content"), "Settings", "video player mpv vlc web browser webview2 audio visualizer input desktop picture blur acrylic dim fade", "\uE8B9", ContentPageType.settingsWallpaper),
                 (i18n.GetString("TitleScreensaver/Content"), "Settings", "screensaver idle wait lock fade audio", "\uE7F4", ContentPageType.settingsScreensaver),
                 (i18n.GetString("System/Text"), "Settings", "taskbar theme debug logs export repository github", "\uE770", ContentPageType.settingsSystem),
             };

@@ -84,6 +84,15 @@ message SettingsDataModel {
     GetScreensResponse selected_audio_output_display = 72;
     string visualizer_audio_device_id = 73;
     bool restart_after_lockscreen = 74;
+    bool wallpaper_blur_enabled = 75;
+    WallpaperBlurStyle wallpaper_blur_style = 76;
+    int32 wallpaper_blur_strength = 77;
+    int32 wallpaper_blur_dim = 78;
+    WallpaperBlurScope wallpaper_blur_scope = 79;
+    WallpaperBlurTrigger wallpaper_blur_trigger = 80;
+    bool wallpaper_blur_fade = 81;
+    int32 wallpaper_blur_fade_duration = 82;
+    WallpaperBlurEasing wallpaper_blur_fade_smoothness = 83;
 }
 
 message AppRulesSettings {
@@ -257,4 +266,32 @@ enum DisplayAudioMode
 {
     selection = 0;
     all_ = 1;
+}
+
+enum WallpaperBlurStyle
+{
+    blur_ = 0;
+    acrylic = 1;
+    dim = 2;
+}
+
+enum WallpaperBlurScope
+{
+    blurPerDisplay = 0;
+    blurAllDisplays = 1;
+}
+
+enum WallpaperBlurTrigger
+{
+    anyWindow = 0;
+    focusedWindow = 1;
+    maximizedOrFullscreen = 2;
+}
+
+enum WallpaperBlurEasing
+{
+    linear = 0;
+    easeOut = 1;
+    easeInOut = 2;
+    cubic = 3;
 }

@@ -40,6 +40,10 @@ namespace Borealis.Core
         public ReadOnlyCollection<IWallpaper> Wallpapers => wallpapers.AsReadOnly();
         private IntPtr workerW, progman, shellDLL_DefView, original_WorkerW;
         public IntPtr DesktopWorkerW => workerW;
+        public IntPtr DesktopProgman => progman;
+        public IntPtr DesktopShellDefView => shellDLL_DefView;
+        public bool IsRaisedDesktopWithLayeredShellView => isRaisedDesktopWithLayeredShellView;
+        public Func<string, bool> ShouldBlurPauseDisplay { get; set; }
         private bool disposedValue;
         private bool isRaisedDesktopWithLayeredShellView;
         /// <summary>
@@ -1290,6 +1294,23 @@ namespace Borealis.Core
             }
         }
 
+        public void SetDisplayBlurPaused(string deviceId, bool paused)
+        {
+            if (string.IsNullOrEmpty(deviceId))
+                return;
+
+            foreach (var wallpaper in Wallpapers)
+            {
+                if (wallpaper.Screen != null && string.Equals(wallpaper.Screen.DeviceId, deviceId, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (paused)
+                        wallpaper.Pause();
+                    else
+                        wallpaper.Play();
+                }
+            }
+        }
+
         private void Playback_WallpaperControlChanged(object sender, WallpaperControlEventArgs e)
         {
             try
@@ -1306,7 +1327,10 @@ namespace Borealis.Core
                             wallpaper.Pause();
                             break;
                         case WallpaperControlAction.Play:
-                            wallpaper.Play();
+                            if (ShouldBlurPauseDisplay?.Invoke(wallpaper.Screen?.DeviceId) == true)
+                                wallpaper.Pause();
+                            else
+                                wallpaper.Play();
                             break;
                         case WallpaperControlAction.SetVolume:
                             wallpaper.SetVolume(e.Volume ?? 0);
