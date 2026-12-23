@@ -33,6 +33,11 @@ namespace Borealis.Common.Services
         public void Stop()
         {
             manager.SessionListChanged -= SessionListChanged;
+            if (src is not null)
+            {
+                src.MediaPlaybackDataChanged -= MediaPlaybackDataChanged;
+                src = null;
+            }
         }
 
         private void SessionListChanged(object sender, NowPlayingSessionManagerEventArgs e)
@@ -44,6 +49,12 @@ namespace Borealis.Common.Services
 
         private void SetupEvents()
         {
+            if (src is not null)
+            {
+                src.MediaPlaybackDataChanged -= MediaPlaybackDataChanged;
+                src = null;
+            }
+
             if (session is not null)
             {
                 src = session.ActivateMediaPlaybackDataSource();

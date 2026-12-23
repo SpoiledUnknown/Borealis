@@ -329,24 +329,12 @@ namespace Borealis.Player.WebView2
                 if (startArgs.NowPlaying)
                 {
                     nowPlayingService = new NpsmNowPlayingService();
-                    nowPlayingService.NowPlayingTrackChanged += (s, e) => {
-                        try
-                        {
-                            if (isPaused)
-                                return;
+                    nowPlayingService.NowPlayingTrackChanged += (s, e) =>
+                    {
+                        if (isPaused)
+                            return;
 
-                            // CefSharp CanExecuteJavascriptInMainFrame equivalent in webview required?
-                            this.Invoke((Action)(() =>
-                            {
-                                _ = webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(e, Formatting.Indented));
-                            }));
-
-                        }
-                        catch (Exception ex)
-                        {
-                            ex.SendError(SendToParent, "Error sending track information");
-
-                        }
+                        SafeExecuteScriptFunction("livelyCurrentTrack", JsonConvert.SerializeObject(e, Formatting.Indented));
                     };
                     nowPlayingService.Start();
                 }
@@ -355,19 +343,12 @@ namespace Borealis.Player.WebView2
                 if (startArgs.SysInfo)
                 {
                     hardwareUsageService = new HardwareUsageService();
-                    hardwareUsageService.HWMonitor += (s, e) => {
-                        try
-                        {
-                            if (isPaused)
-                                return;
+                    hardwareUsageService.HWMonitor += (s, e) =>
+                    {
+                        if (isPaused)
+                            return;
 
-                            // CefSharp CanExecuteJavascriptInMainFrame equivalent in webview required?
-                            this.Invoke((Action)(() =>
-                            {
-                                _ = webView.ExecuteScriptFunctionAsync("livelySystemInformation", JsonConvert.SerializeObject(e, Formatting.Indented));
-                            }));
-                        }
-                        catch { }
+                        SafeExecuteScriptFunction("livelySystemInformation", JsonConvert.SerializeObject(e, Formatting.Indented));
                     };
                     hardwareUsageService.Start();
                 }
@@ -375,23 +356,38 @@ namespace Borealis.Player.WebView2
                 if (startArgs.AudioVisualizer)
                 {
                     visualizerService = new NAudioVisualizerService();
-                    visualizerService.AudioDataAvailable += (s, e) => {
-                        try
-                        {
-                            if (isPaused)
-                                return;
+                    visualizerService.AudioDataAvailable += (s, e) =>
+                    {
+                        if (isPaused)
+                            return;
 
-                            //TODO: CefSharp CanExecuteJavascriptInMainFrame equivalent in webview
-                            this.Invoke((Action)(() =>
-                            {
-                                _ = webView.ExecuteScriptFunctionAsync("livelyAudioListener", e);
-                            }));
-                        }
-                        catch { }
+                        SafeExecuteScriptFunction("livelyAudioListener", e);
                     };
                     visualizerService.Start(startArgs.AudioVisualizerDeviceId);
                 }
             }
+        }
+
+        private void SafeExecuteScriptFunction(string functionName, params object[] parameters)
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+                return;
+
+            try
+            {
+                BeginInvoke((Action)(async () =>
+                {
+                    if (IsDisposed || Disposing || webView is null || webView.IsDisposed || webView.CoreWebView2 is null)
+                        return;
+
+                    try
+                    {
+                        await webView.ExecuteScriptFunctionAsync(functionName, parameters);
+                    }
+                    catch { }
+                }));
+            }
+            catch { }
         }
 
         /// <summary>

@@ -88,10 +88,10 @@ namespace Borealis.Common.Services
                         {
                             ctsHwMonitor.Token.ThrowIfCancellationRequested();
                             perfData.CurrentCpu = perfData.CurrentGpu3D = perfData.CurrentRamAvail = perfData.CurrentNetUp = perfData.CurrentNetDown = 0;
-                            perfData.CurrentCpu = cpuCounter.NextValue();
-                            perfData.CurrentRamAvail = ramCounter.NextValue();
-                            perfData.CurrentNetDown = netDownCounter != null ? netDownCounter.NextValue() : 0f;
-                            perfData.CurrentNetUp = netUpCounter != null ? netUpCounter.NextValue() : 0f;
+                            perfData.CurrentCpu = cpuCounter?.NextValue() ?? 0f;
+                            perfData.CurrentRamAvail = ramCounter?.NextValue() ?? 0f;
+                            perfData.CurrentNetDown = netDownCounter?.NextValue() ?? 0f;
+                            perfData.CurrentNetUp = netUpCounter?.NextValue() ?? 0f;
                             //min 1sec wait required since some timers use pervious value for calculation.
                             //ref: https://docs.microsoft.com/en-us/archive/blogs/bclteam/how-to-read-performance-counters-ryan-byington
                             perfData.CurrentGpu3D = await GetGPUUsage();

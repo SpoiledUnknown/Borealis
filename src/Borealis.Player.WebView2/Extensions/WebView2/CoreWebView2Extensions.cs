@@ -35,6 +35,9 @@ namespace Borealis.Player.WebView2.Extensions.WebView2
         // Ref: https://stackoverflow.com/questions/62835549/equivalent-of-webbrowser-invokescriptstring-object-in-webview2
         public static async Task<string> ExecuteScriptFunctionAsync(this WebView webView, string functionName, params object[] parameters)
         {
+            if (webView is null || webView.IsDisposed || webView.CoreWebView2 is null)
+                return null;
+
             var script = new StringBuilder();
             script.Append(functionName);
             script.Append("(");
@@ -47,7 +50,7 @@ namespace Borealis.Player.WebView2.Extensions.WebView2
                 }
             }
             script.Append(");");
-            return await webView?.ExecuteScriptAsync(script.ToString());
+            return await webView.ExecuteScriptAsync(script.ToString());
         }
 
         // No official API.

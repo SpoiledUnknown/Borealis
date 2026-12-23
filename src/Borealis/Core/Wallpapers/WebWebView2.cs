@@ -78,7 +78,7 @@ namespace Borealis.Core.Wallpapers
             cmdArgs.Append(" --wallpaper-geometry " + display.Bounds.Width + "x" + display.Bounds.Height);
             // --audio false Issue: https://github.com/commandlineparser/commandline/issues/702
             cmdArgs.Append(model.LivelyInfo.Type == WallpaperType.webaudio ? " --wallpaper-audio true" : " ");
-            cmdArgs.Append(!string.IsNullOrEmpty(audioVisualizerId) ? " --wallpaper-audio-id " + audioVisualizerId : " ");
+            cmdArgs.Append(!string.IsNullOrEmpty(audioVisualizerId) ? $" --wallpaper-audio-id \"{audioVisualizerId}\"" : " ");
             cmdArgs.Append(!string.IsNullOrWhiteSpace(debugPort) ? " --wallpaper-debug " + debugPort : " ");
             cmdArgs.Append(model.LivelyInfo.Type.IsOnlineWallpaper() ? " --wallpaper-type online" : " --wallpaper-type local");
             if (TryParseUserCommandArgs(model.LivelyInfo.Arguments, out string parsedArgs))
@@ -430,7 +430,7 @@ namespace Borealis.Core.Wallpapers
         }
 
         /// <summary>
-        /// Backward compatibility, appends --wallpaper to arguments if required.
+        /// Backward compatibility, appends --wallpaper- to arguments if required while preserving quoted values.
         /// </summary>
         private static bool TryParseUserCommandArgs(string args, out string result)
         {
@@ -440,15 +440,48 @@ namespace Borealis.Core.Wallpapers
                 return false;
             }
 
-            var words = args.Split(' ');
-            for (int i = 0; i < words.Length; i++)
+            var tokens = new System.Collections.Generic.List<string>();
+            var current = new StringBuilder();
+            bool inQuotes = false;
+
+            foreach (char c in args)
             {
-                if (words[i].StartsWith("--"))
+                if (c == '"')
                 {
-                    words[i] = string.Concat("--wallpaper-", words[i].AsSpan(2));
+                    inQuotes = !inQuotes;
+                    current.Append(c);
+                }
+                else if (char.IsWhiteSpace(c) && !inQuotes)
+                {
+                    if (current.Length > 0)
+                    {
+                        tokens.Add(current.ToString());
+                        current.Clear();
+                    }
+                }
+                else
+                {
+                    current.Append(c);
                 }
             }
-            result = string.Join(" ", words);
+            if (current.Length > 0)
+                tokens.Add(current.ToString());
+
+            if (tokens.Count == 0)
+            {
+                result = null;
+                return false;
+            }
+
+            for (int i = 0; i < tokens.Count; i++)
+            {
+                var token = tokens[i];
+                if (token.StartsWith("--") && !token.StartsWith("--wallpaper-", StringComparison.OrdinalIgnoreCase))
+                {
+                    tokens[i] = string.Concat("--wallpaper-", token.AsSpan(2));
+                }
+            }
+            result = string.Join(" ", tokens);
             return true;
         }
     }
